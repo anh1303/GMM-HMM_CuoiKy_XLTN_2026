@@ -1,0 +1,5 @@
+{
+  "family": "fft",
+  "nfft": 512,
+  "transform": "l2"
+}
