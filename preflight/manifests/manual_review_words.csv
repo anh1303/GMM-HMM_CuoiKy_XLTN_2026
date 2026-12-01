@@ -1,0 +1,16 @@
+file_id,label_id,reason,reference_boundary
+train_word_0691,VC015,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0012,VC012,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0321,VC009,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0323,VC011,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0476,VC008,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0413,VC049,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0400,VC036,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0036,VC036,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0584,VC012,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0944,VC008,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0706,VC030,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0366,VC002,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0324,VC012,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0051,VC051,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
+train_word_0608,VC036,"high silence/clipping or short frames; check weak consonants, internal pauses",UNANNOTATED
