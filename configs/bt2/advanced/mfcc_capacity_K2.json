@@ -1,0 +1,7 @@
+{
+  "family": "mfcc",
+  "k": 2,
+  "region": "D2",
+  "standardize": true,
+  "framewise": true
+}

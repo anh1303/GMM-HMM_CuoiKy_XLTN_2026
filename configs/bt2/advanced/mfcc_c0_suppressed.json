@@ -1,0 +1,8 @@
+{
+  "family": "mfcc",
+  "k": 4,
+  "region": "D2",
+  "standardize": true,
+  "framewise": true,
+  "suppress_c0": true
+}
