@@ -1,0 +1,17 @@
+--- upstream/hmm_train.py
++++ hmm_work/hmm_train.py
+@@ -75,12 +75,12 @@
+                 n_components=self.states[idx],
+                 verbose=True,
+                 n_iter=300,
+-                startprob_prior=start_prob,
+-                transmat_prior=trans_matrix,
+                 params='stmc',
+                 init_params='mc',
+                 random_state=42
+             )
++            self.model[cname].startprob_ = start_prob
++            self.model[cname].transmat_ = trans_matrix
+             self.model[cname].fit(X=np.vstack(self.X['train'][cname]),
+                                   lengths=[x.shape[0] for x in self.X['train'][cname]])
+ 

@@ -1,0 +1,27 @@
+{
+  "baseline": "D0 + middle (vowels); D0 + full (words)",
+  "D1": {
+    "role": "candidate_not_accuracy_winner",
+    "high": "same as D0",
+    "hysteresis_db": 3,
+    "min_high_frames": 3,
+    "padding_vowel_ms": 20,
+    "padding_word_ms": 40,
+    "zcr_guard": "NOT_ENABLED_pending_human_review",
+    "minimum_activity_ms": 60,
+    "rationale": "A single impulse overlaps up to 3 frames at L480/H160; min_high_frames3 alone does not reject it. Require low-threshold island support >=60ms."
+  },
+  "D2": {
+    "role": "vowel_only_candidate",
+    "base_detector_primary": "D0",
+    "additional_contrast": "D1 + D2",
+    "length": "same frame count as middle region",
+    "minimum_active_fraction": 0.8,
+    "score": "median internal normalized magnitude spectral flux + inactive_fraction",
+    "tie": "earliest",
+    "fallback": "middle"
+  },
+  "selection_status": "DESIGN_DEFAULTS_NOT_DOWNSTREAM_VALIDATED",
+  "threshold_sweeps_run": 0,
+  "maximum_future_options": 2
+}

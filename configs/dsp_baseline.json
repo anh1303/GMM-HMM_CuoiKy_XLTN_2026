@@ -1,0 +1,82 @@
+{
+  "version": "phase01-fullcrop-grid-v1",
+  "seed": 42,
+  "audio": {
+    "sample_rate": 16000,
+    "dtype": "float64",
+    "allow_downmix": false,
+    "allow_resample": false
+  },
+  "framing": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming_symmetric",
+    "center": false,
+    "short_fallback": "zero_pad_one_frame_flagged"
+  },
+  "segmentation": {
+    "noise_percentile": 10,
+    "high_above_noise_db": 6,
+    "peak_dynamic_db": 35,
+    "hysteresis_db": 3,
+    "min_high_frames": 3,
+    "minimum_crop_ms": 30,
+    "padding_ms": {
+      "vowels": 20,
+      "words": 40
+    },
+    "minimum_activity_ms": 60
+  },
+  "stable_region": {
+    "ratio": 0.3333333333333333,
+    "minimum_active_fraction": 0.8,
+    "inactive_penalty": 1.0,
+    "flux_n_fft": 512,
+    "base_detector": "D0",
+    "tie": "earliest",
+    "frame_selection": "full_frame_contained"
+  },
+  "fft": {
+    "n_fft_values": [
+      512,
+      1024,
+      2048
+    ],
+    "representation": "full_magnitude",
+    "normalize": false
+  },
+  "mfcc": {
+    "preemphasis": 0.97,
+    "n_fft": 512,
+    "n_mels": 26,
+    "fmin": 0,
+    "fmax": 8000,
+    "mel": "HTK",
+    "mel_norm": null,
+    "power_normalization": null,
+    "log_floor": 1e-12,
+    "log_base": "e",
+    "dct_type": 2,
+    "dct_norm": "ortho",
+    "include_c0": true,
+    "n_mfcc": 13,
+    "delta_width": 9,
+    "delta_mode": "nearest",
+    "delta_context": "full_speech_then_slice",
+    "utterance_cmvn": false
+  },
+  "hmm_pilot": {
+    "seed": 42,
+    "fold": 0,
+    "max_iter": 50,
+    "variance_floor": 0.001,
+    "delta_ll_per_frame": 0.0001,
+    "parameter_tolerance": 0.001,
+    "patience": 3,
+    "collapse_effective_frames": 1.0,
+    "max_retries": 1,
+    "retry_regularization_factor": 10,
+    "detector": "D0",
+    "region": "full"
+  }
+}

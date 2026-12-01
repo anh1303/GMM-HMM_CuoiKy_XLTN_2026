@@ -1,0 +1,13 @@
+.venv/
+.mpl/
+__pycache__/
+downloads/*
+!downloads/words/
+downloads/words/*
+!downloads/words/train/
+!downloads/words/TextLabels.docx
+source_extracts/
+reference_code/upstream_hmm/
+reference_code/hmm_work/datasets
+reference_code/hmm_work/models_train/
+*.pkl

@@ -33,3 +33,36 @@ ENV/
 
 # Logs
 *.log
+
+# Personal research planning and local reports
+# Shared/group plans (including BT3/BT4 in MASTER_EXPERIMENT_PLAN.md)
+# remain versionable; ignore only this personal BT1/BT2 research plan.
+/plan/BT1_BT2_RESEARCH_PLAN.md
+/reports/*
+!/reports/handoff/
+/reports/handoff/*
+!/reports/handoff/BT3_BT4_HANDOFF.md
+
+# Generated experiment/model artifacts (source datasets are versioned)
+/experiments/
+/models/
+*.pkl
+*.joblib
+
+# Phase 00 local audit outputs; retain scripts, patches and README
+/preflight/*.md
+!/preflight/README.md
+/preflight/*.json
+/preflight/*.csv
+/preflight/figures/
+/preflight/logs/
+/preflight/environment_freeze.txt
+/preflight/reference_code/hmm_work/
+
+# Tool caches and coverage artifacts
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.matplotlib/
+.coverage
+htmlcov/
