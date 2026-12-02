@@ -7,7 +7,7 @@ from xltn.data import load_audio
 from xltn.features import extract
 from xltn.segmentation import segment
 
-LABELS = ("a", "e", "i", "o", "u")
+LABELS = ["a", "e", "i", "o", "u"]
 
 
 def sequence(path, dsp):
