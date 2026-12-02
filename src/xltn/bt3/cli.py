@@ -1,6 +1,6 @@
 """Exam-day commands for the BT3 vowel recognizer."""
 import argparse
-from . import cv, inference
+from . import cv, inference, report
 
 
 def main():
@@ -17,13 +17,20 @@ def main():
     predict.add_argument("--manifest", required=True)
     predict.add_argument("--output", required=True)
     predict.add_argument("--allow-official-test", action="store_true")
+    evaluate = commands.add_parser("evaluate", help="export accuracy and confusion from predictions")
+    evaluate.add_argument("--predictions", required=True)
+    evaluate.add_argument("--output", required=True)
     args = parser.parse_args()
     if args.command == "cv":
         summaries, winner = cv.run(args.config, args.output)
+        report.grid_figures(args.output, summaries)
         if winner is None:
             parser.exit(1, "No eligible setting. Inspect summary.csv.\n")
     elif args.command == "fit":
-        inference.fit(args.selection, args.output)
+        directory, histories = inference.fit(args.selection, args.output)
+        report.training_curves(directory, histories)
+    elif args.command == "evaluate":
+        report.evaluate(args.predictions, args.output)
     else:
         inference.predict(args.model, args.manifest, args.output, args.allow_official_test)
 
