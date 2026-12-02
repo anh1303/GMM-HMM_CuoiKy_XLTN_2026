@@ -1,0 +1,17 @@
+{
+  "frame_ms": 30,
+  "hop_ms": 10,
+  "window": "hamming",
+  "remove_dc": true,
+  "bins": 48,
+  "smoothing_sigma": 3.0,
+  "prominence_fraction": 0.08,
+  "minimum_peak_count": 0.5,
+  "peak_distance_bins": 4,
+  "weight": 1.0,
+  "minimum_speech_ms": 60,
+  "padding_ms": 20,
+  "energy_scale": "log10_db",
+  "fallback": "otsu_then_full_span_flagged",
+  "centroid": "rfft_magnitude_Hz"
+}

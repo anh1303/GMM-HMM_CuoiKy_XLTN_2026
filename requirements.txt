@@ -1,0 +1,16 @@
+# Python >=3.11; pins match pyproject.toml.
+# Shared DSP and recognition pipeline
+numpy==2.4.4
+scipy==1.17.1
+soundfile==0.14.0
+scikit-learn==1.8.0
+librosa==0.11.0
+hmmlearn==0.3.3
+matplotlib==3.10.8
+
+# Notebook and demo dependencies
+PyYAML==6.0.3
+pandas==3.0.2
+ipykernel==7.2.0
+jupyter-client==8.8.0
+matplotlib-inline==0.2.1

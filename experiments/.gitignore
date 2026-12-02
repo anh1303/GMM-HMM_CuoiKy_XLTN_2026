@@ -1,0 +1,4 @@
+**/cache/
+**/*.pkl
+!bt1_bt2/final/**/*.pkl
+!bt2/targeted_refinement/**/*.pkl

@@ -1,0 +1,26 @@
+{
+  "stage5": [
+    "FFT512 raw reuse",
+    "peak",
+    "rms",
+    "log1p",
+    "frame_l2",
+    "utterance_class_l2",
+    "cepstral2ms+frame_l2",
+    "D2 on at most two clean representations",
+    "N1024/2048 on selected representation"
+  ],
+  "stage6": [
+    "middle StandardScaler mean/hard K2–5 same centroids",
+    "D2 on two promising configurations",
+    "soft tau10 on at most two",
+    "RobustScaler and suppress_c0 independently if existing robustness failure warrants"
+  ],
+  "expected_new_fit_configs_max": 24,
+  "expected_fold_fits_max": 120,
+  "max_downstream_fit_configs": 40,
+  "purpose": "normalization/scaling/matching/capacity/region comparisons on one frozen frontend",
+  "reuse": "baseline raw FFT; MFCC hard/soft reuse matching mean centroids",
+  "stopping_rule": "no multi-prototype FFT/band/W/lifter/temp grid; no expansion from outer scores",
+  "selection": "development ties within2 files favor middle,smallerK,simpler; robustness may reject clean nominee"
+}

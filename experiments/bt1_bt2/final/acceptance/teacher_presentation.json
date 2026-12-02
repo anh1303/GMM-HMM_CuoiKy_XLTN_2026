@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "notebooks": {
+    "notebooks/01_BT1_FFT_Vowel_Recognition.ipynb": {
+      "status": "PASS",
+      "fresh_kernel": true,
+      "code_cells": 9,
+      "seconds": 7.159634708019439,
+      "transport": "local IPC",
+      "training": false,
+      "official_test": true,
+      "display_equations": 11
+    },
+    "notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb": {
+      "status": "PASS",
+      "fresh_kernel": true,
+      "code_cells": 11,
+      "seconds": 9.637947082985193,
+      "transport": "local IPC",
+      "training": false,
+      "official_test": true,
+      "display_equations": 13
+    }
+  },
+  "cli_tasks": [
+    "bt1",
+    "bt2"
+  ],
+  "figures_per_task": 1,
+  "panels_per_figure": 6,
+  "original_official_hashes_unchanged": true,
+  "all_train_checkpoints_unchanged": true,
+  "numerical_implementation_unchanged": true,
+  "new_training_fits": 0,
+  "bt2_advanced": "baseline_mfcc_4",
+  "bt2_improved": "mfcc_suppress_c0",
+  "presentation_changes_authorized": true
+}

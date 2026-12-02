@@ -1,0 +1,22 @@
+{
+  "checkpoint_sha256": "f662ca400fe936129dab0b256a32ef85caaa8b657b0375551a64b093e0c46fae",
+  "manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "frontend_spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 3.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "dsp_sha256": "53e3e8cff3e9b3a51341e32285710796e0bccf4697ca9ab565979b6038808e81"
+}

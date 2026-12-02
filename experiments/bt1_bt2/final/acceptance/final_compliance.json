@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "implementation_status": "CLOSED_BT1_BT2",
+  "feature_library_requirement": "PASS: NumPy FFT and librosa Mel/MFCC13 called by production",
+  "feature_extraction_changed": false,
+  "locked_hashes_checked": 140,
+  "locked_hashes_unchanged": true,
+  "training_help": "PASS",
+  "official_evaluation_help": "PASS",
+  "full_training_executed": false,
+  "full_official_evaluation_executed": false,
+  "full_test_suite_executed": false,
+  "terminal_scopes": [
+    "BT2 official query all-train",
+    "BT2 development query held-out speaker fold",
+    "BT1 development query held-out speaker fold"
+  ],
+  "terminal_comments_from_saved_metrics": true,
+  "bt2_failure_examples": "PASS: distinct from lost; both methods wrong in official and development",
+  "bt2_notebook_examples_only_refresh": "PASS",
+  "active_local_paths": "compliance_paths.json",
+  "broken_image_reference_repaired": "HISTOGRAM_BOUNDARY_CALIBRATION.md",
+  "bt3_bt4_changed": false,
+  "archive_created": false,
+  "new_research": false
+}

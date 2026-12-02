@@ -1,0 +1,66 @@
+{
+  "task": "BT1",
+  "frontend_lock": {
+    "frontend": "H1",
+    "spec": {
+      "frame_ms": 30,
+      "hop_ms": 10,
+      "window": "hamming",
+      "remove_dc": true,
+      "bins": 48,
+      "smoothing_sigma": 3.0,
+      "prominence_fraction": 0.08,
+      "minimum_peak_count": 0.5,
+      "peak_distance_bins": 4,
+      "weight": 1.0,
+      "minimum_speech_ms": 60,
+      "padding_ms": 20,
+      "energy_scale": "log10_db",
+      "fallback": "otsu_then_full_span_flagged",
+      "centroid": "rfft_magnitude_Hz"
+    },
+    "guard_digest": "233b41536dc6cf3bdcc80158031382b9ec98a9167176d00e98753eae924fc628",
+    "selection": "agent-visual-reference boundary calibration before new recognition fits",
+    "calibration_spec_sha256": "53dc3c0e10d9a0394c6e997ab42597f66890e568f6335737c4850ea6fd9c5cb3",
+    "label_source": "AGENT_VISUAL_REFERENCE_AUTHORIZED_BY_USER",
+    "manual_boundary_metrics": "LABEL_CONDITIONAL_NOT_INDEPENDENT_GT",
+    "binary_search": "NOT_RUN",
+    "downstream_retuning_allowed": false
+  },
+  "frame_ms": 30,
+  "hop_ms": 10,
+  "window": "symmetric_Hamming",
+  "DC": "crop_global_mean_removed",
+  "region": "middle-third sample interval; select fully-contained frames; flagged nearest-frame fallback if none",
+  "labels": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "seed": 42,
+  "templates": "frame mean -> utterance mean -> speaker mean -> equal speaker class mean for K1",
+  "matching": "Euclidean between query mean and templates; minimum over K then classes; deterministic label order",
+  "forbidden_baseline": [
+    "L2",
+    "D2",
+    "StandardScaler",
+    "framewise"
+  ],
+  "official_test": "SEALED_NOT_RUN",
+  "manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "folds_sha256": "0f6b31990cfb79bda856322e68f7a26305a7a3ec46816a848bb0b5b99f0c4ccb",
+  "nfft": [
+    512,
+    1024,
+    2048
+  ],
+  "representation": "full unnormalized abs FFT",
+  "dimensions": [
+    512,
+    1024,
+    2048
+  ],
+  "boundary_labels": "agent visual reference authorized for calibration, 19 fit / 6 validation diagnostic"
+}

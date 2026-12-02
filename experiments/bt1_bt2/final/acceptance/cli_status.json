@@ -1,0 +1,82 @@
+[
+  {
+    "case": "bt1_default",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 9,
+    "SVG": 9
+  },
+  {
+    "case": "bt2_default",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 10,
+    "SVG": 10
+  },
+  {
+    "case": "bt1_N2048",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  },
+  {
+    "case": "bt2_K2",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  },
+  {
+    "case": "unknown_wav",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  },
+  {
+    "case": "custom_labeled_noise",
+    "pass_": true,
+    "scopes": [
+      "all development train",
+      "all development train"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  },
+  {
+    "case": "bt1_development",
+    "pass_": true,
+    "scopes": [
+      "held-out speaker fold 3",
+      "held-out speaker fold 3"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  },
+  {
+    "case": "bt2_development",
+    "pass_": true,
+    "scopes": [
+      "held-out speaker fold 0",
+      "held-out speaker fold 0"
+    ],
+    "PNG": 0,
+    "SVG": 0
+  }
+]

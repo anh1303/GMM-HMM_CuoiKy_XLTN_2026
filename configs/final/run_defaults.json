@@ -1,0 +1,19 @@
+{
+  "registry": "configs/final/delivery_registry.json",
+  "mode": "compare",
+  "gain": 1.0,
+  "add_noise": false,
+  "snr_db": 10.0,
+  "noise_seed": 42,
+  "audio_path": null,
+  "true_label": null,
+  "show_figures": true,
+  "show_intermediate": true,
+  "show_all_files": true,
+  "save_figures": true,
+  "play_audio": true,
+  "output_dir": "outputs",
+  "baseline_fft_nfft": 512,
+  "baseline_mfcc_k": 4,
+  "result_set": "official"
+}

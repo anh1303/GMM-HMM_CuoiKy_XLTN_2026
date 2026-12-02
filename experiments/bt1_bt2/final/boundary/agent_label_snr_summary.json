@@ -1,0 +1,17 @@
+[
+  {
+    "nominal_snr_db": 20,
+    "n": 125,
+    "mean_agent_region_snr_db": 24.300574119704667
+  },
+  {
+    "nominal_snr_db": 10,
+    "n": 125,
+    "mean_agent_region_snr_db": 14.302345573255849
+  },
+  {
+    "nominal_snr_db": 0,
+    "n": 125,
+    "mean_agent_region_snr_db": 4.305874263778951
+  }
+]

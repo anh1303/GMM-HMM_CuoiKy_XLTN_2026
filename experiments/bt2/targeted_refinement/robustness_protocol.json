@@ -1,0 +1,10 @@
+{
+  "targets": [
+    "c0_mean_K2",
+    "scaled_hard_K4"
+  ],
+  "conditions": "gain0.5/2; AWGN20/10/0dB,original+101/202/303/404",
+  "new_fits": 0,
+  "selected_before_robustness": "two tied129/140 development alternatives; simple meanK2 vs retained-c0 hardK4; incumbent robustness reused",
+  "stopping_rule": "only two named alternatives,do not evaluate official test or expand temperature/weights"
+}

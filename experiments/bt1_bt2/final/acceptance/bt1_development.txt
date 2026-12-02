@@ -1,0 +1,245 @@
+
+BT1 · HISTOGRAM H1 · COMPARE
+┌────────────────────────┬───────────────────────────────────────────────────────┐
+│ Cấu hình               │ Giá trị                                               │
+├────────────────────────┼───────────────────────────────────────────────────────┤
+│ Tập báo cáo            │ DEVELOPMENT · grouped OOF, fold-local calibration     │
+│ Final model            │ fft_utterance_l2                                      │
+│ Gain / noise           │ 1.0 / False · SNR 10dB · seed 42                      │
+│ File thực sự inference │ Data/Dataset_vowels/NguyenAmHuanLuyen-16k/03MAB/u.wav │
+│ Tín hiệu               │ 16000 Hz · 23989 mẫu · peak=0.14337                   │
+└────────────────────────┴───────────────────────────────────────────────────────┘
+
+NHẬN DẠNG QUERY · baseline_fft_512 · held-out speaker fold 3
+┌───────────────────┬───────────────────┬───────────────┬──────────┐
+│ Speech start/end  │ Threshold log-STE │ Stable frames │ Fallback │
+├───────────────────┼───────────────────┼───────────────┼──────────┤
+│ 0.5600 / 0.8700 s │ -45.957 dB        │ 7             │ không    │
+└───────────────────┴───────────────────┴───────────────┴──────────┘
+┌───────────┬───────────────────────────────┐
+│ Nguyên âm │ Native cost (nhỏ hơn tốt hơn) │
+├───────────┼───────────────────────────────┤
+│ a         │ 19.186651                     │
+│ e         │ 15.884994                     │
+│ i         │ 9.145034                      │
+│ o         │ 20.265150                     │
+│ u         │ 10.357822                     │
+└───────────┴───────────────────────────────┘
+┌───────────┬─────────┬──────────┐
+│ Nhãn thật │ Dự đoán │ Đúng/Sai │
+├───────────┼─────────┼──────────┤
+│ u         │ i       │ SAI      │
+└───────────┴─────────┴──────────┘
+
+NHẬN DẠNG QUERY · fft_utterance_l2 · held-out speaker fold 3
+┌───────────────────┬───────────────────┬───────────────┬──────────┐
+│ Speech start/end  │ Threshold log-STE │ Stable frames │ Fallback │
+├───────────────────┼───────────────────┼───────────────┼──────────┤
+│ 0.5600 / 0.8700 s │ -45.957 dB        │ 7             │ không    │
+└───────────────────┴───────────────────┴───────────────┴──────────┘
+┌───────────┬───────────────────────────────┐
+│ Nguyên âm │ Native cost (nhỏ hơn tốt hơn) │
+├───────────┼───────────────────────────────┤
+│ a         │ 1.075075                      │
+│ e         │ 1.041136                      │
+│ i         │ 0.781177                      │
+│ o         │ 0.932222                      │
+│ u         │ 0.655933                      │
+└───────────┴───────────────────────────────┘
+┌───────────┬─────────┬──────────┐
+│ Nhãn thật │ Dự đoán │ Đúng/Sai │
+├───────────┼─────────┼──────────┤
+│ u         │ u       │ ĐÚNG     │
+└───────────┴─────────┴──────────┘
+
+BẢNG KHẢO SÁT THEO ĐỀ · đọc saved predictions, không vừa chạy lại toàn tập · DEVELOPMENT · grouped OOF, fold-local calibration
+┌──────┬──────────┬─────────────┬───────────┬──────────┐
+│ NFFT │ Số chiều │ Bước tần số │ Đúng/tổng │ Accuracy │
+├──────┼──────────┼─────────────┼───────────┼──────────┤
+│ 512  │ 512      │ 31.2500 Hz  │ 100/140   │ 71.43%   │
+│ 1024 │ 1024     │ 15.6250 Hz  │ 100/140   │ 71.43%   │
+│ 2048 │ 2048     │ 7.8125 Hz   │ 100/140   │ 71.43%   │
+└──────┴──────────┴─────────────┴───────────┴──────────┘
+
+ĐỐI CHIẾU TỪNG FILE · baseline đang chọn và final · DEVELOPMENT · grouped OOF, fold-local calibration
+┌─────────────┬──────┬──────────┬──────┬───────┬──────┬───────────┐
+│ File        │ Thật │ Baseline │ Đ/S  │ Final │ Đ/S  │ Thay đổi  │
+├─────────────┼──────┼──────────┼──────┼───────┼──────┼───────────┤
+│ 01MDA/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 01MDA/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 01MDA/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 01MDA/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 01MDA/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 02FVA/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 02FVA/e.wav │ e    │ o        │ Sai  │ o     │ Sai  │ Cùng sai  │
+│ 02FVA/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 02FVA/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 02FVA/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 03MAB/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 03MAB/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 03MAB/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 03MAB/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 03MAB/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 04MHB/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 04MHB/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 04MHB/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 04MHB/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 04MHB/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 05MVB/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 05MVB/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 05MVB/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 05MVB/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 05MVB/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 06FTB/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 06FTB/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 06FTB/i.wav │ i    │ u        │ Sai  │ u     │ Sai  │ Cùng sai  │
+│ 06FTB/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 06FTB/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 07FTC/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 07FTC/e.wav │ e    │ i        │ Sai  │ e     │ Đúng │ Sửa đúng  │
+│ 07FTC/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 07FTC/o.wav │ o    │ a        │ Sai  │ a     │ Sai  │ Cùng sai  │
+│ 07FTC/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 08MLD/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 08MLD/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 08MLD/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 08MLD/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 08MLD/u.wav │ u    │ i        │ Sai  │ i     │ Sai  │ Cùng sai  │
+│ 09MPD/a.wav │ a    │ e        │ Sai  │ o     │ Sai  │ Cùng sai  │
+│ 09MPD/e.wav │ e    │ i        │ Sai  │ e     │ Đúng │ Sửa đúng  │
+│ 09MPD/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 09MPD/o.wav │ o    │ e        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 09MPD/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 10MSD/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 10MSD/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 10MSD/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 10MSD/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 10MSD/u.wav │ u    │ i        │ Sai  │ i     │ Sai  │ Cùng sai  │
+│ 11MVD/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 11MVD/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 11MVD/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 11MVD/o.wav │ o    │ e        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 11MVD/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 12FTD/a.wav │ a    │ e        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 12FTD/e.wav │ e    │ e        │ Đúng │ o     │ Sai  │ Sai thêm  │
+│ 12FTD/i.wav │ i    │ i        │ Đúng │ u     │ Sai  │ Sai thêm  │
+│ 12FTD/o.wav │ o    │ i        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 12FTD/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 14FHH/a.wav │ a    │ i        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 14FHH/e.wav │ e    │ i        │ Sai  │ e     │ Đúng │ Sửa đúng  │
+│ 14FHH/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 14FHH/o.wav │ o    │ i        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 14FHH/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 15MMH/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 15MMH/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 15MMH/i.wav │ i    │ u        │ Sai  │ u     │ Sai  │ Cùng sai  │
+│ 15MMH/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 15MMH/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 16FTH/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 16FTH/e.wav │ e    │ a        │ Sai  │ e     │ Đúng │ Sửa đúng  │
+│ 16FTH/i.wav │ i    │ u        │ Sai  │ i     │ Đúng │ Sửa đúng  │
+│ 16FTH/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 16FTH/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 17MTH/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 17MTH/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 17MTH/i.wav │ i    │ i        │ Đúng │ u     │ Sai  │ Sai thêm  │
+│ 17MTH/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 17MTH/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 18MNK/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 18MNK/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 18MNK/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 18MNK/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 18MNK/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 19MXK/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 19MXK/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 19MXK/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 19MXK/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 19MXK/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 20MVK/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 20MVK/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 20MVK/i.wav │ i    │ u        │ Sai  │ i     │ Đúng │ Sửa đúng  │
+│ 20MVK/o.wav │ o    │ u        │ Sai  │ u     │ Sai  │ Cùng sai  │
+│ 20MVK/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 21MTL/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 21MTL/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 21MTL/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 21MTL/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 21MTL/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 22MHL/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 22MHL/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 22MHL/i.wav │ i    │ u        │ Sai  │ u     │ Sai  │ Cùng sai  │
+│ 22MHL/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 22MHL/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 23MTL/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 23MTL/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 23MTL/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 23MTL/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 23MTL/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 24FTL/a.wav │ a    │ i        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 24FTL/e.wav │ e    │ i        │ Sai  │ i     │ Sai  │ Cùng sai  │
+│ 24FTL/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 24FTL/o.wav │ o    │ i        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 24FTL/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 25MLM/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 25MLM/e.wav │ e    │ i        │ Sai  │ i     │ Sai  │ Cùng sai  │
+│ 25MLM/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 25MLM/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 25MLM/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 27MCM/a.wav │ a    │ o        │ Sai  │ o     │ Sai  │ Cùng sai  │
+│ 27MCM/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 27MCM/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 27MCM/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 27MCM/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 28MVN/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 28MVN/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 28MVN/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 28MVN/o.wav │ o    │ e        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 28MVN/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+│ 29MHN/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 29MHN/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 29MHN/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 29MHN/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 29MHN/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 30FTN/a.wav │ a    │ i        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 30FTN/e.wav │ e    │ i        │ Sai  │ e     │ Đúng │ Sửa đúng  │
+│ 30FTN/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 30FTN/o.wav │ o    │ i        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 30FTN/u.wav │ u    │ i        │ Sai  │ u     │ Đúng │ Sửa đúng  │
+└─────────────┴──────┴──────────┴──────┴───────┴──────┴───────────┘
+
+Baseline theo đề: baseline_fft_512 ; đồng hạng lấy NFFT/K nhỏ nhất; BT2 chỉ chọn tốt nhất trong K2–5.
+
+MA TRẬN NHẦM LẪN · baseline_fft_512 · hàng=thật,cột=dự đoán
+┌────────────────┬────┬────┬─────┬────┬────┬──────┐
+│ Thật / Dự đoán │ a  │ e  │ i   │ o  │ u  │ FAIL │
+├────────────────┼────┼────┼─────┼────┼────┼──────┤
+│ a              │ 22 │ 2  │ 3   │ 1  │ 0  │ 0    │
+│ e              │ 1  │ 20 │ 6   │ 1  │ 0  │ 0    │
+│ i              │ 0  │ 0  │ 23★ │ 0  │ 5  │ 0    │
+│ o              │ 1  │ 3  │ 4   │ 19 │ 1  │ 0    │
+│ u              │ 0  │ 0  │ 12! │ 0  │ 16 │ 0    │
+└────────────────┴────┴────┴─────┴────┴────┴──────┘
+★ Đúng nhiều nhất: i (23 lần); ! Sai nhiều nhất: /u/→/i/ (12 lần). Giữ tất cả đồng hạng.
+
+MA TRẬN NHẦM LẪN · fft_utterance_l2 · hàng=thật,cột=dự đoán
+┌────────────────┬─────┬────┬────┬─────┬─────┬──────┐
+│ Thật / Dự đoán │ a   │ e  │ i  │ o   │ u   │ FAIL │
+├────────────────┼─────┼────┼────┼─────┼─────┼──────┤
+│ a              │ 26★ │ 0  │ 0  │ 2   │ 0   │ 0    │
+│ e              │ 0   │ 24 │ 2  │ 2   │ 0   │ 0    │
+│ i              │ 0   │ 0  │ 23 │ 0   │ 5!  │ 0    │
+│ o              │ 1   │ 0  │ 0  │ 26★ │ 1   │ 0    │
+│ u              │ 0   │ 0  │ 2  │ 0   │ 26★ │ 0    │
+└────────────────┴─────┴────┴────┴─────┴─────┴──────┘
+★ Đúng nhiều nhất: a, o, u (26 lần); ! Sai nhiều nhất: /i/→/u/ (5 lần). Giữ tất cả đồng hạng.
+
+SO SÁNH VỚI baseline_fft_512
+┌──────────────────┬───────────┬──────────┬──────────┐
+│ Phương án        │ Đúng/tổng │ Accuracy │ Macro-F1 │
+├──────────────────┼───────────┼──────────┼──────────┤
+│ baseline_fft_512 │ 100/140   │ 71.43%   │ 0.7243   │
+│ fft_utterance_l2 │ 125/140   │ 89.29%   │ 0.8936   │
+└──────────────────┴───────────┴──────────┴──────────┘
+Sửa đúng 28 · sai thêm 3 · Δaccuracy +17.86 điểm phần trăm · giảm lỗi tương đối +62.50%
+
+Query có gain/noise được inference lại thật. Bảng tổng hợp là saved results của toàn tập đã nêu; score/margin không phải xác suất confidence.

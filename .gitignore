@@ -38,16 +38,42 @@ ENV/
 # Shared/group plans (including BT3/BT4 in MASTER_EXPERIMENT_PLAN.md)
 # remain versionable; ignore only this personal BT1/BT2 research plan.
 /plan/BT1_BT2_RESEARCH_PLAN.md
+/DEMO_QUICK_START.md
+# Local assistant tooling for notebook construction / delivery verification
+/scripts/internal/delivery/
 /reports/*
 !/reports/handoff/
 /reports/handoff/*
 !/reports/handoff/BT3_BT4_HANDOFF.md
 
 # Generated experiment/model artifacts (source datasets are versioned)
-/experiments/
-/models/
+/experiments/*
+!/experiments/.gitignore
+!/experiments/bt1_bt2/
+/experiments/bt1_bt2/*
+!/experiments/bt1_bt2/final/
+!/experiments/bt2/
+/experiments/bt2/*
+!/experiments/bt2/targeted_refinement/
+/models/*
+!/models/vowels/
 *.pkl
 *.joblib
+!/models/vowels/*.pkl
+!/experiments/bt1_bt2/final/**/*.pkl
+!/experiments/bt2/targeted_refinement/**/*.pkl
+
+# Regenerable output figures/audio and large local noise realizations
+/outputs/
+/experiments/bt1_bt2/final/noise/**/*.npz
+
+# Personal contribution tracking stays local
+contribution.md
+CONTRIBUTION.md
+contributions.md
+CONTRIBUTIONS.md
+CONTRIBUTION_TRACKER.md
+/experiments/bt1_bt2/final/specifications/contribution_history.txt
 
 # Phase 00 local audit outputs; retain scripts, patches and README
 /preflight/*.md
@@ -66,3 +92,5 @@ ENV/
 .matplotlib/
 .coverage
 htmlcov/
+
+/local_docs/

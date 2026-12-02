@@ -1,0 +1,22 @@
+01_BT1_FFT_Vowel_Recognition.ipynb cell 1 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 4 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 8 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 11 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 14 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 18 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 22 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 25 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb cell 28 PASS
+01_BT1_FFT_Vowel_Recognition.ipynb COMPLETE 9
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 1 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 4 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 8 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 11 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 14 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 18 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 21 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 24 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 28 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 31 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb cell 34 PASS
+02_BT2_MFCC_Vowel_Recognition.ipynb COMPLETE 11

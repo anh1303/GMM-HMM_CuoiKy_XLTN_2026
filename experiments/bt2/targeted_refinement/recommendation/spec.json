@@ -1,0 +1,83 @@
+{
+  "id": "c0_mean_K2",
+  "locked_at_utc": "2026-12-02T11:38:57.894911+00:00",
+  "config": {
+    "family": "mfcc",
+    "frontend": "H1",
+    "region": "middle",
+    "k": 2,
+    "standardize": true,
+    "suppress_c0": true,
+    "framewise": false
+  },
+  "matching": "negative min_k Euclidean(mean_t(z_t),centroid_class_k)",
+  "transform": "train StandardScaler then c0=0 for both clustering and inference",
+  "frontend_spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 3.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "dsp": {
+    "audio": {
+      "sample_rate": 16000,
+      "dtype": "float64",
+      "allow_downmix": false,
+      "allow_resample": false
+    },
+    "framing": {
+      "frame_ms": 30,
+      "hop_ms": 10,
+      "window": "hamming_symmetric",
+      "center": false,
+      "short_fallback": "zero_pad_one_frame_flagged"
+    },
+    "mfcc": {
+      "preemphasis": 0.97,
+      "n_fft": 512,
+      "n_mels": 26,
+      "fmin": 0,
+      "fmax": 8000,
+      "mel": "HTK",
+      "mel_norm": null,
+      "power_normalization": null,
+      "log_floor": 1e-12,
+      "log_base": "e",
+      "dct_type": 2,
+      "dct_norm": "ortho",
+      "include_c0": true,
+      "n_mfcc": 13,
+      "delta_width": 9,
+      "delta_mode": "nearest",
+      "delta_context": "full_speech_then_slice",
+      "utterance_cmvn": false
+    }
+  },
+  "label_order": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "train_manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "folds_sha256": "0f6b31990cfb79bda856322e68f7a26305a7a3ec46816a848bb0b5b99f0c4ccb",
+  "learned_parameters_reused_from": "models/vowels/mfcc_suppress_c0.pkl",
+  "source_checkpoint_sha256": "5487ea9524e8e409ae965ce23d3a7a4d62ec9cd10704410dd85b612a87baee90",
+  "rationale": "tied best clean129/140; simpler meanK2; lower fold SD; gain and AWGN stronger than retained-c0 hardK4; nested c0_mean128/140,not an independent test",
+  "research_scoring_source_sha256": "669752f1aee907ade9fff85f6ef6e7a06b5ccdddb2fdc04890dc099b2d1426c6",
+  "numerical_source_sha256": "25b4bee02c232a312a2ce4b26b6d1949dc7bf15cf6f0877c58849e659e32b3b8",
+  "official_test_previously_seen": true,
+  "production_migration": false
+}

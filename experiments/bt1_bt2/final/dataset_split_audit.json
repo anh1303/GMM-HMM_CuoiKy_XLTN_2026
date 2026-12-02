@@ -1,0 +1,30 @@
+{
+  "train_files": 140,
+  "train_speakers": 28,
+  "test_files": 70,
+  "test_speakers": 14,
+  "speaker_overlap": [],
+  "content_hash_overlap": [],
+  "assignment_expected": {
+    "train_files": 105,
+    "train_speakers": 21,
+    "test_files": 105,
+    "test_speakers": 21
+  },
+  "actual_split_preserved": true,
+  "labels_from": "filenames inside the user-confirmed labeled test directory",
+  "train_per_label": {
+    "a": 28,
+    "e": 28,
+    "i": 28,
+    "o": 28,
+    "u": 28
+  },
+  "test_per_label": {
+    "a": 14,
+    "e": 14,
+    "i": 14,
+    "o": 14,
+    "u": 14
+  }
+}

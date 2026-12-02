@@ -1,0 +1,44 @@
+{
+  "fft_candidates": [
+    "baseline_fft_512",
+    "fft_peak",
+    "fft_rms",
+    "fft_log",
+    "fft_frame_l2",
+    "fft_utterance_l2",
+    "fft_cep2ms",
+    "fft_cep2ms_D2",
+    "fft_utterance_l2_D2",
+    "fft_nominee_1024",
+    "fft_nominee_2048"
+  ],
+  "mfcc_candidates": [
+    "mfcc_scaled_mean_K2",
+    "mfcc_scaled_hard_K2",
+    "mfcc_scaled_mean_K3",
+    "mfcc_scaled_hard_K3",
+    "mfcc_scaled_mean_K4",
+    "mfcc_scaled_hard_K4",
+    "mfcc_scaled_mean_K5",
+    "mfcc_scaled_hard_K5",
+    "mfcc_scaled_hard_K5_D2",
+    "mfcc_scaled_hard_K4_D2",
+    "mfcc_scaled_hard_K5_soft10",
+    "mfcc_scaled_hard_K4_soft10",
+    "mfcc_robust_scaler",
+    "mfcc_suppress_c0"
+  ],
+  "mfcc_stageA": [
+    "mfcc_scaled_mean_K2",
+    "mfcc_scaled_hard_K2",
+    "mfcc_scaled_mean_K3",
+    "mfcc_scaled_hard_K3",
+    "mfcc_scaled_mean_K4",
+    "mfcc_scaled_hard_K4",
+    "mfcc_scaled_mean_K5",
+    "mfcc_scaled_hard_K5"
+  ],
+  "fft_clean_nominee": "fft_cep2ms",
+  "mfcc_clean_nominee": "mfcc_scaled_hard_K4",
+  "status": "development/model-selection; recommendation after robustness"
+}

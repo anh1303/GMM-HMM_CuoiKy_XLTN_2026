@@ -1,0 +1,16 @@
+{
+  "backend": "MacOSX",
+  "figure_count": 9,
+  "titles": [
+    "Weighted Histogram · all development train · selected frames=9",
+    "Năm vector lớp · baseline_fft_512 · all development train",
+    "Bảng khảo sát theo đề · fold-local grouped OOF",
+    "baseline_fft_512 · 56/70 · xanh: đúng nhiều nhất; đỏ: sai nhiều nhất",
+    "Raw mean",
+    "baseline_fft_512 → /i/\nall development train",
+    "fft_utterance_l2 · 61/70 · xanh: đúng nhiều nhất; đỏ: sai nhiều nhất",
+    "Waveform và spectrogram của cùng query",
+    "Frame stable thật"
+  ],
+  "status": "WINDOWS_REQUESTED"
+}

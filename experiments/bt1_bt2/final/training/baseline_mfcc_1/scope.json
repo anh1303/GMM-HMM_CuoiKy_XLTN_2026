@@ -1,0 +1,6 @@
+{
+  "scope": "training resubstitution; evaluation on the same140 files used for fitting",
+  "new_fits": 0,
+  "independent_validation": false,
+  "test_audio_read": false
+}

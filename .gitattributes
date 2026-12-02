@@ -1,0 +1,9 @@
+# Keep locked evidence byte-identical, including CSV CRLF and extracted text.
+*.pdf binary
+/experiments/** -text -whitespace
+/models/** -text
+/preflight/manifests/** -text
+
+# Production source/config hashes must survive checkout on other platforms.
+/src/xltn/** text eol=lf
+/configs/final/** text eol=lf

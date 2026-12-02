@@ -1,0 +1,70 @@
+[
+  {
+    "path": "reference_docs/Spectrogram-Cepstrum-and Mel-Frequency Analysis_CMU.pdf",
+    "sha256": "82c0578f48b92e3e6b110e4ae0cf5abdcd572ea23a860d8ddfe677f4ec0749f9"
+  },
+  {
+    "path": "reference_docs/Hands-on lab on Speech Processing-Time-domain processing_2021.pdf",
+    "sha256": "e53f273e7b81a127710564e2e10f74a558c7db56074577650692c9ba33498ed7"
+  },
+  {
+    "path": "reference_docs/Paper_2017_CITA_Hoa_ĐiềuKhiểnBằngGiọngNói.pdf",
+    "sha256": "5403f599143e670c3d7be632dc0ffa8039ddb206130622c9abc4aa98c874d095"
+  },
+  {
+    "path": "reference_docs/Rabiner_Schafer_Introduction to digital speech processing_2008.pdf",
+    "sha256": "916cd1f43f4ab780b4f2d076a57082bea7c74884aae8a1eb05c91b022d3e6b4b"
+  },
+  {
+    "path": "reference_docs/Luận văn_Nhận dạng tiếng nói_LNHuy_2018.pdf",
+    "sha256": "ed47ce086fc588ed2600b2acd41d3f22175d55e9fa435b19bf1d0c5a815ccc7b"
+  },
+  {
+    "path": "reference_docs/A method for silence removal and segmentation of speech signals_Giannakopoulos_2014.pdf",
+    "sha256": "570106e8d3f9eedadbd3f3294a9e18a167f6c5b116ffcb9ecb7f6b8c9b261952"
+  },
+  {
+    "path": "reference_docs/Slide_Nhận dạng tiếng nói rời rạc với HMM_NKDuy.pdf",
+    "sha256": "2c9f9d63cf9cc3f6ceff64b189b4fea7382dcb73821d4fd161d125a6fc0c9de9"
+  },
+  {
+    "path": "reference_docs/Short-Term Frequency Domain Processing of Speech_IIT GUWAHATI Virtual Lab.pdf",
+    "sha256": "49f46480d9903912cad283b0b4cd0d58701e8714e8a3f8c8f789ca0963719d27"
+  },
+  {
+    "path": "reference_docs/mml-book.pdf",
+    "sha256": "3f87b70c64a35d30ec4e565b4d5cfd18fe913002d3b3bed44691c7d0838911bc"
+  },
+  {
+    "path": "reference_docs/A ROBUST SPEAKER CLUSTERING ALGORITHM (2003).pdf",
+    "sha256": "62de4d523cc45740d0dc71bcd47e9b0b9b78a3997d9ae109bcfdc10b64e52fd0"
+  },
+  {
+    "path": "reference_docs/Chapter6_SPEECH SIGNAL PROCESSING_NKDuy.pdf",
+    "sha256": "ad59aa3da530777b64cab70c5522cac12df2cbbdfecbff10623f69109c923747"
+  },
+  {
+    "path": "reference_docs/Luận văn_PHÂN TÍCH FORMANT CÁC NGUYÊN ÂM_PĐThiện_2021.pdf",
+    "sha256": "b0646b7e6ed58356c8059fae825fe2e83e2762be01eaa74d1af98be9e437dbda"
+  },
+  {
+    "path": "reference_docs/A tutorial on HMM and selected applications in speech recognition_Rabiner_1989.pdf",
+    "sha256": "acb822b9807c38773af7f9170154ac22938b284288c197164f41ea8f5a301a5a"
+  },
+  {
+    "path": "reference_docs/Hands-on lab on Speech Processing-Frequency-domain processing_2021.pdf",
+    "sha256": "5eb00d67e685ecb48d2b2bce6693af9b57f0992028d81f27ec5e8e7a46879a38"
+  },
+  {
+    "path": "reference_docs/CITA_SoSanhPhuongPhapDuongBaoPhovaPhuongPhapAnhPhoTrongTimKiemAmNhac_NKDuy_2021.pdf",
+    "sha256": "0de9363dc8c2445d66c7045cf00c736b1ed297e8604ad5fcc0850fb88cb5de5f"
+  },
+  {
+    "path": "docs/Template_BaoCao.docx",
+    "sha256": "a897061f10cd94fb4b89938f5a4e02a37961a51d9941927fe42d84836ca725d3"
+  },
+  {
+    "path": "docs/K23KTMT_Yêu cầu bài thi CK_Phân tích phổ và nhận dạng tiếng nói.docx",
+    "sha256": "b29aa0ff14af607555541b5f20b287b3887d0968316ab5b689a399ca3d5c4081"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "frontend": "H1",
+  "spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 1.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "guard_digest": "22b22b4d298056c97426b1bb165a4d86bee96d4d16938510878c28eee8ba4605",
+  "selection": "energy-only weighted histogram; no centroid requirement or accuracy search",
+  "rationale": "simple literature-grounded adaptation; no confirmed boundary annotations; diagnostics are proxies only",
+  "manual_boundary_metrics": "PENDING",
+  "binary_search": "PENDING",
+  "downstream_retuning_allowed": false
+}

@@ -1,0 +1,468 @@
+{
+  "id": "raw_mean_K5",
+  "policy": "raw",
+  "k": 5,
+  "matching": "mean",
+  "config": {
+    "family": "mfcc",
+    "frontend": "H1",
+    "region": "middle",
+    "k": 5
+  },
+  "n_samples": 140,
+  "n_labeled": 140,
+  "n_unknown_truth": 0,
+  "accuracy": 0.8357142857142857,
+  "metric_scope": "all labeled utterances; technical failures in denominator",
+  "macro_f1": 0.8352403514364755,
+  "failure_count": 0,
+  "failure_rate": 0.0,
+  "per_class_recall": {
+    "a": 0.8571428571428571,
+    "e": 0.7857142857142857,
+    "i": 0.75,
+    "o": 0.8571428571428571,
+    "u": 0.9285714285714286
+  },
+  "confusion_counts": [
+    [
+      24,
+      3,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      4,
+      22,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      21,
+      1,
+      5,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      24,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      26,
+      0
+    ]
+  ],
+  "confusion_rows": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "confusion_columns": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u",
+    "FAIL"
+  ],
+  "fold_metrics": {
+    "0": {
+      "n_samples": 30,
+      "n_labeled": 30,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8333333333333334,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8324009324009325,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8333333333333334,
+        "e": 0.8333333333333334,
+        "i": 0.6666666666666666,
+        "o": 1.0,
+        "u": 0.8333333333333334
+      },
+      "confusion_counts": [
+        [
+          5,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          5,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    },
+    "1": {
+      "n_samples": 30,
+      "n_labeled": 30,
+      "n_unknown_truth": 0,
+      "accuracy": 0.7666666666666667,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.7652680652680653,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8333333333333334,
+        "e": 0.8333333333333334,
+        "i": 0.6666666666666666,
+        "o": 0.6666666666666666,
+        "u": 0.8333333333333334
+      },
+      "confusion_counts": [
+        [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          4,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          5,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    },
+    "2": {
+      "n_samples": 30,
+      "n_labeled": 30,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8333333333333334,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8365634365634366,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8333333333333334,
+        "e": 0.6666666666666666,
+        "i": 0.8333333333333334,
+        "o": 0.8333333333333334,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          5,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    },
+    "3": {
+      "n_samples": 25,
+      "n_labeled": 25,
+      "n_unknown_truth": 0,
+      "accuracy": 0.92,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.9195959595959596,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 1.0,
+        "e": 0.8,
+        "i": 0.8,
+        "o": 1.0,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    },
+    "4": {
+      "n_samples": 25,
+      "n_labeled": 25,
+      "n_unknown_truth": 0,
+      "accuracy": 0.84,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8422222222222222,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8,
+        "e": 0.8,
+        "i": 0.8,
+        "o": 0.8,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    }
+  },
+  "fold_accuracy_mean": 0.8386666666666667,
+  "fold_accuracy_sample_sd": 0.05444671197092111,
+  "model_folder": "experiments/bt2/targeted_refinement/models/raw_K5",
+  "model_bytes": 63738,
+  "origins": {
+    "0": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold0.pkl",
+    "1": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold1.pkl",
+    "2": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold2.pkl",
+    "3": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold3.pkl",
+    "4": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold4.pkl"
+  },
+  "seconds": 0.00829795899335295
+}

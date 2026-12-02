@@ -1,0 +1,27 @@
+{
+  "targets": [
+    "baseline_fft_1024",
+    "fft_nominee_1024",
+    "fft_utterance_l2",
+    "baseline_mfcc_5",
+    "mfcc_scaled_hard_K4",
+    "mfcc_suppress_c0"
+  ],
+  "conditions": [
+    "clean_reuse",
+    "gain0.5",
+    "gain2",
+    "AWGN20/10/0dB"
+  ],
+  "seeds": [
+    "original",
+    101,
+    202,
+    303,
+    404
+  ],
+  "new_fits": 0,
+  "training": "clean folds only",
+  "noise_power_reference": "historical clean D0 crop; nominal not true-speech SNR",
+  "stopping_rule": "only listed targets, no augmentation or detector retuning"
+}

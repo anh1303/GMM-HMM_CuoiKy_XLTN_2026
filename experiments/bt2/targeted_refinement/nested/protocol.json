@@ -1,0 +1,33 @@
+{
+  "outer": "existing locked5 speaker folds",
+  "inner": "3 GroupKFold,shuffle=True,random_state42",
+  "families": {
+    "scaled_mean": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "scaled_hard": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "c0_mean": [
+      2,
+      4
+    ],
+    "c0_hard": [
+      2,
+      4
+    ]
+  },
+  "selection": "within1 inner correct file of maximum choose smallerK; all outer scores reported,never expand candidates",
+  "same_centroids_reuse": true,
+  "inner_frontend_calibration": "same locked policy using inner train boundary labels only",
+  "maximum_inner_fits": 90,
+  "outer_models": "reuse existing exact train-fold models and scores",
+  "new_candidate_geometries": 0,
+  "purpose": "bounded model-selection stability check,not a new search or unbiased independent test"
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "policy": "scaled",
+    "k": 2,
+    "fold": 0
+  },
+  {
+    "policy": "scaled",
+    "k": 3,
+    "fold": 0
+  },
+  {
+    "policy": "scaled",
+    "k": 4,
+    "fold": 0
+  },
+  {
+    "policy": "scaled",
+    "k": 5,
+    "fold": 0
+  },
+  {
+    "policy": "c0",
+    "k": 4,
+    "fold": 0
+  },
+  {
+    "policy": "c0",
+    "k": 4,
+    "fold": 1
+  },
+  {
+    "policy": "c0",
+    "k": 4,
+    "fold": 2
+  },
+  {
+    "policy": "c0",
+    "k": 4,
+    "fold": 3
+  },
+  {
+    "policy": "c0",
+    "k": 4,
+    "fold": 4
+  }
+]

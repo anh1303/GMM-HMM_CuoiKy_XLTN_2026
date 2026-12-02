@@ -1,0 +1,1468 @@
+{
+  "version": 2,
+  "frontend": "H1",
+  "frontend_spec": "configs/final/histogram_frontend.json",
+  "dsp": "configs/final/dsp.json",
+  "labels": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "manifest": "preflight/manifests/train_vowels.csv",
+  "manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "folds": "preflight/manifests/proposed_vowel_folds.csv",
+  "folds_sha256": "0f6b31990cfb79bda856322e68f7a26305a7a3ec46816a848bb0b5b99f0c4ccb",
+  "final": {
+    "bt1": "fft_utterance_l2",
+    "bt2": "mfcc_suppress_c0"
+  },
+  "methods": {
+    "baseline_fft_512": {
+      "task": "bt1",
+      "config": {
+        "family": "fft",
+        "frontend": "H1",
+        "region": "middle",
+        "nfft": 512
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_fft_512/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_fft_512/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold0.pkl",
+          "sha256": "eb4f63196b2921d86af136a7ed52c5dd5fa2181e7f8b5b1471405ae915c6cb3c",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold1.pkl",
+          "sha256": "dea48e80c09478c9a26ab645f7059744fcfb4f05500870e2829e15466350acdd",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold2.pkl",
+          "sha256": "3d7c9974cfaeb330a2f5a16c5254e2b382463eae756ff614a6dfb1e78197780a",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold3.pkl",
+          "sha256": "a5fe8b4f0d864b5f3e5e5c466191dbb4576562e061458b03fd8465946248d6af",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold4.pkl",
+          "sha256": "4fb14cd4e1742e58cadb1d7219ea987a5915adbb9573b8ee3bd2484c99021dea",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_fft_512.pkl",
+        "sha256": "6addbd6c1420823964f9636f48cbc1cdf7397e9c2650dfb855e3c94324cc50bf",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_fft_512/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_fft_512/metrics.json"
+    },
+    "baseline_fft_1024": {
+      "task": "bt1",
+      "config": {
+        "family": "fft",
+        "frontend": "H1",
+        "region": "middle",
+        "nfft": 1024
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_fft_1024/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_fft_1024/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold0.pkl",
+          "sha256": "b31f464fc6555115f5cd875d3dfada04cd993e8f05da1fae24ef4bf7a230f78a",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold1.pkl",
+          "sha256": "7c36f0568f118bcdf2d069a27d800ffd78c37e4a3072f730542e3a8951b929d2",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold2.pkl",
+          "sha256": "6926576cafda6b64c1b67e1cedf77a1058f52e25370460c4190f04bb27144b56",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold3.pkl",
+          "sha256": "095f56bd45530f9e2adf057b3922ca85d89ea0d91de2d2174d2eec80b9cd2ade",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold4.pkl",
+          "sha256": "f71b9dfea3c1b6b77dca335c2f82fed497b692fe8d2da245bde41bd200e643de",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_fft_1024.pkl",
+        "sha256": "25e52099f6643ff52bcec59011471bc60c95245bdf56d9c7b59e1013527bf5da",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_fft_1024/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_fft_1024/metrics.json"
+    },
+    "baseline_fft_2048": {
+      "task": "bt1",
+      "config": {
+        "family": "fft",
+        "frontend": "H1",
+        "region": "middle",
+        "nfft": 2048
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_fft_2048/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_fft_2048/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold0.pkl",
+          "sha256": "adabf9b789be2e3d7c3e973296503efa45b4d1fdf25b0e21380a65f1c116165b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold1.pkl",
+          "sha256": "75dbaf51311c687c046aaaeee68de851f8b9a6892d900394711c54e0a9ce3ae6",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold2.pkl",
+          "sha256": "8f8d8c5c8793f80583a3d2a2327d41a101621b5446173e31a9389de0e765f444",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold3.pkl",
+          "sha256": "62f36134486249a4ab42c3535f11021d68053f2b6e649b44f9194fd0d696410b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold4.pkl",
+          "sha256": "9b7f6000fbda654b6dac48e34cbc05f057a36198f552f939796348dd12d38ecf",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_fft_2048.pkl",
+        "sha256": "f662ca400fe936129dab0b256a32ef85caaa8b657b0375551a64b093e0c46fae",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_fft_2048/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_fft_2048/metrics.json"
+    },
+    "baseline_mfcc_1": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 1
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold0.pkl",
+          "sha256": "99c59dd7e8ab6998137f95c27b255af30e9bb8b1c494cce6b3a2e1e1c14bde36",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold1.pkl",
+          "sha256": "546cdb3ee9129d3c77209adeeee53f84692138f1b9c848a34cb5386ea0fe930b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold2.pkl",
+          "sha256": "74590bc86425679019978e0d70ee7cf18335e45a8df0f99e476f2344fbe1a546",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold3.pkl",
+          "sha256": "c8464f5c1e33428b12a7844ce91aeefae3dd1d3f336730c71afa06adf64e38f1",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold4.pkl",
+          "sha256": "7d9aaacd69af38a8db1f6c8d833bd78f029b1ac51563d4ae722e2c04a3a09774",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_mfcc_1.pkl",
+        "sha256": "5962f17d82548716d1edf1726d7fa5f301e3bb29da8ba58b89d6a74dd6d0d155",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_mfcc_1/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_mfcc_1/metrics.json"
+    },
+    "baseline_mfcc_2": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 2
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold0.pkl",
+          "sha256": "1a9dbe1ee3e5c3830ddfd88f36d26940605ce0fd9b4b9e480d99cd821e62e852",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold1.pkl",
+          "sha256": "8f7fbbe46501f9ebfd22e32af7e823da5091a6943a8314e80ce23022ec65002f",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold2.pkl",
+          "sha256": "a5e78babe1c651749d14c6583f273c78e09ef34d89058f97bcd9a4496466d238",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold3.pkl",
+          "sha256": "2f20626fefc88b2370209b16d8599f2ff4288a0c87e434e1f4d46f85222e886d",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold4.pkl",
+          "sha256": "3ac8eba358a1b4bed916018b3de361c1dd5f27b55cc9035ac8779b9a938ed8a1",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_mfcc_2.pkl",
+        "sha256": "2a7821612653e6d978d88b339278161c04e4e14947259a4bfe74daaa8c498a34",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_mfcc_2/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_mfcc_2/metrics.json"
+    },
+    "baseline_mfcc_3": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 3
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold0.pkl",
+          "sha256": "3946f19d02341b50f047e026e4b2e5ddf8530fa8c1e4b7f997c9ae606049532e",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold1.pkl",
+          "sha256": "8df278f240e8195055c1ebb7bf28eac89110efe4dcfbd5a74eb1a254e0770566",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold2.pkl",
+          "sha256": "3c1baa5b655f248e02ea6cd9b61210ccd84dde635b664b66537f6533205edfd4",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold3.pkl",
+          "sha256": "f3b906a6cc77616be2f877f2edfb026e0ca42bf0eec3ccc06baf57f8b44550b1",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold4.pkl",
+          "sha256": "66b8df67f5a2baed0c7787c8faf02b5b748e04d7dbe430b477ab47cd28e4ab0b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_mfcc_3.pkl",
+        "sha256": "e27572c1330f74030549c859dea5a37d18dc9dd7f5f35bac0a9020d3145fc370",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_mfcc_3/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_mfcc_3/metrics.json"
+    },
+    "baseline_mfcc_4": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 4
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold0.pkl",
+          "sha256": "a6b5964c275fb7c4b7e58bc024add7b8b8b3da51ea99a8e5a87cd23c907fe169",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold1.pkl",
+          "sha256": "0f99dcfd0e081d638581850f052ddc174ca1b0ade99a39960c65ca7f9a5e9182",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold2.pkl",
+          "sha256": "46bf09cc79d242c96561a523cdee72d2beb5d75c1b2ee150b8f133dfafce6666",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold3.pkl",
+          "sha256": "2f223fe2fd57884b0b035ee474c12ce8348a285e10ef4554a0205d9fd4f28586",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold4.pkl",
+          "sha256": "f3a517168e0746d04bf66a31d1552925a2f1b62f603b77605656d83bb9ae7ab5",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_mfcc_4.pkl",
+        "sha256": "92360b8644ffb8547740b5381d95739f789fd3a793403b2c11ef7c06404830c8",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_mfcc_4/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_mfcc_4/metrics.json"
+    },
+    "baseline_mfcc_5": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 5
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold0.pkl",
+          "sha256": "a927c57dba93e12667e2d8df384263f90c6c1d7b2842108f9423c1f7491dd095",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold1.pkl",
+          "sha256": "38bf0c3e2c7c4e8c400b3f818ae283757e641370f7fba38df7ae9e8bcdf8841c",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold2.pkl",
+          "sha256": "83ba23222752042acca6d794d638b847b4eee7e009c4dcfa319b26378f9350dc",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold3.pkl",
+          "sha256": "d466e47cff1c9e9371b9d9903a75c7089cfddea59739a42f7fb2c02db31db09c",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold4.pkl",
+          "sha256": "f7f6cf92ea739d68f210517d4d90375ffac2f5020acdf0d6fccc5cb95e1d0cfe",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/baseline_mfcc_5.pkl",
+        "sha256": "0ed806aab333da5e242f1de4058c2ab2b1fa77ad413b988a81a1c5cda9d82972",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/baseline_mfcc_5/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/baseline_mfcc_5/metrics.json"
+    },
+    "fft_utterance_l2": {
+      "task": "bt1",
+      "config": {
+        "family": "fft",
+        "frontend": "H1",
+        "region": "middle",
+        "nfft": 512,
+        "utterance_l2": true,
+        "class_unit": true
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/fft_utterance_l2/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/fft_utterance_l2/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold0.pkl",
+          "sha256": "791424f1cad55d3ead76ffabc9c96483ad4a8cffb9e9969d47fcba51d550074a",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold1.pkl",
+          "sha256": "5331631f182d5e205564698f580ac7658203965519ea22c2cc0c22f58395231e",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold2.pkl",
+          "sha256": "cd7429a90afed91d89dc57303ef47cf58ae1d70c00028c24c26d3d203cdadbb7",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold3.pkl",
+          "sha256": "3fd042794f31b367d71bfc8c198fd654d8c347b7ec2f3e7865449a60e019e619",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold4.pkl",
+          "sha256": "475d38d490913a4cd06c6975795b09d5c1076df471f853806791ea4896182527",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/fft_utterance_l2.pkl",
+        "sha256": "12c3c26e7a1d23de937e63886c6e5db03a1e2852e020dc862a31240c9fd1d267",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/fft_utterance_l2/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/fft_utterance_l2/metrics.json"
+    },
+    "mfcc_suppress_c0": {
+      "task": "bt2",
+      "config": {
+        "family": "mfcc",
+        "frontend": "H1",
+        "region": "middle",
+        "k": 2,
+        "standardize": true,
+        "framewise": true,
+        "suppress_c0": true
+      },
+      "scope": "speaker-grouped OOF; boundary calibration train-fold only",
+      "predictions": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/predictions.csv",
+      "metrics": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/metrics.json",
+      "folds": {
+        "0": {
+          "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold0.pkl",
+          "sha256": "a8bcfa9aa04b57a1f0f6577500b2f50ce1020c080e904e7389993c5437eb695b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 2.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "1": {
+          "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold1.pkl",
+          "sha256": "80a09a5048840bf7860bcac4f3d3d857fd93ad9c6f17b475f07d935a6f912d0b",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "2": {
+          "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold2.pkl",
+          "sha256": "e075ce121b43d836f143e06bfa3efc7ab1a1a6df48cc95acbcdb2ca2f3deccbe",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "3": {
+          "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold3.pkl",
+          "sha256": "520a41907fec94e2cf873db62d9b802406ee0ff71cd5ff9fbb1b6014065d0186",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        },
+        "4": {
+          "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold4.pkl",
+          "sha256": "b318fb0e8ecce93c5c824b74c26b9474cf33904c8e099662668abe646ff8b571",
+          "detector_spec": {
+            "frame_ms": 30,
+            "hop_ms": 10,
+            "window": "hamming",
+            "remove_dc": true,
+            "bins": 48,
+            "smoothing_sigma": 3.0,
+            "prominence_fraction": 0.08,
+            "minimum_peak_count": 0.5,
+            "peak_distance_bins": 4,
+            "weight": 1.0,
+            "minimum_speech_ms": 60,
+            "padding_ms": 20,
+            "energy_scale": "log10_db",
+            "fallback": "otsu_then_full_span_flagged",
+            "centroid": "rfft_magnitude_Hz"
+          }
+        }
+      },
+      "all_train": {
+        "path": "models/vowels/mfcc_suppress_c0.pkl",
+        "sha256": "5487ea9524e8e409ae965ce23d3a7a4d62ec9cd10704410dd85b612a87baee90",
+        "detector_spec": {
+          "frame_ms": 30,
+          "hop_ms": 10,
+          "window": "hamming",
+          "remove_dc": true,
+          "bins": 48,
+          "smoothing_sigma": 3.0,
+          "prominence_fraction": 0.08,
+          "minimum_peak_count": 0.5,
+          "peak_distance_bins": 4,
+          "weight": 1.0,
+          "minimum_speech_ms": 60,
+          "padding_ms": 20,
+          "energy_scale": "log10_db",
+          "fallback": "otsu_then_full_span_flagged",
+          "centroid": "rfft_magnitude_Hz"
+        }
+      },
+      "official_predictions": "experiments/bt1_bt2/final/official/mfcc_suppress_c0/predictions.csv",
+      "official_metrics": "experiments/bt1_bt2/final/official/mfcc_suppress_c0/metrics.json"
+    }
+  },
+  "baseline_tie_rule": "highest correct count then smallest NFFT/K; BT2 best restricted to K2–5",
+  "official_test": "EVALUATED_FIXED_METHODS_NO_TUNING",
+  "official_authorized": true,
+  "official_root": "Data/Dataset_vowels/NguyenAmKiemThu-16k",
+  "test_manifest": "experiments/bt1_bt2/final/test_manifest.csv",
+  "test_manifest_sha256": "ecc76398083707ac5bf040c4f4611857917ff85629f3b602ba35882c107fc974",
+  "dsp_sha256": "53e3e8cff3e9b3a51341e32285710796e0bccf4697ca9ab565979b6038808e81",
+  "frontend_spec_sha256": "e492d8a10a623ff10649c72b37d3fd6fe5c08a5214fe5ca67b58194cb6891ddc",
+  "implementation_sha256": {
+    "src/xltn/vowels/frontend.py": "25b4bee02c232a312a2ce4b26b6d1949dc7bf15cf6f0877c58849e659e32b3b8",
+    "src/xltn/dsp.py": "2b38395b066e18b246862eb98a0eec4de4d6c78cc1e96afd44fb98bd81b26149",
+    "src/xltn/features.py": "769c9422d0839b8e1a95a63b3af36db4f5f6a3059e93de0b90d48daf26ba15c0",
+    "src/xltn/segmentation.py": "f72ad678f417ec6a553d9f22259a09e9d7b9497f32fffe32b1fc2c48b09759b2",
+    "src/xltn/bt1/model.py": "c2eebdd58b1ea308b331c9cae3f3050d864a46bd84861a5398ed91e7dd8368df",
+    "src/xltn/bt1/strong.py": "68bbc41e0982fc372d7b4274df0b340f021373cbb629054fdd7ec42b8e574533",
+    "src/xltn/bt1/advanced.py": "11b08243a1632cbbe02f6dc33a67b37b90b4ad201ab470938648f7d013dd1cfa",
+    "src/xltn/bt2/model.py": "af6fd9d13f527601b5e33d25b85eb0d358c377ebe4c8e9caebbc325a1b0d0a88",
+    "src/xltn/bt2/advanced.py": "eff9a0f3d8df9c5c6397a55238a7d738a3b40bd07c7de45e09ffc5aca813df23",
+    "src/xltn/presentation/runtime.py": "d5e64dd42046140cdf3d73382087582090c1287fdb6bdd8b1af8ea2d7b3cf4b4"
+  }
+}

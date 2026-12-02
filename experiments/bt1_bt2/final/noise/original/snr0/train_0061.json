@@ -1,0 +1,15 @@
+{
+  "file_id": "train_0061",
+  "condition": "snr0",
+  "seed": 17526378653512317700,
+  "clean_D0_start": 960,
+  "clean_D0_end": 21599,
+  "speech_power": 0.00017712812048032757,
+  "achieved_snr": 9.64327466553287e-16,
+  "peak": 0.12712065873672668,
+  "above_full_scale_count": 0,
+  "above_full_scale_fraction": 0.0,
+  "hard_clipped": false,
+  "audio_array_sha256": "6cba3bc98b1b511654d8876c7196a0a39899e7066233242e250ce0e83cc3c379",
+  "source_sha256": "9a833911b5701988ab20ba9a553c760945eaef9ca0cab40f28f7e791a32601d1"
+}

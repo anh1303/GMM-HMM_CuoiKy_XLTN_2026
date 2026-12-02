@@ -1,0 +1,16 @@
+{
+  "families": {
+    "A": "raw mean K2–5 reuse",
+    "B": "StandardScaler mean K2–5",
+    "C": "same B scaler/centroids hard K2–5",
+    "D": "c0 suppressed mean/hard K2 and K4"
+  },
+  "learned_configurations_max": 5,
+  "config_budget": 12,
+  "scoring_only_no_refit": true,
+  "optional_controls": "not opened before bounded core results",
+  "shortlist_rule": "compare consistency across five folds,paired errors,variance,robustness and complexity; nested bounded families if selection stability is unclear",
+  "stopping_rule": "complete core matrix,at most two robustness alternatives and one recommendation; no test evaluation or coefficient grid",
+  "official_test_seen_before_research": true,
+  "official_scores_not_selection_inputs": true
+}

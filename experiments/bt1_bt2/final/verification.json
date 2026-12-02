@@ -1,0 +1,128 @@
+{
+  "status": "PASS",
+  "notebooks": {
+    "notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb": {
+      "status": "PASS",
+      "fresh_kernel": true,
+      "code_cells": 11,
+      "seconds": 8.56880499998806,
+      "transport": "local IPC",
+      "training": false,
+      "official_test": true
+    },
+    "notebooks/01_BT1_FFT_Vowel_Recognition.ipynb": {
+      "status": "PASS",
+      "fresh_kernel": true,
+      "code_cells": 9,
+      "seconds": 6.854151709005237,
+      "transport": "local IPC",
+      "training": false,
+      "official_test": true
+    }
+  },
+  "focused_checks": 10,
+  "cli_cases": [
+    {
+      "case": "bt1_default",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 9,
+      "SVG": 9
+    },
+    {
+      "case": "bt2_default",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 10,
+      "SVG": 10
+    },
+    {
+      "case": "bt1_N2048",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    },
+    {
+      "case": "bt2_K2",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    },
+    {
+      "case": "unknown_wav",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    },
+    {
+      "case": "custom_labeled_noise",
+      "pass_": true,
+      "scopes": [
+        "all development train",
+        "all development train"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    },
+    {
+      "case": "bt1_development",
+      "pass_": true,
+      "scopes": [
+        "held-out speaker fold 3",
+        "held-out speaker fold 3"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    },
+    {
+      "case": "bt2_development",
+      "pass_": true,
+      "scopes": [
+        "held-out speaker fold 0",
+        "held-out speaker fold 0"
+      ],
+      "PNG": 0,
+      "SVG": 0
+    }
+  ],
+  "gui": {
+    "backend": "MacOSX",
+    "figure_count": 9,
+    "titles": [
+      "Weighted Histogram · all development train · selected frames=9",
+      "Năm vector lớp · baseline_fft_512 · all development train",
+      "Bảng khảo sát theo đề · fold-local grouped OOF",
+      "baseline_fft_512 · 56/70 · xanh: đúng nhiều nhất; đỏ: sai nhiều nhất",
+      "Raw mean",
+      "baseline_fft_512 → /i/\nall development train",
+      "fft_utterance_l2 · 61/70 · xanh: đúng nhiều nhất; đỏ: sai nhiều nhất",
+      "Waveform và spectrogram của cùng query",
+      "Frame stable thật"
+    ],
+    "status": "WINDOWS_REQUESTED",
+    "observed_via_native_CUA": true
+  },
+  "shared_core_bt3_bt4_unchanged": true,
+  "no_default_retraining": true,
+  "official_evaluation_completed": true,
+  "official_research_tuning": false,
+  "scope": "Finalization acceptance; no further exhaustive checks requested"
+}

@@ -1,0 +1,152 @@
+{
+  "n_samples": 140,
+  "n_labeled": 140,
+  "n_unknown_truth": 0,
+  "accuracy": 0.8571428571428571,
+  "metric_scope": "all labeled utterances; technical failures in denominator",
+  "macro_f1": 0.8582580665229271,
+  "failure_count": 0,
+  "failure_rate": 0.0,
+  "per_class_recall": {
+    "a": 0.8571428571428571,
+    "e": 0.7857142857142857,
+    "i": 0.8928571428571429,
+    "o": 0.8214285714285714,
+    "u": 0.9285714285714286
+  },
+  "confusion_counts": [
+    [
+      24,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      2,
+      22,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      25,
+      0,
+      1,
+      0
+    ],
+    [
+      4,
+      0,
+      0,
+      23,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      26,
+      0
+    ]
+  ],
+  "confusion_rows": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "confusion_columns": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u",
+    "FAIL"
+  ],
+  "fold_metrics": {
+    "training_resubstitution": {
+      "n_samples": 140,
+      "n_labeled": 140,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8571428571428571,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8582580665229271,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8571428571428571,
+        "e": 0.7857142857142857,
+        "i": 0.8928571428571429,
+        "o": 0.8214285714285714,
+        "u": 0.9285714285714286
+      },
+      "confusion_counts": [
+        [
+          24,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          22,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          25,
+          0,
+          1,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          23,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          26,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ]
+    }
+  },
+  "fold_accuracy_mean": 0.8571428571428571,
+  "fold_accuracy_sample_sd": null
+}

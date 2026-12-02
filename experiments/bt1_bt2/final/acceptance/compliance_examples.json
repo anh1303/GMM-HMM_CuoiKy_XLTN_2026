@@ -1,0 +1,24 @@
+[
+  {
+    "result_set": "official",
+    "baseline": "baseline_mfcc_4",
+    "examples": {
+      "gained": "test_0001",
+      "lost": "test_0006",
+      "failure": "test_0016",
+      "success": "test_0001"
+    },
+    "both_wrong": true
+  },
+  {
+    "result_set": "development",
+    "baseline": "baseline_mfcc_5",
+    "examples": {
+      "gained": "train_0025",
+      "lost": "train_0007",
+      "failure": "train_0018",
+      "success": "train_0001"
+    },
+    "both_wrong": true
+  }
+]

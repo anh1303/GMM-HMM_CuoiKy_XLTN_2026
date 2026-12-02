@@ -1,0 +1,87 @@
+[
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K5",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K5",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K2",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K2",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K3",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K3",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K4",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K4",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K5_soft10",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K5_soft10",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/baseline_mfcc_1",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/baseline_mfcc_1",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_suppress_c0",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_suppress_c0",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_mean_K5",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_mean_K5",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_mean_K2",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_mean_K2",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_robust_scaler",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_robust_scaler",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_mean_K3",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_mean_K3",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_mean_K4",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_mean_K4",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/mfcc_scaled_hard_K4_soft10",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/mfcc_scaled_hard_K4_soft10",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/baseline_mfcc_2",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/baseline_mfcc_2",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/baseline_mfcc_5",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/baseline_mfcc_5",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/baseline_mfcc_4",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/baseline_mfcc_4",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  },
+  {
+    "origin": "experiments/bt1_bt2/histogram_v1/clean/baseline_mfcc_3",
+    "path": "experiments/bt1_bt2/final/development_prior/initial_h1/baseline_mfcc_3",
+    "purpose": "active BT2 development evidence; same-family historical parameter scope"
+  }
+]

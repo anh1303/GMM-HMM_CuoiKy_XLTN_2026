@@ -1,0 +1,11 @@
+{
+  "config": {
+    "family": "fft",
+    "frontend": "H1",
+    "region": "middle",
+    "nfft": 512,
+    "utterance_l2": true,
+    "class_unit": true
+  },
+  "guard_digest": "233b41536dc6cf3bdcc80158031382b9ec98a9167176d00e98753eae924fc628"
+}

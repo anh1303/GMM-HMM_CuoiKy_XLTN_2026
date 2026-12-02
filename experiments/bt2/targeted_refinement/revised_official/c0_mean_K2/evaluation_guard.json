@@ -1,0 +1,8 @@
+{
+  "spec_sha256": "4284cfb83d184ddbed05bcedb5e728356c70a5eea1a961240a3b509236a9129d",
+  "checkpoint_sha256": "39a919dc9ef159943bc5ab4e471f78b192c0bc253695ca27e27a38cfc7da60b2",
+  "test_manifest_sha256": "ecc76398083707ac5bf040c4f4611857917ff85629f3b602ba35882c107fc974",
+  "authorization": "User: tiến hành thử trên test",
+  "scope": "revised post-evaluation; not independent blind test",
+  "new_fits": 0
+}

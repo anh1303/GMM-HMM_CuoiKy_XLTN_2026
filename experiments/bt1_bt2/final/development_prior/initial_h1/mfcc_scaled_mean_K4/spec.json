@@ -1,0 +1,10 @@
+{
+  "config": {
+    "family": "mfcc",
+    "frontend": "H1",
+    "region": "middle",
+    "k": 4,
+    "standardize": true
+  },
+  "guard_digest": "22b22b4d298056c97426b1bb165a4d86bee96d4d16938510878c28eee8ba4605"
+}

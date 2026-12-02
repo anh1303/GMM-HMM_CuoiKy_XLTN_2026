@@ -1,0 +1,27 @@
+{
+  "frontend": "H1",
+  "spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 3.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "guard_digest": "233b41536dc6cf3bdcc80158031382b9ec98a9167176d00e98753eae924fc628",
+  "selection": "agent-visual-reference boundary calibration before new recognition fits",
+  "calibration_spec_sha256": "53dc3c0e10d9a0394c6e997ab42597f66890e568f6335737c4850ea6fd9c5cb3",
+  "label_source": "AGENT_VISUAL_REFERENCE_AUTHORIZED_BY_USER",
+  "manual_boundary_metrics": "LABEL_CONDITIONAL_NOT_INDEPENDENT_GT",
+  "binary_search": "NOT_RUN",
+  "downstream_retuning_allowed": false
+}

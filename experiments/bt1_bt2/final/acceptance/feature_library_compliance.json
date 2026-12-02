@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "audio_scope": "one training WAV; no fitting, no official evaluation",
+  "training_file_id": "train_0001",
+  "numpy_version": "2.4.4",
+  "librosa_version": "0.11.0",
+  "calls": [
+    {
+      "function": "numpy.fft.fft",
+      "n_mfcc": null,
+      "S_shape": null,
+      "result_shape": [
+        29,
+        512
+      ]
+    },
+    {
+      "function": "librosa.filters.mel",
+      "n_mfcc": null,
+      "S_shape": null,
+      "result_shape": [
+        26,
+        257
+      ]
+    },
+    {
+      "function": "librosa.feature.mfcc",
+      "n_mfcc": 13,
+      "S_shape": [
+        26,
+        29
+      ],
+      "result_shape": [
+        13,
+        29
+      ]
+    },
+    {
+      "function": "librosa.filters.mel",
+      "n_mfcc": null,
+      "S_shape": null,
+      "result_shape": [
+        26,
+        257
+      ]
+    },
+    {
+      "function": "librosa.feature.mfcc",
+      "n_mfcc": 13,
+      "S_shape": [
+        26,
+        29
+      ],
+      "result_shape": [
+        13,
+        29
+      ]
+    },
+    {
+      "function": "librosa.filters.mel",
+      "n_mfcc": null,
+      "S_shape": null,
+      "result_shape": [
+        26,
+        257
+      ]
+    },
+    {
+      "function": "librosa.feature.mfcc",
+      "n_mfcc": 13,
+      "S_shape": [
+        26,
+        29
+      ],
+      "result_shape": [
+        13,
+        29
+      ]
+    }
+  ],
+  "production_fft_chain": [
+    "xltn.vowels.frontend.features",
+    "xltn.features.fft_features",
+    "xltn.dsp.magnitude_spectrum",
+    "numpy.fft.fft"
+  ],
+  "production_mfcc_chain": [
+    "xltn.vowels.frontend.features",
+    "xltn.vowels.frontend.mfcc_trace",
+    "librosa.filters.mel",
+    "librosa.feature.mfcc"
+  ],
+  "all_locked_hashes_snapshot": "compliance_before.json"
+}

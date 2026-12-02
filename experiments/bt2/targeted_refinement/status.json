@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETE_REVERTED_TO_ORIGINAL_DELIVERY",
+  "selected_advanced": "baseline_mfcc_4",
+  "selected_improved": "mfcc_suppress_c0",
+  "withdrawn_candidate": "c0_mean_K2",
+  "revised_test": "59/70",
+  "original_official_preserved": true,
+  "new_research": false,
+  "notebook_run_migration_to_candidate": false,
+  "reason": "explicit user decision after revised evaluation",
+  "new_core_configurations": 5,
+  "new_fit_calls": 99,
+  "new_alltrain_fit_calls": 0
+}

@@ -1,77 +1,85 @@
-# XLTN cuối kỳ — Shared DSP pipeline
+# XLTN cuối kỳ — Nhận dạng nguyên âm
 
-## Phạm vi hiện tại và entrypoints
-
-Chủ workspace phát triển **BT1–BT2** theo [research plan](plan/BT1_BT2_RESEARCH_PLAN.md). Teammate nhận [BT3–BT4 handoff](reports/handoff/BT3_BT4_HANDOFF.md). [CONTRIBUTIONS.md](CONTRIBUTIONS.md) quy định ownership và Git workflow; [restructure report](reports/RESTRUCTURE_REPORT.md) mô tả compatibility.
-
-- Shared Core: API `xltn.common`, canonical DSP vẫn ở các module flat `src/xltn/`; không đổi numerical convention.
-- Task code: `src/xltn/bt1`, `bt2`; HMM preparation exports ở `bt3`, `bt4`.
-- Config riêng: `configs/bt1`, `configs/bt2`; shared config `configs/dsp_baseline.json`.
-- Run mới: `experiments/bt1/<runID>`, `experiments/bt2/<runID>`; refit mới `models/bt1`, `models/bt2`.
-- Run đã PASS vẫn ở `experiments/phase02_03/v1`; task indices `experiments/bt1/historical_runs.json`, `experiments/bt2/historical_runs.json`.
-- Reports mới: `reports/bt1`, `reports/bt2`; [tracker riêng](reports/bt1_bt2/CONTRIBUTION_TRACKER_BT1_BT2.md). Phase reports lịch sử giữ nguyên.
+Hai entrypoints trình diễn duy nhất:
 
 ```sh
-export PYTHONPATH=src
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export MPLCONFIGDIR=/private/tmp/xltn_phase01_mpl NUMBA_CACHE_DIR=/private/tmp/xltn_numba
-preflight/.venv/bin/python -m xltn.bt1.cli baseline-status
-preflight/.venv/bin/python -m xltn.bt2.cli baseline-status
-preflight/.venv/bin/python -m xltn.bt1.cli --help
-preflight/.venv/bin/python -m xltn.bt2.cli --help
+python run_bt1.py
+python run_bt2.py
 ```
 
-BT1 fit example: `python -m xltn.bt1.cli fit --config configs/bt1/fft_l2.json --output models/bt1/new_run.pkl`. BT2 fit tương tự với `configs/bt2/mfcc_combined.json`. `cv --config ... --output experiments/<task>/<fresh-run>` chỉ dùng khi thực sự cần run mới; không chạy lại baseline do đổi thư mục. `predict --model ... --manifest ... --output experiments/<task>/predictions` và `evaluate --predictions ... --output ...`. Manifest cần file_id,relative_path,speaker_id,label_id,split; split train/validation cho development, official data yêu cầu cờ `--allow-official-test` **và** xác nhận người dùng, hiện chưa được phép.
+## Cài môi trường
 
-Entry `scripts/vowel_recognition.py` và toàn bộ source/artifact cũ là compatibility/reproduction; phát triển mới dùng task modules. Không cập nhật song song hai implementation. Kết quả cũ lưu provenance source cũ; module mới được kiểm tra parity riêng, không giả nhận là code đã chạy tạo checkpoint lịch sử. Không thay Git author, branch/remote hay push tự động.
-
-Pipeline Phase 01 dùng chung cho FFT, MFCC và GMM-HMM. Dữ liệu nguyên âm đang dùng namespace `vowel_provisional`: 140 train theo quyết định người dùng; 70 official test được giữ sealed. BT4 dùng đủ 1.040 train. Không chạy chương trình gốc/audit Phase 00 lại.
-
-## Môi trường và lệnh đã chạy
-
-Dùng Python 3.11 và môi trường Phase 00 hiện có. Direct dependencies được pin trong `requirements.lock` / `pyproject.toml`; đây không phải lock toàn bộ dependency bắc cầu. `preflight/environment_freeze.txt` là snapshot môi trường đã dùng; clean-environment release test thuộc phase sau.
+Python≥3.11. Tạo môi trường và cài dependencies:
 
 ```sh
-PYTHONPATH=src OPENBLAS_NUM_THREADS=1 preflight/.venv/bin/python -m unittest discover -s tests -v
-PYTHONPATH=src OPENBLAS_NUM_THREADS=1 NUMBA_CACHE_DIR=/private/tmp/xltn_numba MPLCONFIGDIR=/private/tmp/xltn_phase01_mpl preflight/.venv/bin/python -m xltn.cli phase01 --run-id phase01_v2
-PYTHONPATH=src OPENBLAS_NUM_THREADS=1 preflight/.venv/bin/python scripts/phase01_contributions.py
-PYTHONPATH=src OPENBLAS_NUM_THREADS=1 preflight/.venv/bin/python scripts/phase01_segmentation_ablation.py
-PYTHONPATH=src OPENBLAS_NUM_THREADS=1 preflight/.venv/bin/python scripts/phase01_error_examples.py
-PYTHONPATH=src preflight/.venv/bin/python scripts/build_phase01_report.py
-PYTHONPATH=src preflight/.venv/bin/python scripts/verify_phase01.py
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-Các biến cache `/private/tmp` phù hợp máy chạy hiện tại, không là đường dẫn data hard-code; có thể đặt biến môi trường đến thư mục temp khác trên máy mới. Luôn chạy từ workspace root. CLI hiện có `phase01`, `validate --dataset vowels|words`, `evaluate --predictions ... --labels ... --output ...`. Chưa cung cấp `cv/fit/predict` đầy đủ BT1–BT4 ở Phase 01.
+Môi trường sẵn trên máy này: `preflight/.venv/bin/python`. Chạy từ repository root. Source,notebook và run scripts dùng chung engine `xltn.presentation.runtime` và numerical module `xltn.vowels.frontend`.
 
-`phase01_v2` là run nghiệm thu, có cache/checkpoint và metadata. Chạy lại cùng source/config/manifest/fold hash sẽ dùng feature cache và model checkpoint; runner vẫn dựng lại review/summary, không tự train lại model PASS/FAIL đã attempt. Đổi source/config/input phải dùng run ID mới, không ghi đè bằng chứng. `phase01_v1` là attempt hạ tầng thất bại trước xử lý dữ liệu (Path truyền vào runpy); giữ log chẩn đoán trong reports. Để chỉ dựng DSP/review không pilot dùng `--skip-pilot` với một run ID mới. Các script hậu xử lý không retrain; segmentation ablation có checkpoint riêng.
+## Cấu hình chạy
 
-## Tổ chức mã và contract
+Sửa phần đầu `run_bt1.py`/`run_bt2.py`: AUDIO_PATH,N_FFT hoặc K,GAIN,ADD_NOISE,SNR_DB,NOISE_SEED,TRUE_LABEL,MODE,RESULT_SET,SHOW_FIGURES,SHOW_INTERMEDIATE,SHOW_ALL_FILES,SAVE_FIGURES. NFFT/K chỉ thay baseline; final BT1 vẫn FFT512,final BT2 original vẫn Hard K2+c0 suppression. None kế thừa defaults; False và1.0 là override hợp lệ.
 
-- `src/xltn/data.py`: train-only manifest/hash, TextLabels DOCX→VC code, parser có kiểm tra speaker, fixed grouped folds. Input lạ channel/sr bị từ chối trừ khi bật downmix/resample_poly rõ ràng; không tự drop.
-- `dsp.py`: framing 480/160, Hamming đối xứng, STE/MA/ZCR và full magnitude FFT. Numerical core được promote từ Phase 00, đã kiểm parity qua pure functions cũ.
-- `segmentation.py`: D0 nguyên trạng; D1 low-island với high-run/hysteresis/min60ms/padding; D2 chỉ dùng vowel, candidate equal-length so middle. Sample interval `[start,end)` giữ thời gian gốc; pause nội bộ không bị nối cắt.
-- `features.py`: MFCC 13/26/39 qua librosa custom power spectrum và delta trước region slice, FFT full N, deterministic feature cache. Chưa có scaling/CMVN trong cache.
-- `config.py`: từ chối convention không được hỗ trợ thay vì im lặng bỏ qua config. Thay đổi convention phải version.
-- `evaluation.py`: prediction schema, failure denominator, unknown truth, confusion có cột FAIL, pooled OOF và fold mean ± sample SD; deterministic ranking rule.
-- `acoustic.py`: limited GMMHMM adapter với temporal init, topology mask, priors/floor sau M-step, aligned LL/occupancy, stopping `map_parameter_stable` hoặc cap; không gọi MAP là ML-converged. Dùng private E/M hooks hmmlearn 0.3.3 nên pin version và có integration test.
-- `visualization.py`: figure PNG/SVG dùng thời gian gốc; Before–After chung axes/thang đo, không gán heuristic thành GT.
+- AUDIO_PATH=None chọn gained example thật; nếu không có thì chọn mẫu hợp lệ.
+- WAV thuộc train dùng đúng held-out speaker-fold model; test hoặc WAV ngoài manifest dùng all-train checkpoints.
+- WAV ngoài manifest không suy nhãn từ tên file. TRUE_LABEL=None thì chỉ báo prediction/scores,không accuracy của WAV đó.
+- GAIN/noise thực sự áp dụng rồi chạy lại segmentation/features; không giả dùng saved clean prediction.
+- RESULT_SET="official" mặc định đọc saved official results; "development" đọc grouped OOF. Bảng toàn tập không được mô tả là vừa inference lại toàn bộ khi chỉ đọc saved artifacts.
 
-Config khóa ở `configs/dsp_baseline.json`, candidate/status ở `configs/dsp_candidates.json`. D0 là mandatory baseline; D1/D2 chưa là winner 5-fold. Scaler chỉ fit toàn bộ frame của **fold train, chung mọi lớp**. Cache raw deterministic có thể chia giữa folds; learned scaler/models lưu theo fold/run, cùng IDs và hash.
+CLI thuận tiện:
 
-## Bàn giao và review
+```sh
+python run_bt1.py --parameter 1024 --gain 0.5 --no-figures
+python run_bt2.py --parameter 2 --noise --snr 10 --seed 42
+python run_bt1.py --audio /path/to/new.wav --truth a
+python run_bt2.py --results development --no-all-files
+```
 
-Báo cáo và trạng thái được nhóm theo phase: Phase 00 canonical report/status vẫn ở `preflight/`; Phase 01 ở `reports/phase01/`. Đọc `reports/phase01/PHASE_01_REPORT.md`, `reports/phase01/phase01_status.json`, tracker dùng chung `reports/CONTRIBUTION_TRACKER.md` và quyết định tại `reports/phase01/decisions.md`. Thực nghiệm tại `experiments/phase01/phase01_v2/`: segmentation tables, cache_manifest, config/provenance, one-fold pilots, paired predictions, component ablations, figures và model health theo vòng. Bundle ở đây là fold pilot, không phải final model.
+## Figures và notebook
 
-Review package là tài liệu tĩnh tại `experiments/phase01/phase01_v2/review/index.html` và `review_annotations.csv`; không có app/server/JavaScript hoặc tính năng sản phẩm. Mở tệp HTML cục bộ để nghe audio train qua relative links và xem hình; điền onset/offset theo thời gian gốc, xác nhận nhãn, reviewer và ngày trong **bản sao annotation**. Không sửa raw audio hoặc artifact Phase 00. Có 15 khó + 5 thường mỗi tập và 8 code từ trên speaker A/B (56 records tổng). Chưa có annotation thật thì không báo boundary MAE/IoU.
+SHOW_FIGURES=True dùng Matplotlib GUI và mở window thực sự; SAVE_FIGURES=True lưu PNG/SVG vào `outputs/bt1/figures/` hoặc `outputs/bt2/figures/`. Khi headless có thể đặt MPLBACKEND=Agg và dùng --no-figures. Figures không ghi vào immutable evidence.
 
-Không public audio, model pickle, đường dẫn speaker hoặc snapshot upstream chưa rõ license. Không load pickle không tin cậy. Pipeline không push/commit tự động. Các phase sau duy trì contribution IDs, lưu cả kết quả âm và không chọn thuật toán bằng official test.
+- [BT1 notebook](notebooks/01_BT1_FFT_Vowel_Recognition.ipynb).
+- [BT2 notebook](notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb).
 
-## BT1 / BT2 provisional experiments
+Mở bằng Jupyter hoặc VS Code và chọn kernel đã cài requirements. Cấu hình gần đầu notebook; Run All không tự train. Notebook exports vào outputs/notebooks. Mọi hình query lấy từ đúng inference object/model scope; five class mean vectors ghi rõ all-train.
 
-Use `scripts/vowel_recognition.py` with `cv`, `fit`, `predict`, or `evaluate`. Commands and contracts are in [Phase 02](reports/phase02/PHASE_02_REPORT.md) and [Phase 03](reports/phase03/PHASE_03_REPORT.md). Results use 140 provisional train files and locked speaker folds. Official test remains sealed.
+## Dữ liệu và kết quả
 
-## Advanced BT1–BT2 research
+Train/test được người dùng xác nhận giữ nguyên:140 file/28 người train và70 file/14 người test. Khác105 file/21 người mỗi tập ghi trong đề; không tự chia lại. Speaker folders và hashes không giao nhau. Method/scaler/centroids/calibration không fit trên test. Các kết quả official đã quan sát không còn được coi là untouched test cho nghiên cứu BT2 bổ sung.
 
-[Advanced results](reports/bt1_bt2/ADVANCED_RESEARCH_REPORT.md), [robustness](reports/bt1_bt2/ROBUSTNESS_REPORT.md), [acoustic errors](reports/bt1_bt2/ACOUSTIC_ERROR_ANALYSIS.md), [final candidates](reports/bt1_bt2/FINAL_CANDIDATE_COMPARISON.md). FFT-L2 unchanged; MFCC soft K4/tau10 is a provisional clean/gain candidate with white-noise trade-offs. Use `scripts/advanced_predict.py` for advanced bundles; the historical/task baseline CLIs retain their original behavior. Official test remains sealed.
+Official tables,per-file predictions,confusion matrices và metrics lấy từ `experiments/bt1_bt2/final/official/`. Development OOF nằm ở final/oof; matched fixed-front controls được ghi scope riêng ở final/controls. Báo cáo `reports/bt1_bt2/FINALIZATION_REPORT.md` lấy số liệu từ artifacts, bao gồm việc original MFCC final thấp hơn baseline K4 trên test. Các báo cáo BT1–BT2 chỉ lưu local, không đưa lên Git.
 
-`advanced_research.py initial`, `advanced`, `advanced_final_controls.py` are stage runners with immutable source/config guard and resume from PASS results. `advanced_analysis.py` selects/refits only a new provisional winner. Reporting scripts read saved results and do not train. Accepted advanced run: `experiments/bt1_bt2/advanced_v1/`. Do not rerun legacy report generators to update current research; they describe their original phase.
+## Đánh giá lại hoặc reproduce
+
+Mặc định hai run scripts không retrain và không chạy lại toàn tập test. Lệnh official evaluation dùng đúng mô hình đã khóa, mặc định tái sử dụng kết quả tương thích:
+
+```sh
+PYTHONPATH=src python scripts/evaluate_vowels.py --authorized-official --split-confirmed
+```
+
+Chỉ thêm `--rerun` khi chủ động muốn tính lại bằng cùng model/data/spec; không dùng test để tuning. Công việc BT1–BT2 đã chốt, không còn bước nghiên cứu tiếp theo. Kiểm tra giao diện lệnh mà không train hoặc evaluation bằng `--help`.
+
+Chỉ fit khi chủ động yêu cầu,output phải mới:
+
+```sh
+python scripts/train_vowels.py --method baseline_fft_512 --output /tmp/new_baseline.pkl
+python scripts/train_vowels.py --method fft_utterance_l2 --output /tmp/new_fft_l2.pkl
+python scripts/train_vowels.py --method baseline_mfcc_4 --output /tmp/new_mfcc_k4.pkl
+python scripts/train_vowels.py --method mfcc_suppress_c0 --output /tmp/new_mfcc_hard_k2.pkl
+```
+
+Các lệnh trên fit lại đúng phương pháp được chỉ định, chỉ đọc train và từ chối ghi đè file mô hình đã tồn tại. Thay `--method` bằng `baseline_fft_1024`, `baseline_fft_2048` hoặc `baseline_mfcc_1` đến `baseline_mfcc_5` để tái lập các cấu hình theo đề. Có thể thêm `--fold 0` đến `--fold 4` để tái lập một lượt kiểm định chéo, với cấu hình phân đoạn tương ứng đã lưu. Không cần chạy các lệnh fit khi dùng notebook hoặc hai script trình bày.
+
+## Cấu trúc và bằng chứng
+
+Active configuration/model mapping: `configs/final/`. Checkpoints: `models/vowels/` và fold models trong final/oof. Production source: `src/xltn/vowels` và `src/xltn/presentation`. Evidence: `experiments/bt1_bt2/final`. Báo cáo nguồn số liệu và cleanup nằm local trong `reports/bt1_bt2/`.
+
+Git lưu cấu hình, các mô hình BT1–BT2 hiện hành, notebook có output và kết quả đánh giá cần để mở bản bàn giao mà không huấn luyện lại. `outputs/`, môi trường Python, cache và các mảng nhiễu `.npz` lớn được bỏ qua; hình đầu ra được sinh lại khi chạy script/notebook. Để chạy lại đúng các thí nghiệm robustness lịch sử trong script nghiên cứu, cần giữ các mảng nhiễu local tại `experiments/bt1_bt2/final/noise/`; chúng không cần cho inference, bảng kết quả đã lưu hoặc notebook bàn giao. Các file theo dõi đóng góp cá nhân được giữ ngoài Git.
+
+Không còn demo directory hoặc archive BT1–BT2. Shared Core,BT3–BT4,preflight,dataset và reference documents được giữ. BT2 đã chốt phương án K-means K4 theo đề và phương án cải tiến Hard K2; báo cáo nghiên cứu bổ sung lưu riêng ở local, không thay vào kết quả chính.
+
+Hai notebook phân biệt cơ bản, nâng cao theo đề và cải tiến; BT1 không có thuật toán nâng cao riêng ngoài khảo sát NFFT bắt buộc. Công thức được đặt thành khối riêng, có giải thích ký hiệu. Bảng Train/CV/Test phân biệt kết quả chấm lại dữ liệu đã học với kiểm định chéo tách người nói và kiểm thử độc lập về người nói. Hai script hiển thị bảng so sánh, kết quả từng file, confusion matrix, recall và nhận dạng WAV mới; hình được gộp thành một cửa sổ sáu ô cho mỗi bài.

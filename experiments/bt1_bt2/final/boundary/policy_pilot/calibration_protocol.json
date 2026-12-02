@@ -1,0 +1,14 @@
+{
+  "source": "experiments/bt1_bt2/histogram_v1/agent_annotations/labels_provisional.csv",
+  "source_sha256": "1e655b232ab9eab7ff589f22b86ac68e26f497a3b414773982a9628870cc4d7e",
+  "authorization": "User explicitly authorized agent-created signal labels for boundary optimization without listening confirmation",
+  "label_source": "Codex visual waveform/spectrogram review, no auditory verification",
+  "split": "existing annotation role: 19 fit, 6 heldout; no audio train/test split changed",
+  "candidates": "original sigma1; sigma2; sigma3; padding0/10 on fit-selected smoothing; all other settings fixed",
+  "candidate_limit": 5,
+  "new_recognition_fits": 0,
+  "rationale": "four fit examples have spurious low-energy histogram modes and long boundary overhang; smooth histogram more, then reduce padding",
+  "objective": "fit-only mean positive boundary error outside annotated uncertainty; no accuracy or weighted composite score",
+  "acceptance": "no full fallback, threshold fallback <=2/19; under95percent coverage cases <= original+1",
+  "stopping_rule": "one smoothing and one padding step; no W/bin/frame/min-duration/recognition search; heldout read only after final lock"
+}

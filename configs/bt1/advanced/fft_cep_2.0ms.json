@@ -1,5 +1,0 @@
-{
-  "family": "fft",
-  "nfft": 512,
-  "cutoff_ms": 2.0
-}

@@ -1,0 +1,5328 @@
+{
+  "selections": [
+    {
+      "outer_fold": 2,
+      "family": "scaled_mean",
+      "chosen": "scaled_mean_K2",
+      "inner_accuracy": 0.8727272727272727,
+      "train_files": 110,
+      "outer_validation_files": 30
+    },
+    {
+      "outer_fold": 2,
+      "family": "scaled_hard",
+      "chosen": "scaled_hard_K2",
+      "inner_accuracy": 0.8818181818181818,
+      "train_files": 110,
+      "outer_validation_files": 30
+    },
+    {
+      "outer_fold": 2,
+      "family": "c0_mean",
+      "chosen": "c0_mean_K4",
+      "inner_accuracy": 0.8909090909090909,
+      "train_files": 110,
+      "outer_validation_files": 30
+    },
+    {
+      "outer_fold": 2,
+      "family": "c0_hard",
+      "chosen": "c0_hard_K4",
+      "inner_accuracy": 0.8909090909090909,
+      "train_files": 110,
+      "outer_validation_files": 30
+    }
+  ],
+  "records": {
+    "scaled_mean": [
+      {
+        "file_id": "train_0001",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.3048463472613365",
+        "score_top2": "-3.518488254546177",
+        "margin": "0.21364190728484056",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0002",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-2.223633460207522",
+        "score_top2": "-3.307143175423365",
+        "margin": "1.0835097152158433",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0003",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.3585023392035733",
+        "score_top2": "-3.6943893830435393",
+        "margin": "1.335887043839966",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0004",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-2.542338110289821",
+        "score_top2": "-4.034402114759335",
+        "margin": "1.4920640044695146",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0005",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.8285251292069464",
+        "score_top2": "-3.564081297244919",
+        "margin": "0.7355561680379727",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0006",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.19516217282153",
+        "score_top2": "-3.4599847961392136",
+        "margin": "0.2648226233176838",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0007",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-3.304215196420931",
+        "score_top2": "-3.721956932117404",
+        "margin": "0.417741735696473",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0008",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-1.9990530880670772",
+        "score_top2": "-3.172041645647285",
+        "margin": "1.172988557580208",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0009",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-3.292638705528311",
+        "score_top2": "-4.673350339930477",
+        "margin": "1.3807116344021657",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0010",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-1.9875300650916063",
+        "score_top2": "-3.956347639942703",
+        "margin": "1.9688175748510965",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0031",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.341897472310029",
+        "score_top2": "-3.908518880825953",
+        "margin": "0.5666214085159238",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0032",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-3.53799781454556",
+        "score_top2": "-3.993237312734172",
+        "margin": "0.45523949818861187",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0033",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.9447809647284027",
+        "score_top2": "-4.584080137739142",
+        "margin": "1.6392991730107394",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0034",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-3.693856467898933",
+        "score_top2": "-4.565256501234988",
+        "margin": "0.8714000333360552",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0035",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-3.11055842323251",
+        "score_top2": "-3.876331855981822",
+        "margin": "0.7657734327493118",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0056",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "a",
+        "pred_label_id": "e",
+        "correct": "False",
+        "score_top1": "-3.6409272436173654",
+        "score_top2": "-3.6434121213181307",
+        "margin": "0.002484877700765331",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0057",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-4.16750494655705",
+        "score_top2": "-4.213617911361579",
+        "margin": "0.04611296480452953",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0058",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.874134434095549",
+        "score_top2": "-3.7082989940160815",
+        "margin": "0.8341645599205325",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0059",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-4.283561993635101",
+        "score_top2": "-4.4552082166211795",
+        "margin": "0.17164622298607846",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0060",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-1.710835408122797",
+        "score_top2": "-3.786161566007295",
+        "margin": "2.075326157884498",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0081",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-2.85769160176999",
+        "score_top2": "-3.0197295120657173",
+        "margin": "0.16203791029572745",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0082",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-3.4256018509251955",
+        "score_top2": "-3.772745966033701",
+        "margin": "0.3471441151085055",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0083",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.9997491794022486",
+        "score_top2": "-4.687697744577129",
+        "margin": "1.6879485651748802",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0084",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-2.2674680179299895",
+        "score_top2": "-3.8601233032906945",
+        "margin": "1.592655285360705",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0085",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-3.4215131417612628",
+        "score_top2": "-4.0062683616046115",
+        "margin": "0.5847552198433488",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0106",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.8466376764308503",
+        "score_top2": "-4.004497367579582",
+        "margin": "0.15785969114873133",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0107",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-2.594272215253083",
+        "score_top2": "-3.393581803143047",
+        "margin": "0.7993095878899639",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0108",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-1.0251895739338561",
+        "score_top2": "-3.279882176748763",
+        "margin": "2.254692602814907",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0109",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-3.372467569599744",
+        "score_top2": "-3.88818488100411",
+        "margin": "0.5157173114043658",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0110",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.7627610060074024",
+        "score_top2": "-3.8644595562778457",
+        "margin": "1.1016985502704433",
+        "fold_id": "2",
+        "run_id": "scaled_mean_K2",
+        "status": "PASS",
+        "error": ""
+      }
+    ],
+    "scaled_hard": [
+      {
+        "file_id": "train_0001",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-11.596955132875182",
+        "score_top2": "-13.05470535124799",
+        "margin": "1.4577502183728068",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0002",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-5.405660406140432",
+        "score_top2": "-11.398310623535295",
+        "margin": "5.992650217394863",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0003",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-5.824556102438867",
+        "score_top2": "-13.910535731954965",
+        "margin": "8.0859796295161",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0004",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-7.3595043021711195",
+        "score_top2": "-17.1724216587137",
+        "margin": "9.81291735654258",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0005",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-9.246739134271737",
+        "score_top2": "-14.686762106551159",
+        "margin": "5.440022972279422",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0006",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-10.657993797144838",
+        "score_top2": "-12.98266616077435",
+        "margin": "2.324672363629512",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0007",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-11.702643741290384",
+        "score_top2": "-14.785657362451134",
+        "margin": "3.0830136211607506",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0008",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-4.743739528194145",
+        "score_top2": "-10.639934940963252",
+        "margin": "5.896195412769107",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0009",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-11.870311961366776",
+        "score_top2": "-22.869045715951938",
+        "margin": "10.998733754585162",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0010",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-4.8777329973138555",
+        "score_top2": "-16.580143885751006",
+        "margin": "11.70241088843715",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0031",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-11.789844630483918",
+        "score_top2": "-16.39077510196892",
+        "margin": "4.600930471485002",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0032",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-13.24927841794401",
+        "score_top2": "-16.67779411802728",
+        "margin": "3.4285157000832687",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0033",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-9.831382176321073",
+        "score_top2": "-22.173437955308845",
+        "margin": "12.342055778987772",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0034",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-14.85184833377978",
+        "score_top2": "-21.902312078652514",
+        "margin": "7.050463744872735",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0035",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-10.907731659820051",
+        "score_top2": "-16.2581066131768",
+        "margin": "5.350374953356749",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0056",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "a",
+        "pred_label_id": "e",
+        "correct": "False",
+        "score_top1": "-13.68284974390012",
+        "score_top2": "-13.70095043635286",
+        "margin": "0.01810069245274093",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0057",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-18.031189467246293",
+        "score_top2": "-18.157335834058472",
+        "margin": "0.12614636681217917",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0058",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-9.043776168398326",
+        "score_top2": "-14.534608852165265",
+        "margin": "5.490832683766939",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0059",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-19.924236164959105",
+        "score_top2": "-21.424213065092847",
+        "margin": "1.499976900133742",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0060",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-4.366119595087083",
+        "score_top2": "-15.774181205311198",
+        "margin": "11.408061610224115",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0081",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-8.751076794628624",
+        "score_top2": "-9.703441829842545",
+        "margin": "0.952365035213921",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0082",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-12.212695544130368",
+        "score_top2": "-14.996339627151611",
+        "margin": "2.783644083021244",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0083",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-9.837390135939962",
+        "score_top2": "-22.813405141129",
+        "margin": "12.976015005189037",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0084",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-5.459552106385938",
+        "score_top2": "-15.21869281065844",
+        "margin": "9.759140704272504",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0085",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-12.292201424786457",
+        "score_top2": "-16.179686447306807",
+        "margin": "3.88748502252035",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0106",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-15.078817125783585",
+        "score_top2": "-16.318194878998046",
+        "margin": "1.2393777532144608",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0107",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-6.685902827629206",
+        "score_top2": "-11.668501870979505",
+        "margin": "4.982599043350299",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0108",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-1.8359556343679644",
+        "score_top2": "-11.163951215317804",
+        "margin": "9.327995580949839",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0109",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-11.743664855117602",
+        "score_top2": "-15.488109015984543",
+        "margin": "3.7444441608669408",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0110",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-8.403276608800246",
+        "score_top2": "-16.528835219697367",
+        "margin": "8.125558610897121",
+        "fold_id": "2",
+        "run_id": "scaled_hard_K2",
+        "status": "PASS",
+        "error": ""
+      }
+    ],
+    "c0_mean": [
+      {
+        "file_id": "train_0001",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-2.377384922770135",
+        "score_top2": "-3.4829025873471537",
+        "margin": "1.1055176645770186",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0002",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-2.034903954532199",
+        "score_top2": "-3.348955252957547",
+        "margin": "1.314051298425348",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0003",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.0550620534431587",
+        "score_top2": "-3.2376724240607917",
+        "margin": "1.182610370617633",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0004",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-2.4433412975516857",
+        "score_top2": "-3.8496900674081234",
+        "margin": "1.4063487698564376",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0005",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.704814879537711",
+        "score_top2": "-3.2107526773077595",
+        "margin": "0.5059377977700485",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0006",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.2131445548534683",
+        "score_top2": "-3.8018974598084743",
+        "margin": "0.588752904955006",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0007",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-3.176874347653562",
+        "score_top2": "-3.7815677397167122",
+        "margin": "0.6046933920631501",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0008",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-1.934209172065409",
+        "score_top2": "-2.5849981212973177",
+        "margin": "0.6507889492319086",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0009",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-2.928675266953798",
+        "score_top2": "-4.566271176689295",
+        "margin": "1.6375959097354968",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0010",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.207751359205767",
+        "score_top2": "-3.8765713491124565",
+        "margin": "1.6688199899066896",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0031",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.40775179952812",
+        "score_top2": "-3.9195016168914183",
+        "margin": "0.5117498173632984",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0032",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-3.3674119609272135",
+        "score_top2": "-3.9340245948695634",
+        "margin": "0.5666126339423498",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0033",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.48156690253166",
+        "score_top2": "-3.460178811758145",
+        "margin": "0.9786119092264851",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0034",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-3.767372365966038",
+        "score_top2": "-4.502470127454041",
+        "margin": "0.735097761488003",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0035",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-3.055683744897847",
+        "score_top2": "-3.8078723263003718",
+        "margin": "0.7521885814025246",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0056",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "a",
+        "pred_label_id": "e",
+        "correct": "False",
+        "score_top1": "-3.6489755024813917",
+        "score_top2": "-3.772711396659973",
+        "margin": "0.12373589417858133",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0057",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-3.7536901299104994",
+        "score_top2": "-3.948758916099139",
+        "margin": "0.19506878618863954",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0058",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.3969093980286553",
+        "score_top2": "-3.2467560836474574",
+        "margin": "0.8498466856188021",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0059",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "o",
+        "pred_label_id": "a",
+        "correct": "False",
+        "score_top1": "-3.723580428862277",
+        "score_top2": "-4.088987481544056",
+        "margin": "0.36540705268177875",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0060",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-1.2412328945753748",
+        "score_top2": "-3.388394098611047",
+        "margin": "2.147161204035672",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0081",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-2.2999881590046507",
+        "score_top2": "-2.99179662095666",
+        "margin": "0.6918084619520095",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0082",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-3.375541110967773",
+        "score_top2": "-3.599571662752815",
+        "margin": "0.22403055178504205",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0083",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.730344598658037",
+        "score_top2": "-4.740255293123212",
+        "margin": "2.0099106944651752",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0084",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-2.043738955346288",
+        "score_top2": "-3.4045660264474145",
+        "margin": "1.3608270711011263",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0085",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-3.374657661447185",
+        "score_top2": "-3.541414828712384",
+        "margin": "0.16675716726519907",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0106",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-3.0414452454098853",
+        "score_top2": "-3.7818399196915076",
+        "margin": "0.7403946742816223",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0107",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-2.0447168913657383",
+        "score_top2": "-3.2074685271920815",
+        "margin": "1.1627516358263432",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0108",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-1.5808222692443379",
+        "score_top2": "-3.1603190911262278",
+        "margin": "1.57949682188189",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0109",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-3.348196715486397",
+        "score_top2": "-3.7789936438571625",
+        "margin": "0.43079692837076555",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0110",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.3134957431462264",
+        "score_top2": "-3.879024752402435",
+        "margin": "1.5655290092562084",
+        "fold_id": "2",
+        "run_id": "c0_mean_K4",
+        "status": "PASS",
+        "error": ""
+      }
+    ],
+    "c0_hard": [
+      {
+        "file_id": "train_0001",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-6.276308199112846",
+        "score_top2": "-12.754959561047583",
+        "margin": "6.478651361934737",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0002",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-4.5995337241841705",
+        "score_top2": "-11.674200906325337",
+        "margin": "7.074667182141167",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0003",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-4.436615597311617",
+        "score_top2": "-10.695858279333287",
+        "margin": "6.25924268202167",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0004",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-6.857661425880033",
+        "score_top2": "-15.667795327489642",
+        "margin": "8.81013390160961",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0005",
+        "speaker_id": "TRAIN_S02",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-9.172527480360385",
+        "score_top2": "-12.174852261207162",
+        "margin": "3.0023247808467772",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0006",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-10.519421350760148",
+        "score_top2": "-14.277579775884329",
+        "margin": "3.758158425124181",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0007",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "e",
+        "pred_label_id": "o",
+        "correct": "False",
+        "score_top1": "-10.619863734332876",
+        "score_top2": "-15.15502221016525",
+        "margin": "4.5351584758323735",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0008",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-4.4197736453941685",
+        "score_top2": "-7.3608238112028745",
+        "margin": "2.941050165808706",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0009",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-9.588388871593926",
+        "score_top2": "-21.543085640867634",
+        "margin": "11.954696769273708",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0010",
+        "speaker_id": "TRAIN_S03",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-5.720577211428047",
+        "score_top2": "-15.929674345230017",
+        "margin": "10.20909713380197",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0031",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-11.537628772204398",
+        "score_top2": "-16.438581782624144",
+        "margin": "4.900953010419746",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0032",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-12.054675845482047",
+        "score_top2": "-16.191762043925017",
+        "margin": "4.1370861984429705",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0033",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-7.314357550299682",
+        "score_top2": "-13.129020667899114",
+        "margin": "5.814663117599433",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0034",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-15.196297089976376",
+        "score_top2": "-21.327742314353983",
+        "margin": "6.131445224377607",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0035",
+        "speaker_id": "TRAIN_S08",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-10.559313654474625",
+        "score_top2": "-15.722002159045896",
+        "margin": "5.162688504571271",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0056",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "a",
+        "pred_label_id": "e",
+        "correct": "False",
+        "score_top1": "-13.680246677996777",
+        "score_top2": "-14.503750771829667",
+        "margin": "0.8235040938328897",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0057",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-14.68901592653925",
+        "score_top2": "-16.193940378696738",
+        "margin": "1.5049244521574874",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0058",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-6.47807870687196",
+        "score_top2": "-11.274329111215645",
+        "margin": "4.796250404343684",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0059",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "o",
+        "pred_label_id": "a",
+        "correct": "False",
+        "score_top1": "-15.39308686394207",
+        "score_top2": "-18.24785427795989",
+        "margin": "2.854767414017818",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0060",
+        "speaker_id": "TRAIN_S13",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-2.956726499721702",
+        "score_top2": "-12.609028096474464",
+        "margin": "9.652301596752762",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0081",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-5.872238543121705",
+        "score_top2": "-9.53314003272779",
+        "margin": "3.6609014896060845",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0082",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-11.872765465642535",
+        "score_top2": "-13.801866610321948",
+        "margin": "1.9291011446794126",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0083",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-8.284181570878406",
+        "score_top2": "-23.299420187439924",
+        "margin": "15.015238616561518",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0084",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-4.491468388028849",
+        "score_top2": "-11.905669298868848",
+        "margin": "7.414200910839998",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0085",
+        "speaker_id": "TRAIN_S18",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-11.966953264819692",
+        "score_top2": "-12.659137039367142",
+        "margin": "0.6921837745474502",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0106",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "a",
+        "pred_label_id": "a",
+        "correct": "True",
+        "score_top1": "-9.530497370844472",
+        "score_top2": "-14.582421368190348",
+        "margin": "5.051923997345876",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0107",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "e",
+        "pred_label_id": "e",
+        "correct": "True",
+        "score_top1": "-4.502935244222105",
+        "score_top2": "-10.310558406292467",
+        "margin": "5.807623162070362",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0108",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "i",
+        "pred_label_id": "i",
+        "correct": "True",
+        "score_top1": "-2.0453405823815545",
+        "score_top2": "-10.598528396943829",
+        "margin": "8.553187814562275",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0109",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "o",
+        "pred_label_id": "o",
+        "correct": "True",
+        "score_top1": "-11.577353048946563",
+        "score_top2": "-14.647724763665499",
+        "margin": "3.070371714718936",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      },
+      {
+        "file_id": "train_0110",
+        "speaker_id": "TRAIN_S23",
+        "true_label_id": "u",
+        "pred_label_id": "u",
+        "correct": "True",
+        "score_top1": "-6.760922781226242",
+        "score_top2": "-16.18927301661331",
+        "margin": "9.428350235387068",
+        "fold_id": "2",
+        "run_id": "c0_hard_K4",
+        "status": "PASS",
+        "error": ""
+      }
+    ]
+  },
+  "inner_metrics": {
+    "scaled_mean_K2": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8727272727272727,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8721761308010043,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.7727272727272727,
+        "i": 0.8636363636363636,
+        "o": 0.9090909090909091,
+        "u": 0.9545454545454546
+      },
+      "confusion_counts": [
+        [
+          19,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          17,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          21,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8698592257415786,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.625,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8571428571428571,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8588450764921353,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 0.8571428571428571
+          },
+          "confusion_counts": [
+            [
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              6,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8816666666666666,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 1.0,
+            "i": 0.7142857142857143,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              5,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8726190476190476,
+      "fold_accuracy_sample_sd": 0.014433756729740652
+    },
+    "scaled_mean_K3": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8454545454545455,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8449489842816436,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8181818181818182,
+        "e": 0.7727272727272727,
+        "i": 0.8636363636363636,
+        "o": 0.8636363636363636,
+        "u": 0.9090909090909091
+      },
+      "confusion_counts": [
+        [
+          18,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          17,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          19,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          20,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.875578898225957,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.75,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 0.875
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.7958747135217724,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.5714285714285714,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 0.8571428571428571,
+            "u": 0.8571428571428571
+          },
+          "confusion_counts": [
+            [
+              4,
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              6,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8571428571428571,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8550000000000001,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.7142857142857143,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              5,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.844047619047619,
+      "fold_accuracy_sample_sd": 0.03917733969501029
+    },
+    "scaled_mean_K4": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8272727272727273,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8253416149068322,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8181818181818182,
+        "e": 0.6818181818181818,
+        "i": 0.7727272727272727,
+        "o": 0.9090909090909091,
+        "u": 0.9545454545454546
+      },
+      "confusion_counts": [
+        [
+          18,
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          15,
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          17,
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          21,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.825,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8231075426121865,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.625,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 0.875
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              5,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.7714285714285715,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.7787878787878788,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.5714285714285714,
+            "e": 0.5714285714285714,
+            "i": 0.7142857142857143,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              4,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              2,
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8877828054298643,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8273809523809524,
+      "fold_accuracy_sample_sd": 0.05718004742153724
+    },
+    "scaled_mean_K5": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8636363636363636,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8609414672508707,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.7727272727272727,
+        "e": 0.7272727272727273,
+        "i": 0.8636363636363636,
+        "o": 0.9545454545454546,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          17,
+          2,
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          3,
+          16,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          19,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.873576097105509,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.75,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.7852991452991454,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.42857142857142855,
+            "e": 0.5714285714285714,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              3,
+              2,
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.9142857142857143,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.9156593406593407,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.8571428571428571,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8630952380952381,
+      "fold_accuracy_sample_sd": 0.05806546856312948
+    },
+    "scaled_hard_K2": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8818181818181818,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8806398615404059,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.7727272727272727,
+        "i": 0.8636363636363636,
+        "o": 0.9090909090909091,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          19,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          17,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8698592257415786,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.625,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              5,
+              1,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8845238095238095,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              5,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8816666666666666,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 1.0,
+            "i": 0.7142857142857143,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              5,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8821428571428571,
+      "fold_accuracy_sample_sd": 0.006185895741317397
+    },
+    "scaled_hard_K3": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8454545454545455,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8449489842816436,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8181818181818182,
+        "e": 0.7727272727272727,
+        "i": 0.8636363636363636,
+        "o": 0.8636363636363636,
+        "u": 0.9090909090909091
+      },
+      "confusion_counts": [
+        [
+          18,
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          17,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          19,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          20,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.875578898225957,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.75,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 0.875
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.7958747135217724,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.5714285714285714,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 0.8571428571428571,
+            "u": 0.8571428571428571
+          },
+          "confusion_counts": [
+            [
+              4,
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              6,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              6,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8571428571428571,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8550000000000001,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.7142857142857143,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              5,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.844047619047619,
+      "fold_accuracy_sample_sd": 0.03917733969501029
+    },
+    "scaled_hard_K4": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8545454545454545,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.852734538801273,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8181818181818182,
+        "e": 0.7272727272727273,
+        "i": 0.8181818181818182,
+        "o": 0.9545454545454546,
+        "u": 0.9545454545454546
+      },
+      "confusion_counts": [
+        [
+          18,
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          16,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          18,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          21,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.85,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.850046685340803,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.75,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 0.875
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8021212121212121,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.5714285714285714,
+            "e": 0.5714285714285714,
+            "i": 0.8571428571428571,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              4,
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.9142857142857143,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.9156593406593407,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.8571428571428571,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8547619047619047,
+      "fold_accuracy_sample_sd": 0.057291473407218844
+    },
+    "scaled_hard_K5": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8727272727272727,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8704962670180061,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8181818181818182,
+        "e": 0.7272727272727273,
+        "i": 0.8636363636363636,
+        "o": 0.9545454545454546,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          18,
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          16,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          19,
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.875,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.873576097105509,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.75,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8285714285714286,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8240870240870241,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.5714285714285714,
+            "e": 0.5714285714285714,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              4,
+              2,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.9142857142857143,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.9156593406593407,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.8571428571428571,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8726190476190476,
+      "fold_accuracy_sample_sd": 0.04290671735938115
+    },
+    "c0_mean_K2": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8727272727272727,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8728823114869627,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.8181818181818182,
+        "i": 0.8181818181818182,
+        "o": 0.9090909090909091,
+        "u": 0.9545454545454546
+      },
+      "confusion_counts": [
+        [
+          19,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          18,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          21,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.925,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.9248039215686275,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.875,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8285714285714286,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8319838056680162,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.5714285714285714,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 0.8571428571428571
+          },
+          "confusion_counts": [
+            [
+              5,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              6,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8571428571428571,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8501604278074867,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 1.0,
+            "i": 0.5714285714285714,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8702380952380953,
+      "fold_accuracy_sample_sd": 0.04953010491122553
+    },
+    "c0_mean_K4": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8909090909090909,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8909052795831756,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.8181818181818182,
+        "i": 0.8636363636363636,
+        "o": 0.9090909090909091,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          19,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          18,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.9,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8991083099906628,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.875,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8852187028657618,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              5,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8914529914529915,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8904761904761904,
+      "fold_accuracy_sample_sd": 0.008247860988423259
+    },
+    "c0_hard_K2": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8727272727272727,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8728823114869627,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.8181818181818182,
+        "i": 0.8181818181818182,
+        "o": 0.9090909090909091,
+        "u": 0.9545454545454546
+      },
+      "confusion_counts": [
+        [
+          19,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          18,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          21,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.925,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.9248039215686275,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.875,
+            "i": 0.875,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8285714285714286,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8319838056680162,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.5714285714285714,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 0.8571428571428571
+          },
+          "confusion_counts": [
+            [
+              5,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              6,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8571428571428571,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8501604278074867,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 1.0,
+            "i": 0.5714285714285714,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8702380952380953,
+      "fold_accuracy_sample_sd": 0.04953010491122553
+    },
+    "c0_hard_K4": {
+      "n_samples": 110,
+      "n_labeled": 110,
+      "n_unknown_truth": 0,
+      "accuracy": 0.8909090909090909,
+      "metric_scope": "all labeled utterances; technical failures in denominator",
+      "macro_f1": 0.8909052795831756,
+      "failure_count": 0,
+      "failure_rate": 0.0,
+      "per_class_recall": {
+        "a": 0.8636363636363636,
+        "e": 0.8181818181818182,
+        "i": 0.8636363636363636,
+        "o": 0.9090909090909091,
+        "u": 1.0
+      },
+      "confusion_counts": [
+        [
+          19,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          18,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          19,
+          0,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          22,
+          0
+        ]
+      ],
+      "confusion_rows": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u"
+      ],
+      "confusion_columns": [
+        "a",
+        "e",
+        "i",
+        "o",
+        "u",
+        "FAIL"
+      ],
+      "fold_metrics": {
+        "0": {
+          "n_samples": 40,
+          "n_labeled": 40,
+          "n_unknown_truth": 0,
+          "accuracy": 0.9,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8991083099906628,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.875,
+            "e": 0.875,
+            "i": 0.75,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              7,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              6,
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              8,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              8,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "1": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8852187028657618,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 0.7142857142857143,
+            "e": 0.7142857142857143,
+            "i": 1.0,
+            "o": 1.0,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              5,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        },
+        "2": {
+          "n_samples": 35,
+          "n_labeled": 35,
+          "n_unknown_truth": 0,
+          "accuracy": 0.8857142857142857,
+          "metric_scope": "all labeled utterances; technical failures in denominator",
+          "macro_f1": 0.8914529914529915,
+          "failure_count": 0,
+          "failure_rate": 0.0,
+          "per_class_recall": {
+            "a": 1.0,
+            "e": 0.8571428571428571,
+            "i": 0.8571428571428571,
+            "o": 0.7142857142857143,
+            "u": 1.0
+          },
+          "confusion_counts": [
+            [
+              7,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              6,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              6,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              7,
+              0
+            ]
+          ],
+          "confusion_rows": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u"
+          ],
+          "confusion_columns": [
+            "a",
+            "e",
+            "i",
+            "o",
+            "u",
+            "FAIL"
+          ]
+        }
+      },
+      "fold_accuracy_mean": 0.8904761904761904,
+      "fold_accuracy_sample_sd": 0.008247860988423259
+    }
+  }
+}

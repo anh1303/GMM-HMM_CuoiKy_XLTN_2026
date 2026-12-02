@@ -1,0 +1,2640 @@
+{
+  "copied": [
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/summary.json",
+      "sha256": "bdf30cf28d6ff9527a525b6e94275ea0ee7220995be4f2d499402ae83d99c817"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold4.pkl",
+      "sha256": "4fb14cd4e1742e58cadb1d7219ea987a5915adbb9573b8ee3bd2484c99021dea"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold1.pkl",
+      "sha256": "dea48e80c09478c9a26ab645f7059744fcfb4f05500870e2829e15466350acdd"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold0.pkl",
+      "sha256": "eb4f63196b2921d86af136a7ed52c5dd5fa2181e7f8b5b1471405ae915c6cb3c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold2.pkl",
+      "sha256": "3d7c9974cfaeb330a2f5a16c5254e2b382463eae756ff614a6dfb1e78197780a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/fold3.pkl",
+      "sha256": "a5fe8b4f0d864b5f3e5e5c466191dbb4576562e061458b03fd8465946248d6af"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/predictions.csv",
+      "sha256": "bdfbd1e28d6a15f9659c5b47cfc02a00d4180f95520f7a95b13a7679107e7d5f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_512/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_512/native_scores.csv",
+      "sha256": "72f34a25564b8a1412c9f6a3e07c9ef4513223c9d99d784a37103611aef8f583"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/summary.json",
+      "sha256": "88fca7f3b9a6fd6f788a00290e42625a70816a5b4875475a51383166337fa18f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold4.pkl",
+      "sha256": "f71b9dfea3c1b6b77dca335c2f82fed497b692fe8d2da245bde41bd200e643de"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold1.pkl",
+      "sha256": "7c36f0568f118bcdf2d069a27d800ffd78c37e4a3072f730542e3a8951b929d2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold0.pkl",
+      "sha256": "b31f464fc6555115f5cd875d3dfada04cd993e8f05da1fae24ef4bf7a230f78a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold2.pkl",
+      "sha256": "6926576cafda6b64c1b67e1cedf77a1058f52e25370460c4190f04bb27144b56"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/fold3.pkl",
+      "sha256": "095f56bd45530f9e2adf057b3922ca85d89ea0d91de2d2174d2eec80b9cd2ade"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/predictions.csv",
+      "sha256": "3ec913183f792df42396c4d2dc2da122b4db12d7dbb63c2755563e2a5ce89be0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_1024/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_1024/native_scores.csv",
+      "sha256": "042e486b0482fd03d904b401a1c8b5206e54fe7b6a7150554651df7502ec16b8"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/summary.json",
+      "sha256": "075c2e30b5706194d5df272994c80bc0f5714e67b38170b24ce7846ff014d24f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold4.pkl",
+      "sha256": "9b7f6000fbda654b6dac48e34cbc05f057a36198f552f939796348dd12d38ecf"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold1.pkl",
+      "sha256": "75dbaf51311c687c046aaaeee68de851f8b9a6892d900394711c54e0a9ce3ae6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold0.pkl",
+      "sha256": "adabf9b789be2e3d7c3e973296503efa45b4d1fdf25b0e21380a65f1c116165b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold2.pkl",
+      "sha256": "8f8d8c5c8793f80583a3d2a2327d41a101621b5446173e31a9389de0e765f444"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/fold3.pkl",
+      "sha256": "62f36134486249a4ab42c3535f11021d68053f2b6e649b44f9194fd0d696410b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/predictions.csv",
+      "sha256": "a377d1f833d7f7fc8613c35a4d901e477ed61f7bb728af5f308df5aa618bdf78"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_fft_2048/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_fft_2048/native_scores.csv",
+      "sha256": "6ececa8b99c4cf8920bed93b43ab79b8866549597a9504b4630c3f646ad311ce"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/metrics.json",
+      "sha256": "f3abe575a658f0d2159fa448250b11ff2ed2e0ce448a551751a11a7b463a07e5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/summary.json",
+      "sha256": "216f00c893d320e036485ae41835007161e09c188af5bf5f797d0e1238c96057"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold4.pkl",
+      "sha256": "7d9aaacd69af38a8db1f6c8d833bd78f029b1ac51563d4ae722e2c04a3a09774"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/confusion_counts.csv",
+      "sha256": "3e61b09ee0096858bdcdb651930ebf2c24763882d178a6e7c045860a278e7507"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold1.pkl",
+      "sha256": "546cdb3ee9129d3c77209adeeee53f84692138f1b9c848a34cb5386ea0fe930b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold0.pkl",
+      "sha256": "99c59dd7e8ab6998137f95c27b255af30e9bb8b1c494cce6b3a2e1e1c14bde36"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold2.pkl",
+      "sha256": "74590bc86425679019978e0d70ee7cf18335e45a8df0f99e476f2344fbe1a546"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/fold3.pkl",
+      "sha256": "c8464f5c1e33428b12a7844ce91aeefae3dd1d3f336730c71afa06adf64e38f1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/predictions.csv",
+      "sha256": "94e8b14386f6cde236a204b58a13c2c0798b7a9085ef907f35375944d18bf3a0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_1/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_1/native_scores.csv",
+      "sha256": "550d61841b1fd925c6bc220c40b4ad9ff31437fed479eb73a04f6c256bbba156"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/metrics.json",
+      "sha256": "9e949f9598a9a21d1dcc897043fe36676963893d12866f43201bab7b5933994f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/summary.json",
+      "sha256": "5a2fa4d3be7f995eeae284f86548ecd4ba81626de0799f7c5f132b3a08ccf0b6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold4.pkl",
+      "sha256": "3ac8eba358a1b4bed916018b3de361c1dd5f27b55cc9035ac8779b9a938ed8a1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/confusion_counts.csv",
+      "sha256": "179990fc90982d5b59b8158f69cfb2e1aeeef16e05d4f371a8c65862f2758863"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold1.pkl",
+      "sha256": "8f7fbbe46501f9ebfd22e32af7e823da5091a6943a8314e80ce23022ec65002f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold0.pkl",
+      "sha256": "1a9dbe1ee3e5c3830ddfd88f36d26940605ce0fd9b4b9e480d99cd821e62e852"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold2.pkl",
+      "sha256": "a5e78babe1c651749d14c6583f273c78e09ef34d89058f97bcd9a4496466d238"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold3.pkl",
+      "sha256": "2f20626fefc88b2370209b16d8599f2ff4288a0c87e434e1f4d46f85222e886d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/predictions.csv",
+      "sha256": "f93de6d5a263765b968c545e8b501df33652ecbd8b814740d87c2857fcebdc93"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/native_scores.csv",
+      "sha256": "4f0227d05bbcbba24c598fd8e305140fc46a6057e7072a1cf1c4989be9831b70"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/metrics.json",
+      "sha256": "c44d5171e7df001fbf3e6cc9a6b8802d59ffd83e4aeb2e5869dd90cc6e40226a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/summary.json",
+      "sha256": "aba76a3db21f0b32ecb5fd85d60808d41074cdf088f9d285d4463f160f1fe76f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold4.pkl",
+      "sha256": "66b8df67f5a2baed0c7787c8faf02b5b748e04d7dbe430b477ab47cd28e4ab0b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/confusion_counts.csv",
+      "sha256": "b0f7275fb65de412690548da817716274f53244e2a8e0fa5bc34af1fe963daac"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold1.pkl",
+      "sha256": "8df278f240e8195055c1ebb7bf28eac89110efe4dcfbd5a74eb1a254e0770566"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold0.pkl",
+      "sha256": "3946f19d02341b50f047e026e4b2e5ddf8530fa8c1e4b7f997c9ae606049532e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold2.pkl",
+      "sha256": "3c1baa5b655f248e02ea6cd9b61210ccd84dde635b664b66537f6533205edfd4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold3.pkl",
+      "sha256": "f3b906a6cc77616be2f877f2edfb026e0ca42bf0eec3ccc06baf57f8b44550b1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/predictions.csv",
+      "sha256": "8a1b9ff54cfa24f671a3f1bba8103118568e5c516b9b1419434afbfae9eaf635"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_3/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/native_scores.csv",
+      "sha256": "09b9427b657577ff19e73d75f6041e55a3bcc93940214b4607b44e816afa0077"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/metrics.json",
+      "sha256": "4c7729d4318e85727f47c4019e5c3246025dd38a314d6c78c9b0d50dafe6e9ec"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/summary.json",
+      "sha256": "27ee595ee0558a42df85dd959678798e43f5f385fd4b1c15e43f9ad466460d9f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold4.pkl",
+      "sha256": "f3a517168e0746d04bf66a31d1552925a2f1b62f603b77605656d83bb9ae7ab5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/confusion_counts.csv",
+      "sha256": "60185b533936a0c5eaea94dbd17c04e7600530edb70ec8464bc46d301ad0f883"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold1.pkl",
+      "sha256": "0f99dcfd0e081d638581850f052ddc174ca1b0ade99a39960c65ca7f9a5e9182"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold0.pkl",
+      "sha256": "a6b5964c275fb7c4b7e58bc024add7b8b8b3da51ea99a8e5a87cd23c907fe169"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold2.pkl",
+      "sha256": "46bf09cc79d242c96561a523cdee72d2beb5d75c1b2ee150b8f133dfafce6666"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold3.pkl",
+      "sha256": "2f223fe2fd57884b0b035ee474c12ce8348a285e10ef4554a0205d9fd4f28586"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/predictions.csv",
+      "sha256": "81c3f144be6d1366098743ff9b6419972ef8fbcc1c7299793eab013c9b8f1445"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_4/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/native_scores.csv",
+      "sha256": "4423fe405cdb283dd95d353a1a320269985808c74072fca0bc1eeb5fef47a994"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/metrics.json",
+      "sha256": "64da1f9337209b74cd6ea4bbb0e70f5eeba442e614dff637ed61f8ba05343227"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/summary.json",
+      "sha256": "837bc443acccf1301550f4a70c87d8b670773608e2f11a9918a17adc38e63f46"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold4.pkl",
+      "sha256": "f7f6cf92ea739d68f210517d4d90375ffac2f5020acdf0d6fccc5cb95e1d0cfe"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/confusion_counts.csv",
+      "sha256": "06ba43450dae312e527cd5b594c84f3ee291db45308da63756002ea67b0f982d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold1.pkl",
+      "sha256": "38bf0c3e2c7c4e8c400b3f818ae283757e641370f7fba38df7ae9e8bcdf8841c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold0.pkl",
+      "sha256": "a927c57dba93e12667e2d8df384263f90c6c1d7b2842108f9423c1f7491dd095"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold2.pkl",
+      "sha256": "83ba23222752042acca6d794d638b847b4eee7e009c4dcfa319b26378f9350dc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold3.pkl",
+      "sha256": "d466e47cff1c9e9371b9d9903a75c7089cfddea59739a42f7fb2c02db31db09c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/predictions.csv",
+      "sha256": "a675c23e7a973516be9faaf8563312e3d4a1695116ddbf3d7ca3cec122bd2629"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/baseline_mfcc_5/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/native_scores.csv",
+      "sha256": "7942c1c38423d179df5c8f9676bcf7f559482e663c6a35c2b8e34724ce4f7ea6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/metrics.json",
+      "sha256": "921e4c3425f1b7684dc6d2381e75dea1496f5f3f56daae72d4cbf2aaa69c1ad5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/summary.json",
+      "sha256": "aa740f75207ea0b168951295ffbcc99acb099378af5ae7dc9df23fb9821240b7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold4.pkl",
+      "sha256": "475d38d490913a4cd06c6975795b09d5c1076df471f853806791ea4896182527"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/confusion_counts.csv",
+      "sha256": "f4d94f854c3dc38fcb2a17bf637341b5dd2cf79258d0fe5aa1b8fa7a63dac1ed"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold1.pkl",
+      "sha256": "5331631f182d5e205564698f580ac7658203965519ea22c2cc0c22f58395231e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold0.pkl",
+      "sha256": "791424f1cad55d3ead76ffabc9c96483ad4a8cffb9e9969d47fcba51d550074a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold2.pkl",
+      "sha256": "cd7429a90afed91d89dc57303ef47cf58ae1d70c00028c24c26d3d203cdadbb7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/fold3.pkl",
+      "sha256": "3fd042794f31b367d71bfc8c198fd654d8c347b7ec2f3e7865449a60e019e619"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/predictions.csv",
+      "sha256": "94f8c0844784677c2d0690f2781fba14347573cc7bd05ae9584978b50761446d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/diagnostics.csv",
+      "sha256": "2d6afe40d0bb83084bc449364745f53da1e54c05e8895543ecd3c03ef3a3db15"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/fft_utterance_l2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/fft_utterance_l2/native_scores.csv",
+      "sha256": "d8bf5443dea5d52130cca3588e58d15252a242d94d7a34cb1c723d5f85876fd4"
+    },
+    {
+      "origin": "models/bt1/histogram_boundary_v1/fft_recommendation.pkl",
+      "path": "models/vowels/fft_utterance_l2.pkl",
+      "sha256": "12c3c26e7a1d23de937e63886c6e5db03a1e2852e020dc862a31240c9fd1d267"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/metrics.json",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/metrics.json",
+      "sha256": "8ed1cd41fbe623a25cf2d5ca28778d68320c8e14c6b9a14f8fdf99a36e1a5de3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/summary.json",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/summary.json",
+      "sha256": "590a9c7215e71bf2eb46e05f05264a3629f165d24019e7f5418837a6ef37f792"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold4.pkl",
+      "sha256": "b318fb0e8ecce93c5c824b74c26b9474cf33904c8e099662668abe646ff8b571"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/confusion_counts.csv",
+      "sha256": "2fbc2ed42572097d8de83b5e684f543443ee886e279e9fc423d53713ee224f10"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold1.pkl",
+      "sha256": "80a09a5048840bf7860bcac4f3d3d857fd93ad9c6f17b475f07d935a6f912d0b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold0.pkl",
+      "sha256": "a8bcfa9aa04b57a1f0f6577500b2f50ce1020c080e904e7389993c5437eb695b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold2.pkl",
+      "sha256": "e075ce121b43d836f143e06bfa3efc7ab1a1a6df48cc95acbcdb2ca2f3deccbe"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/fold3.pkl",
+      "sha256": "520a41907fec94e2cf873db62d9b802406ee0ff71cd5ff9fbb1b6014065d0186"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/predictions.csv",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/predictions.csv",
+      "sha256": "83af2b887aa237b6ee4fd490ea6289aa9bf9bd94b3a637769efab42fab401e26"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/diagnostics.csv",
+      "sha256": "894bbe82c17dd16ca45965ddc26071894ecb6a328d1b6786ff2ab5cf13dde16b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/fold_local_validation/clean/mfcc_suppress_c0/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/oof/mfcc_suppress_c0/native_scores.csv",
+      "sha256": "9650c342154e13a0be552befbd9ff88e602aa8858f0ad6ac5321d69cc0003f80"
+    },
+    {
+      "origin": "models/bt2/histogram_boundary_v1/mfcc_recommendation.pkl",
+      "path": "models/vowels/mfcc_suppress_c0.pkl",
+      "sha256": "5487ea9524e8e409ae965ce23d3a7a4d62ec9cd10704410dd85b612a87baee90"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/metrics.json",
+      "sha256": "921e4c3425f1b7684dc6d2381e75dea1496f5f3f56daae72d4cbf2aaa69c1ad5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/spec.json",
+      "sha256": "969446955a3a5a77f2b90ae566e0da034ac281def85c2252333d35df9a0a00f1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/summary.json",
+      "sha256": "dc34ee550feb917a0ac22f50aa966cf18c545724805934bd969baa0c558a7961"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/fold4.pkl",
+      "sha256": "f6a2515a67387854bcf71cecc1427f4003999ae4778affdf183547de7814c8d0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/confusion_counts.csv",
+      "sha256": "f4d94f854c3dc38fcb2a17bf637341b5dd2cf79258d0fe5aa1b8fa7a63dac1ed"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/fold1.pkl",
+      "sha256": "9ee68e83662b522908e9cc28b33692aedea320edfdbba5fec55d4372ad0b2ebd"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/fold0.pkl",
+      "sha256": "a1d611e9eea7de2954ffa1acb384ec8fcf27643edc7304504a39deeb3bd8b32a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/fold2.pkl",
+      "sha256": "31fb04918736f14b6693eb633f9a859885e5e8e32d3de329b57ac6990210f2b0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/fold3.pkl",
+      "sha256": "fd9265d4cc11740b8b8d1c95513b2fd686a4de19298dda3e594ef368d6a76ca8"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/predictions.csv",
+      "sha256": "4119962d90384b8ad6ed14748e40acca23ad766ecc9dca6849c2df8733ed55b5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/diagnostics.csv",
+      "sha256": "153bac523442a54ba38a9b859fa531e6593a9a2b8eee8ccf1ef43cd261743481"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2/native_scores.csv",
+      "sha256": "5a2fd91fd6be873f5a3dd7c086143f10d624645f96f19fede263dcc03cdc2ffa"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/spec.json",
+      "sha256": "f763dc04950b53028092a8ba343cda338e1268e47271c31fe3be16baea617042"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/summary.json",
+      "sha256": "2ea04a2b7479be3b2682e62d3ef5a64606158fca2435265e1fb02725feda6b44"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/fold4.pkl",
+      "sha256": "1746d43b0561645e1d3f4eaaf95057da259387a45d82b19ce58bdfdf5062fa91"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/fold1.pkl",
+      "sha256": "7f6edbbf7f4afbbe45eba5b3f81fb39d9a60c24b706be0686221896e3d7640c5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/fold0.pkl",
+      "sha256": "533a6f0923540148f72efd64c2c739893d7e61adc67bf4f1ab8ba006c130bb0e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/fold2.pkl",
+      "sha256": "33eb2b509118675976b12b1e77beaf39e8a033a85d246f32412a1026c9ae5af5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/fold3.pkl",
+      "sha256": "34c110c972c0eff5a014e11f99d957a04cf50de052a0ce60419c02bc570ba0bc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/predictions.csv",
+      "sha256": "2b1474ccb5a0e738379049c2d85de68d39e94599e4a99870efcdb6b1e8dfb4b7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_512/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_512/native_scores.csv",
+      "sha256": "f05ccbe7df38092e06565b2f96f1686d980e179ee69917b1509547d65ca1cf9b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/metrics.json",
+      "sha256": "330c37e1f92f362e59baeba22b8540268065326005472913c932170e16770a4b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/spec.json",
+      "sha256": "12f553bc1c32083155663bdea0974df66e3c0cf7f2002e182b752785c36bf6a6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/summary.json",
+      "sha256": "fbbab8527125f8c29ec4a3061c22a762f9ae6d82060cd18b4c1f0b61e235f680"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/fold4.pkl",
+      "sha256": "dcad3934792414014ec944277647114038cccc93b554990fa945d841c6786f3a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/confusion_counts.csv",
+      "sha256": "00d6870b4a725857fe302b90cfa49905a915f065db14567feb5865d1c8bd46d7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/fold1.pkl",
+      "sha256": "8aa4d10243ba5546b3218a88210935ce8fb6568d0d8f888a213077fe62b60231"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/fold0.pkl",
+      "sha256": "39b05bcb08a3c6974346ba85db2655276143a8e69261196b4a6214faf5ba7dec"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/fold2.pkl",
+      "sha256": "02af73bec4a1a2e5f441a5fcf11b267a2e1ebc412fbc525c84e9a95bc8a68fac"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/fold3.pkl",
+      "sha256": "2fa0677713ef4e59eb24b08508ff3af7b3d4bb3b515252de2dfef121c0b879a5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/predictions.csv",
+      "sha256": "5e7ac6e2f25d5e5e7b68bd73294dd39edb15d46b0bad741ff8b6cb6ef013b8f5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_frame_l2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_frame_l2/native_scores.csv",
+      "sha256": "98f57990bf4aeb257ba09bccfeb3dca347328b40daaa6a2c3f1b46ee8a38a277"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/metrics.json",
+      "sha256": "491f78fda9879abd350623e01484f5fb9842f5ed37e3a6c9359f4aa29c6dbadd"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/spec.json",
+      "sha256": "ddd07fa620ee64d70b95ca32c7c9cc4920573ddc6f103613d5b16adbea106b51"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/summary.json",
+      "sha256": "aa8cb23f571c29434ae9c386c73fe9d198c7d047d9119ab1636fa240df78bf0c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/fold4.pkl",
+      "sha256": "25a5958f4b78f6f64e64a4f6969e3c221172f183bea1b5864ab745810d183f9e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/confusion_counts.csv",
+      "sha256": "855c2f45d46cd37e76ea088c1262fda7ceebe8a071787eb78e30f40db3e20247"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/fold1.pkl",
+      "sha256": "d5e47509ed8e4838a4439f7677c1504ec97d269103f125538c0b90d91f83e7c4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/fold0.pkl",
+      "sha256": "8febf24c53a0417d8287ae9290d02ae8e5729f98b36dc1b9b23e4eae76600467"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/fold2.pkl",
+      "sha256": "a28f825218aaf6295f4ff5a2e1ce1ff27e466fdbdc765b82d69066e5d3b888b6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/fold3.pkl",
+      "sha256": "070f4c81ae0ffe3a6421cc40554a71dc4c3c0c36bd489a85f561bf31982a7d51"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/predictions.csv",
+      "sha256": "3898b476b73ebdf11c327d3cdcf4b4978d900301a0b4299425e259565abebfeb"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K5/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K5/native_scores.csv",
+      "sha256": "177a0346fe3a52ac9770198bbdb94664cdc05944d79c39cb7fc1caae06c4ad50"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/metrics.json",
+      "sha256": "32b9c0243fdfbd5366cf538e1428c7b046858c936983570e08d38cb7ea5e7890"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/spec.json",
+      "sha256": "49694e3b0b84347b60f16611beac2d628a228c3462e528ddeee4473858cdb898"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/summary.json",
+      "sha256": "dd3386d554b8f0fff1306ca10a257515fabe5ba0011ecd4accb883d143883c18"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/fold4.pkl",
+      "sha256": "158993a8f3284df411fcac1a8a657351a7de3ef365876bb4f6b94eac8c8f829b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/confusion_counts.csv",
+      "sha256": "f8772b2bebbb999c01194301d5cc22b6214dc6fd74e2e41e9b7a0b6f938a50ec"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/fold1.pkl",
+      "sha256": "5c6a4e0829d3cd58d8ea8b306fd0d722a04d74596bcc75e58a4dcb2d39533124"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/fold0.pkl",
+      "sha256": "2ecdd111c6d685852cdc6cb1435f87e92f08956d9002c8af6fe689e49331ba44"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/fold2.pkl",
+      "sha256": "88c399fff8ffe3c07a2c479c448ae45c355ef98acb0542303671b48a954ca101"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/fold3.pkl",
+      "sha256": "a2c6acb50dd41fb42dcd15bd6c6b08fad0d970538f34573401828fa8985113e1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/predictions.csv",
+      "sha256": "6d3aea9f6288c3da6e69a6da7172d8f1830da6631ffc7612e1a0b4666613fa06"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2/native_scores.csv",
+      "sha256": "ed1628add51cc800c91723bf546a51cd91bb7d5098a68154dca959c6729c2dee"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/metrics.json",
+      "sha256": "921e4c3425f1b7684dc6d2381e75dea1496f5f3f56daae72d4cbf2aaa69c1ad5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/spec.json",
+      "sha256": "79dc9f319898599044660a1aaeafa8b837208660c53da01da6ea841643abee53"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/summary.json",
+      "sha256": "e1c70e5a15f41af661d6f86eb814ed1bcd6e0d003c27456da017964a198aad3f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/fold4.pkl",
+      "sha256": "3a9402adcbe2a9426745ac82d1cc8e5cb1ebeafb9cfaefa2c4c1df5001b4a4b3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/confusion_counts.csv",
+      "sha256": "f4d94f854c3dc38fcb2a17bf637341b5dd2cf79258d0fe5aa1b8fa7a63dac1ed"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/fold1.pkl",
+      "sha256": "5acad43d08cdc491a4f3ecac16a801fb0699546b172811fc899d8c0099a62d6d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/fold0.pkl",
+      "sha256": "2aeb3b6f85cbd1cb3617ef649ad4e87b49e0510e33bba9fd90364d62c92f5788"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/fold2.pkl",
+      "sha256": "2e14c3f3b20b278eefbd32c6d67d79d4a31d5bd15a996c21ee3b3671dfa013c0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/fold3.pkl",
+      "sha256": "a5e4f174c4d6c1ae5baf4f90f683e7e8b4cf47b5471ecb92388321bc55f99dbe"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/predictions.csv",
+      "sha256": "731757970fe6648de93156c45a96515e33a6351281c525d0a2010b24606c0803"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/diagnostics.csv",
+      "sha256": "153bac523442a54ba38a9b859fa531e6593a9a2b8eee8ccf1ef43cd261743481"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_2048/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_2048/native_scores.csv",
+      "sha256": "3b866d94cf4a0c296343b25eee6f67dfbebf2d811a175578a5336936fc2f1c3e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/metrics.json",
+      "sha256": "e91cb305ed35a919c6448dbaddafff3286476d6d7d83c7bce3fb0301c3994821"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/spec.json",
+      "sha256": "4cd44aa35d94aea5f1c3663de4492b3125f7da0ca3d7deae82e913f779c9f9fb"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/summary.json",
+      "sha256": "a08e8aeb5e5f5b7e85b1bc65dfd06cb7d6550169b94212b44310e5946d846807"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/fold4.pkl",
+      "sha256": "9ad4d881701943d86c64283bf1a984112ee0a0ba1c40307660844d0a83bfbcd5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/confusion_counts.csv",
+      "sha256": "cd1dd3a4eb8d54dcde9e356f36b445118339e38cdead43925e3db102437660cc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/fold1.pkl",
+      "sha256": "9303d6409945abce7f396e41e72f2d648669101372a0fe7fda020526c5d58ef9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/fold0.pkl",
+      "sha256": "181303d7821fbbcd5f9e1ad02e27cbebd97f586f5ad773c50ba755420821e894"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/fold2.pkl",
+      "sha256": "66dabe7c02c3bd41f64fc1f3e9c6538ef8672199519dc1f3c9eef8b36dbd1b35"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/fold3.pkl",
+      "sha256": "fa2a5c4b0379da7f859862ee2b675b9cfc2827f586a327de2debbea39132e66b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/predictions.csv",
+      "sha256": "d79137295e5d8de539182aee78f5da8cdaf754d20338848cc4a868dd5b8f46d7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K3/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K3/native_scores.csv",
+      "sha256": "8e56715f34784cfba18e75623bfeceb4b669dae9dbc46c9f6c207ab258cba1c9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/metrics.json",
+      "sha256": "c831904b1f06caf5f306beaa3d52ccd034b17ad489f965a034cd8236b72d5a8a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/spec.json",
+      "sha256": "068a542b78b840892b13ca67a42597eac59a291eef6e32cd0ff1597ea3ce702b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/summary.json",
+      "sha256": "0403650f915dcd07df8b71fc0172a8b416d68a5c3b0bda422f982dec08277eb4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/fold4.pkl",
+      "sha256": "aae1e1e261365f423c488843e561fdef63252b190522e7b191e1201bff8d1c19"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/confusion_counts.csv",
+      "sha256": "40a22e7576bd966738f2915c18191980de4d9a167cde38b4b57aa1cca7bcb5c6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/fold1.pkl",
+      "sha256": "c974f7efc8bb2312dc15abe9d978832dd7666c0909ac586fb7732434f338b712"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/fold0.pkl",
+      "sha256": "d862a3cc042042075f17d91bed0deb219eb5bb47b4096b57324e3b4b0ae5c2de"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/fold2.pkl",
+      "sha256": "af5f16b7116e0c5ac29e82c75f951614602e423832cf13c7438ef3667478f83b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/fold3.pkl",
+      "sha256": "2e2fcc3cd13d449b257fcc6548836fd0f2dedc491557cfaab99930db5ada4019"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/predictions.csv",
+      "sha256": "5572296ce9c64998fee982474d845275c74bc74c71b8ad07f1ab1027a742db5d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4/native_scores.csv",
+      "sha256": "13f2785f63bd9305c015c4e565c2ef1eca7646f09fb5b7245bbdaa37dbfd7f4d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/metrics.json",
+      "sha256": "e455abbe0fcc56c0c93a1777d468a62d69eb361fb1e0dfe6a6a206eea371c9cb"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/spec.json",
+      "sha256": "35271544c729b2288de4736340c8ce2fd87c5fda094b10d677d6a4525ad3c3b3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/summary.json",
+      "sha256": "2e88842e575144df8a7cf3324b7bcd656a8ffab56df34752de8b40c527ae503a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/fold4.pkl",
+      "sha256": "d6e8df48c8e1b5911a8beec0fe3003d718109d47350a27d13d83bb5c0105559c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/confusion_counts.csv",
+      "sha256": "cc5be4aca7ef365bab9ceead420f3c257f715ba07635871ae4c9b3e16a12b8e7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/fold1.pkl",
+      "sha256": "5995ee049a49dc9dc1ebd3f84d3719c3777088c3991a56dba66ae95724280707"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/fold0.pkl",
+      "sha256": "2154ac3944d35d7934aded6c94582104956cbd660ca21494c2a5e0121e990182"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/fold2.pkl",
+      "sha256": "b2a5fb621310bd5c88dbc3ea9e7aab77965c9c9edfc4fdbe8d4d539c953bb6d9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/fold3.pkl",
+      "sha256": "369c16c84a47f8e6cf94d5a45484b868c1042d11726ef9207a6092efcbba91b7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/predictions.csv",
+      "sha256": "220044d17b3e2d4c3b0b4fc787014085b118cd1afb983ef2f9f99870e969f937"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_2048/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_2048/native_scores.csv",
+      "sha256": "34359c451ddd54411f5d2c9e50a78162aed00395e9234d7879c0a6d3828607ee"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/spec.json",
+      "sha256": "330238e4da778fa6bc1b06351629a01417e571104df536318bcfd77a119c1cc1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/summary.json",
+      "sha256": "3a2ffb477b9547307e9236d4f46763052f767b6a9ca7fa368950edd9f3f633c0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/fold4.pkl",
+      "sha256": "d16ea38af8c792d60928b348e397e79e322cda5456909005a58812f0cc9517f7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/fold1.pkl",
+      "sha256": "0b6cc2eee906b28a81c1033eef085f97e797e2236bf573e5d6c7cd6d1687dced"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/fold0.pkl",
+      "sha256": "67101c83773e674511d3b5a26168a2df977a56b9cb31510405a757148fb251e9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/fold2.pkl",
+      "sha256": "4a82b2d6a675c1a92dd1c173af843cd9bee00cbe639386993276f21efc186b17"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/fold3.pkl",
+      "sha256": "241ecd7f19efed976d796b9657b09e0dbfb8bfbb946e5626ab26e0a14f500f42"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/predictions.csv",
+      "sha256": "28d3f686a4b8f83ab5fa747cafa34babc8585038942d3ad0cae46368a6109132"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_2048/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_2048/native_scores.csv",
+      "sha256": "2fd0f41b5151b4d49cdd83afe7e67b3a09edef656063e5c55c001422359f71d6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/metrics.json",
+      "sha256": "826605737e4c3d014505a1ba4a97e0d9977b3d343ea325ad863e8e8fc7a4b246"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/spec.json",
+      "sha256": "a0a7b146b29a64c1befb1c03652b94914b48f9169f08799ea957a67b67285142"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/summary.json",
+      "sha256": "1bb44acf94ba242b7947fbd433647cdee1444846bde28baeac80c107c18ddce6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/fold4.pkl",
+      "sha256": "8223af92188e12e22d8a3f14693c8633c4062a5cfffd53373469f6180d5c65a3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/confusion_counts.csv",
+      "sha256": "a5c3e94427ec5c4423640cfc61fb821d0f27565655e6dc649e6b108ddd918b28"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/fold1.pkl",
+      "sha256": "d5a934b7a58dfc51e0f543e7195e6060b6ccaf6808b22df38cf621c1db003354"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/fold0.pkl",
+      "sha256": "6332988baf9ec897ae5108c856c9877ee17fc4162548c59114e1f21f3f95b552"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/fold2.pkl",
+      "sha256": "f0827a3b3010d054e985fb7b10b6de322b95ea4ff9c962a3853d5cb73236bdb9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/fold3.pkl",
+      "sha256": "618cd721d01d5542bacdcc866971567900ca502a7279fdd45cc69b278b6e5ae9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/predictions.csv",
+      "sha256": "133a3338d3cccc0b85eded73b846b9b33587e485ffa53c48d10a8423eae9bfb9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_cep2ms/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_cep2ms/native_scores.csv",
+      "sha256": "a294afa8cd78aab747591925864bba7914082f47b6fe9f25ed1635cd692e2cd1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/metrics.json",
+      "sha256": "32d394ba0b3c6051d197c1c60f6c6246d74971eef374107df32d89edd2f804bf"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/spec.json",
+      "sha256": "ef3c3c9ebd2571a6a11f78eeb0c4c5956025d5aaf8404c2386e3bb223be469f6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/summary.json",
+      "sha256": "e36e639cccffb2f83eca42ed8dc1c3998036691da0b890541614fd0c1cd00b02"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/fold4.pkl",
+      "sha256": "b520034b96846dd1b3b8bac24f8f51440a3ea00b36b02da6c3c3a44bf65d98da"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/confusion_counts.csv",
+      "sha256": "5c0bef3066426f4ef6dd002b5ea62a13dc0774f325ff90478333c3b74aba349b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/fold1.pkl",
+      "sha256": "e7d69dac83af6c317dc977efd5564f4eefd51aac78aaad20c263726741d2a726"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/fold0.pkl",
+      "sha256": "5b4dc4fa6046a4708eae2bfadd42a1ab2fe331487c8dc59062d980e2358d1d7a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/fold2.pkl",
+      "sha256": "9abda6ba2b5c8554b202d239f69a735c57c585b9ec189f0e4b03273de0af74a5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/fold3.pkl",
+      "sha256": "6a40835f97a94bb21211ef16349695c6b82ee03c6e8c798c92357a39aed3959d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/predictions.csv",
+      "sha256": "f530441b725d02fa891053c9457ff630d45561ffa561bb9e1ddac33430878b38"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_1/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_1/native_scores.csv",
+      "sha256": "f841322d6ab9051c5407a69c9bf30f4d7534c0f82efb17db9738b93459bddb3b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/metrics.json",
+      "sha256": "c52c5b86348d7d17c109bb8eb94e4ee695855b183ef0bd4612c5394e562773dd"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/spec.json",
+      "sha256": "79b33c874c17218643228a1e1460e3e136c2b42f5c4e3e4a048fd1cd9652fcea"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/summary.json",
+      "sha256": "cec89c5b1c5e37fdddd2fe93a90c886980d36a76079632c6d52861847d908270"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/fold4.pkl",
+      "sha256": "6cd69b4bb7ef57506bf0c6f9e4d33c98b8cda39a207ec3e2081224210353cfa8"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/confusion_counts.csv",
+      "sha256": "0458a491496eb3857a90ac5df2407390a10be7c8cf082152a30f50b629f9ee0c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/fold1.pkl",
+      "sha256": "3e8b13307bf0a200450c1cad456473529a8f8a78c9a0aaacd30a3f484440d100"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/fold0.pkl",
+      "sha256": "f498af206ca7e03716da7d681c16a0f9c8140b253e448907e6c61f2f18f42523"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/fold2.pkl",
+      "sha256": "ffb101d22e7dd7df7af6df8a64e6e022935f4da429cf26c89b145c261a362556"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/fold3.pkl",
+      "sha256": "2869f32ddc1e60ce5f20e3fca303e8343aae116bfd03a69989d15de3efb94b38"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/predictions.csv",
+      "sha256": "0af79ea22149e72cd9416b8ab907afe3e03f00bb26b1d1734f133ee37daca808"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K2_soft10/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K2_soft10/native_scores.csv",
+      "sha256": "24b3bf476055d449f00aae2a5101f0715c2a554f5ad118908e2bb525f4197c6d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/metrics.json",
+      "sha256": "e717192b11e6f3fed2dff38f64fa9044326adabb73cbb3b18c3eadda41286ad9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/spec.json",
+      "sha256": "9546c585a30e76c3ed410ad27f2a6a2925283d10646744e173f788c8d332d851"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/summary.json",
+      "sha256": "07bce27f45da004a05bb4046fc055beea977fc4fc2dce06392b529f3ee9b2d5a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/fold4.pkl",
+      "sha256": "efe97f3cb93d047488b7e6aaaa1fe399e7c89c6c15d6e51e5bca73e780bb6cb6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/confusion_counts.csv",
+      "sha256": "8e2598cc210dfa4e19805594e0097942cce2ff3db87fbb16be115acbc22d77be"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/fold1.pkl",
+      "sha256": "8e13da6d15e35974579990fc9b5dfdf42c77d9fc120d9d371aed64b223d0f0ca"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/fold0.pkl",
+      "sha256": "d96e7c9d6229cc1ce8002633aa1746aeb52d4073fdb2297e22945186c2cd043c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/fold2.pkl",
+      "sha256": "1cbdce5cdb5ac4c4cf49cb951ca1475b691df39cbc883bc1f0d3cd7ed42a8b68"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/fold3.pkl",
+      "sha256": "90b4faa002896b3f2452e343f163ad6bb68527be6b393c945de58499551c7239"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/predictions.csv",
+      "sha256": "13caa4c248f0ca1c6e3af4e8eadb08cc6ac30fb1b5cc886d7a14d10f1163d0d0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_fft_1024/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_fft_1024/native_scores.csv",
+      "sha256": "dbd6c1d9ded902e6f0b63557eaf3742c1d054652fd1bb1269be108a9db878ccf"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/metrics.json",
+      "sha256": "e455abbe0fcc56c0c93a1777d468a62d69eb361fb1e0dfe6a6a206eea371c9cb"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/spec.json",
+      "sha256": "e5790288a39b0338a1f2ccad2eab2725eb46f2b77553f08d4a9370fbae7bfb4d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/summary.json",
+      "sha256": "390fa3f20c92e022dda8ae58a65b0058bf22c2cfaa443aea512c110d7be328c3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/fold4.pkl",
+      "sha256": "254d0c90afd12acbbbd6f307d8ac8cb27b7eafb0fee35b0c17ca0971012d6943"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/confusion_counts.csv",
+      "sha256": "cc5be4aca7ef365bab9ceead420f3c257f715ba07635871ae4c9b3e16a12b8e7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/fold1.pkl",
+      "sha256": "253a38d1197350de55659e2c01388c49780b471cd1d7ce1a201caa70db2cb30f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/fold0.pkl",
+      "sha256": "47dcef0776550e484d15a7f369c0763794d60eb11a0213f10babc72e6d7fab7d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/fold2.pkl",
+      "sha256": "76ca910665cc0fab5aee339fd5e722b5870273c0f3ef5d1f9602830270e8fdf5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/fold3.pkl",
+      "sha256": "4e2f081db8baf01d66672052b1453ffb1b6d3ed7c16aba337d03ce9610936b49"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/predictions.csv",
+      "sha256": "44e60a902cd243d883188e1f68733d1296987b33ad2030a9b1306bff284eb713"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_nominee_1024/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_nominee_1024/native_scores.csv",
+      "sha256": "2ff7e8c57a25a03cc599d8b7a52f53e5c1f17bdc0b0617e0fbacc15e4d1447d1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/metrics.json",
+      "sha256": "d9ce8ef3d0c2f1e043c4847286bd8a4fa8b16636d873820e04af00ba012bc2e7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/spec.json",
+      "sha256": "01f9d75bd8418e07c23322fd8430b8ca712271cf6eee7a8c2976abe52fc7b915"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/summary.json",
+      "sha256": "c251705b9cf4412b4db3ce60af466ff5892d64339c0dae52acb0c88ea374cf21"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/fold4.pkl",
+      "sha256": "178da48fadf7cba3a41deb0f554eebe4934093d894c6f1d68b368a817b811b25"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/confusion_counts.csv",
+      "sha256": "ec652c3257567677a88b37e406bab02dbcd67d08e6ba87409e8fafb0a9a25a9c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/fold1.pkl",
+      "sha256": "bd425312583bd89da72a9e59fa078dfb73b8046c13248682bee9369bbebf5d76"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/fold0.pkl",
+      "sha256": "e722d8b3d2310d3f6c4d3483b9f879bfe677f8c23390e6434ea30c487863b0ca"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/fold2.pkl",
+      "sha256": "c9f418da55011799215afbf98e4824d8612915fc748fe098655069f728e1ae7d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/fold3.pkl",
+      "sha256": "3ba5af9d1899fcffae12a005f05812b172cba0047f6ab7a0bf9c745d84c86c9e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/predictions.csv",
+      "sha256": "5fb458c84bf38d7a48e25d3465e7da3e776596a9980cb8a6cc1120335439061c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_log/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_log/native_scores.csv",
+      "sha256": "f8ae94c5cd2ce8549f5a7f00cb24e467d76ae52946a610a8cd7075549276ea8c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/metrics.json",
+      "sha256": "54010ee385160c4b4174e3158c9451978b345c4b2ac7466b8a63e2f1c62b2158"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/spec.json",
+      "sha256": "84312fcdd8ffba1011b130d6f6f028423807679f497aba110b5fd251bb4c4e4a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/summary.json",
+      "sha256": "6dc224f8fc8cc1b5362780638156833e8e31e19dc49e47bb65f513245b48f130"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/fold4.pkl",
+      "sha256": "81db33f3bd1ee97f35cbf2494195c12a33242ebf3095ddcad3182defb7d12f89"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/confusion_counts.csv",
+      "sha256": "ef37e558f03b1e0bf71e88765d21303e85502055e9a3bb77742ab5e475fd2a01"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/fold1.pkl",
+      "sha256": "f2cb59ceab448276edbea81643e72cab1a460f4a66e4d331a8d0ecf382d2d979"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/fold0.pkl",
+      "sha256": "a5036fa62c1db2d5e75c0cd6c5eb1b1e33fbd90a25ffc1853cc40c6a5404d323"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/fold2.pkl",
+      "sha256": "52eb0ccab698c76dd039909705a18a1bd69213bc0181a48294f54a316bffde5c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/fold3.pkl",
+      "sha256": "ceb8d0154efe30afb0ea285f60b9fa264f0fe9422c1505b5285cc18f7a4c8945"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/predictions.csv",
+      "sha256": "422391da5b54bd75bcb1d88e0e0913edc7bab9dece14c23e9e7f49731aa1acac"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_suppress_c0/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_suppress_c0/native_scores.csv",
+      "sha256": "6331ff31a9e514d94f25a469f21c5255a163b301ea8e7ac9c2e24e6ea78232a2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/metrics.json",
+      "sha256": "63f852e02f1b35b65e41352ce1830e5d8ba18554d2aa81621dc4d5fc04477ed0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/spec.json",
+      "sha256": "8a668c00ec67057ffeb16ff8f5927b5ddde0cfa91199bdeae97425795db59c37"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/summary.json",
+      "sha256": "d64f8a0c8eff03f2e7dee0330e4d8fa5b80eeb729a9bca1aabbf2c62c84f55ea"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/fold4.pkl",
+      "sha256": "d11bc210cc6b050a01675de1cfb5726c36623227bab85e6846a5471b8cbee78e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/confusion_counts.csv",
+      "sha256": "cc3c6dd4f2307475a7954756fcd935cd004070dad5edbef8ad9d4b8b87151a46"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/fold1.pkl",
+      "sha256": "b7ed1938bf766f32f6bceb7527547e9a7db28ec1d048d72a6991822a7597f414"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/fold0.pkl",
+      "sha256": "8b005636657919812cbedd76155977f9860dafa550bd1bb1cbabbd2af8db6ae7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/fold2.pkl",
+      "sha256": "86b1da6e18fa992b0845bead614123937b9959dc2f7ee8e2a8c4250e3d6b2b7a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/fold3.pkl",
+      "sha256": "35dd63eb05930ccdcceaf591a5543e69ce11c96c73b4a503c6401a6dbe03f4f7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/predictions.csv",
+      "sha256": "4922dd8dd1f7351c54ba332e266778f8de28e431ad05712c1c9d8a2cb24a6803"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K5/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K5/native_scores.csv",
+      "sha256": "69b85546b27c4999808923b00d460498edad5f5f4d607926c0d7c0129bae058c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/metrics.json",
+      "sha256": "8f92a12bd8be91042bc6495b8da4991ac5832a3e2bd8c41412675acaa51ee98a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/spec.json",
+      "sha256": "56753437f5c19e81168b71cdab07deac13bc627eb43b3466ddeac27c9296b91f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/summary.json",
+      "sha256": "fed3c37c61be2591bf12f20bd4519e15dca16b9862f913a2ab0c2d062fca1b1e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/fold4.pkl",
+      "sha256": "436d808cc20d291cd5d4f554aaa234bfffc91819276a8208e949c04893c1628a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/confusion_counts.csv",
+      "sha256": "c7390d3a885cb28f119d44e7ba439a5fd3047f0ec5e17083b2cf8824df9ef106"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/fold1.pkl",
+      "sha256": "ae2f4d48cebdc2cbb93f9e14f1c0052e80c8a0d4b23aa4ef2ea372d37180dcd6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/fold0.pkl",
+      "sha256": "5f66a76224d4967f324693c0098d79288b3193bef23426f6a2a950afcd5ec672"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/fold2.pkl",
+      "sha256": "e8104ede525f48fd7c9b11a1083d654400728920e94eac8e845a1536162110b2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/fold3.pkl",
+      "sha256": "cb49af9e78769a94b2b0ec29c52ea30b17827acb3677abffb7c16ec43fa39730"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/predictions.csv",
+      "sha256": "a4cd8fce278e7821ecb2a2854df1108d773584b118bea6d25bac93f909639826"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K2/native_scores.csv",
+      "sha256": "f13c3389fdc185c66aea9351f89458378d53ccd5222c990e9b5c84763e117a71"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/metrics.json",
+      "sha256": "e4ab7beef676b29baaaac1c48371663d11b58aa9d700bf578a01a072caee6727"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/spec.json",
+      "sha256": "d805dab057f00d0e3adaf38c3066034623d9e063ece6df5708b8f61f6b77be20"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/summary.json",
+      "sha256": "fd396d53830ae1cd1b361188977ad39fca0e04dc37788cd7eaea6ac839aff0ac"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/fold4.pkl",
+      "sha256": "9096ce986d776a4ae72d92cc0a78f4842fa5a3fc80aa896dcd8a5733dc662fa3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/confusion_counts.csv",
+      "sha256": "4b7641891e5b4a6f1bc6d617bdfb14c1739080a6f2dc4492a1ac0d3c1097a118"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/fold1.pkl",
+      "sha256": "900f1f8b7997c66c043670d3803b4e1d63b603ad78a50b19f47e91196b7cfd96"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/fold0.pkl",
+      "sha256": "b34763af3d0b8435a1512f2e15e6e9327f30451ab1bdc47925160300914ead44"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/fold2.pkl",
+      "sha256": "342406f856e57166a9f5eab03a6b19d34d477a550dcddeb5ac2dc5e1ec67e727"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/fold3.pkl",
+      "sha256": "7566c4e4bff7a79f22432db9523cd2b9d96db94cb7aad2beb264e19c85dbbe2a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/predictions.csv",
+      "sha256": "3ecae5d79dfce924254b7f8a079612c08513c2a2ca5911b469d541cb5e0bf51b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_robust_scaler/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_robust_scaler/native_scores.csv",
+      "sha256": "7e2f9337ee85b0d8a33f3ddc9e260d63ba020fca62b2175083621977a5454283"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/metrics.json",
+      "sha256": "4c2a7adfe6e88561f523806f89e0526254b95b36c830980a3142e76a6e388f13"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/spec.json",
+      "sha256": "a84eaba25d26f23c393631953a0a345e27d2e259de17c1064d9b95ad72533cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/summary.json",
+      "sha256": "fa6d2c91efaea284761813497bf01d5988122cf1ec2c723b249fe9d36e414418"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/fold4.pkl",
+      "sha256": "7ba0f64695501c586477f88d974401efe31181d3076375f2109c0ecc18029b29"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/confusion_counts.csv",
+      "sha256": "966c07162b6baca27c32721190a2ec6f62fdb70d3721e186d9e1dc342ef5880b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/fold1.pkl",
+      "sha256": "daad1eea544c8e79e6a25f4f44ef4dd3002fca928b989a964e35cb74dd1fe1bc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/fold0.pkl",
+      "sha256": "0d55869816875beb99a71b70ee480afdcacf278a6be7f957bfb76fd9b216c389"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/fold2.pkl",
+      "sha256": "9f0345582c2d5b66545f14d44cc435d594aa6f7329882db1095c638eb796b9ee"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/fold3.pkl",
+      "sha256": "572ddce1b46457fa63ef1ef7de0f1cc0c12291b27b7fb982a7dc6cf0574ab770"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/predictions.csv",
+      "sha256": "e37827ad3ed11c3fa25077383774751886c65cf803dcbab8a6964fd1b105bb6b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K3/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K3/native_scores.csv",
+      "sha256": "1d5530bb10eb85e8634f9ed93402fd18a292afbfc6f6107df411c74f53ea2a2d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/metrics.json",
+      "sha256": "96107a1bdebd8d15e67887174cd081a4ee720f8d0e366e719c16f28f5a6469c4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/spec.json",
+      "sha256": "68c8c3ef1f989df735527fda50bad4fd7aa4bdde8ee7c867ccc596d5cb356214"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/summary.json",
+      "sha256": "7d2bad76535598d91b4a36309517448345bcf1792b9d4b34ab0cef91675daa3c"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/fold4.pkl",
+      "sha256": "aa78e6b8e4505944d697d25356d49c4ac6955b5d3ac529a87419d9503d5b099f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/confusion_counts.csv",
+      "sha256": "345eeece70173047a0d05cf30d9bb03f1c6958de46fbb92cf8e6f687111c3027"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/fold1.pkl",
+      "sha256": "120e170abd26724df5c675dcecaa6adc6be71074c342829ca02477f29d8dc4a9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/fold0.pkl",
+      "sha256": "69e3f388c94729bffee3908483564047e45e063fa4fb7404351638fcbaf6713f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/fold2.pkl",
+      "sha256": "8d4cac7bf4a4fd975c744e14969b2663e8bd1fb13d2998791aba6f837411d4c1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/fold3.pkl",
+      "sha256": "1ab71bfff2a6ae48ff4cc151868b2922772730c5352fed0ded474625732d961e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/predictions.csv",
+      "sha256": "f6e27affdd0e979ff4abd31b0ab957db4b7c2e268b70373860a9e68ce9945a21"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_mean_K4/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_mean_K4/native_scores.csv",
+      "sha256": "e59ffb21f83cb3ce3640c6d6c7a4b3f8c42f3bc3b32735ca9b687d1f461678f6"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/metrics.json",
+      "sha256": "b879fad7bb5fd72e637d3f0fdc9c028f95f56acdd01ba5308c8c2437ce739662"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/spec.json",
+      "sha256": "547e9b446ee98fbebc151f1fbec90d0b1e97d0b9634d2cb3f8c0fe51937f889f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/summary.json",
+      "sha256": "b97c5c0527bc4fcea7523ca9f50c645054f92592c7c3b49e55a2da813b84f5f2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/fold4.pkl",
+      "sha256": "8699625328720906445ecacea4181c0760fcc2b86dd63cca2ebfd06ef8c829ae"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/confusion_counts.csv",
+      "sha256": "6b508a25febc6fafb585775ef01458a0874dd04cd8527c06364d3d82f212fca3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/fold1.pkl",
+      "sha256": "39908b97162981fcb98138327b7a4955773e543007b3622fd6e808085317b788"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/fold0.pkl",
+      "sha256": "e3ace4eefcbd0986874112446ffc8751d4a91dcd9669bbeac6bdbacd076cbd68"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/fold2.pkl",
+      "sha256": "0b7edcca0148ede3883cefa58767396856b0067b8e82eb92d13189dcea94b0a9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/fold3.pkl",
+      "sha256": "57e71fa76eee89a404c09fccca339c402a8b63db7e9b8ff855f344c7bd9f2c25"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/predictions.csv",
+      "sha256": "6400b851561d687ef31a84a318010925ca9828197d17d5f6ff92b90a0847a22a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_peak/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_peak/native_scores.csv",
+      "sha256": "9c28159ceb81095b08affaf098053be9c222e4c59d724144df23361d3a0c54ae"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/metrics.json",
+      "sha256": "921e4c3425f1b7684dc6d2381e75dea1496f5f3f56daae72d4cbf2aaa69c1ad5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/spec.json",
+      "sha256": "7a10c4fea267e035bd2f57632d63ea19eb1bbe7eaf7ebda05beb6ca296118313"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/summary.json",
+      "sha256": "29b27869d9f5347c331c29b4e2b81de595922a1a73c73c2a75fe5e3ad64501e1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/fold4.pkl",
+      "sha256": "efc476748fbfa66541c088549b9fa9091a46bae719cc2c1fff731e0fc06ed55b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/confusion_counts.csv",
+      "sha256": "f4d94f854c3dc38fcb2a17bf637341b5dd2cf79258d0fe5aa1b8fa7a63dac1ed"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/fold1.pkl",
+      "sha256": "923b2d0911e40615a9ce96c2fd8e98fbbb04ca732ac4d495d93678c6949acd2a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/fold0.pkl",
+      "sha256": "730cbccaef131d2f53f69d2b215fae9caa3b8f57a3fe0e55c6054681c40bbc88"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/fold2.pkl",
+      "sha256": "f6eadb7d13739d14bbba12df2e5085154b3132783eaf536dffbdce09b68e09a4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/fold3.pkl",
+      "sha256": "04d5ba9f802ff243c65fbcb86a547847f4a1302d3c15dbe92570e125960af17e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/predictions.csv",
+      "sha256": "b5647c212f7c91d0104000f755875f153821a674422fdd80b8386817fd787be7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/diagnostics.csv",
+      "sha256": "153bac523442a54ba38a9b859fa531e6593a9a2b8eee8ccf1ef43cd261743481"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_utterance_l2_1024/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_utterance_l2_1024/native_scores.csv",
+      "sha256": "4b2349da7553492b9250c544c738df82b1f3b25db3d740d5f9f61e776e215b14"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/metrics.json",
+      "sha256": "27152f0cbe6e9a66df56ead1744c96b2e98692c941cc60bca28a9f0b2f84642e"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/spec.json",
+      "sha256": "b74fd5eceb1b93842d81fb409f4fa216b8137e4a7fc0c8e38a9aab046404bda0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/summary.json",
+      "sha256": "81c9e794f0636ef4e66cc03f3b14d8b5d5cc3f465666746e822a7231ce9e4190"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/fold4.pkl",
+      "sha256": "1f905a10a2ce7133e9926e48171c09c36e5f5d46c0bc8f67ce38f0a9b195be57"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/confusion_counts.csv",
+      "sha256": "5aa67417593654dd04ed134c51bc8989d2c89a5c925d615ff5e8aff365a33f4d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/fold1.pkl",
+      "sha256": "8884e1e1d0f094607d86cdd087181f5cd4282fad6d5a1ba40fbe1b9b77a36176"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/fold0.pkl",
+      "sha256": "fc77884de7634ecb7e7171229cfc8a4f2c36b6a0b94fa76e2e9e384d6541b3c9"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/fold2.pkl",
+      "sha256": "f0cb740eab25c1a14d1bef27d4b1b15768cd75509a8c03d64cc8a1582ce950b8"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/fold3.pkl",
+      "sha256": "79416c25a5cedaa5f63e0e4e83ea6af2a4fd70e18633e0c49c8528f3fcd268c2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/predictions.csv",
+      "sha256": "8f92b540bee0d9e3bb332f0a32b34a594ecd8ecaa69fdc63c2982564f5cd3bed"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/mfcc_scaled_hard_K4_soft10/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/mfcc_scaled_hard_K4_soft10/native_scores.csv",
+      "sha256": "9f28ad4760e76399d2576ef6107f5119443833d0573e182677fbb742a51e7053"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/metrics.json",
+      "sha256": "681098718f68521f21f71999d6e5432a410a02c3d66ee212ecfabacef48afc69"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/spec.json",
+      "sha256": "68ff042a92565dbdd86bc68b91ee2664c33ea6d16b9fb96a1d64afbea92033b5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/summary.json",
+      "sha256": "e1155fbbf23984a81725dcf512801ca07b0a485231c244cdd8cbe9a9ee457e79"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/fold4.pkl",
+      "sha256": "3aea66ce2751574ec206f485a06879b967375c5942a2dcca425d77a3b12c3f1b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/confusion_counts.csv",
+      "sha256": "17c8200b9de2b0e44029fce57145368ba43df80579983f337ab88b8bf5428af2"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/fold1.pkl",
+      "sha256": "7207b261f8dd2488b0a16c0a8e85df8208ecf27bd150c943f239974978d624f5"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/fold0.pkl",
+      "sha256": "1524aa424509c0496af50ddb714c5421b269ae40f9d03f9c52d6dd49d981daf3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/fold2.pkl",
+      "sha256": "cf52afc4b549905cebf2758078bb58442217cd1be99d099c9fe8062fe9c1e732"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/fold3.pkl",
+      "sha256": "bca4619fe573dd0d8d20bb28e0c197f801bf6168a12e5287e22d62bdbfd2f5f0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/predictions.csv",
+      "sha256": "ea92411986f1afad0008b882c43ee337fb7062851f8c249f37a21989c187b8a0"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_2/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_2/native_scores.csv",
+      "sha256": "841545d13aab11e22e995dcc173a158d020e7539c26ee093f41cddc057beec97"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/metrics.json",
+      "sha256": "aa8ee58c38cd7a0c3378881b28a26429321a8ce9bd9ba89bd95c4fe19a2d3292"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/spec.json",
+      "sha256": "0bfd2681358bf186e2bcb5e23fb0f578824a6c4125edebf30d62fbf811b65182"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/summary.json",
+      "sha256": "61e00e37627bf0b40334e89d3d1e86ff73967154eec329d0eed234aa010b4776"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/fold4.pkl",
+      "sha256": "bfafc4807a4d8ef8e41212e68603dce1dd0f621efcbe154d43a212808dbb94c3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/confusion_counts.csv",
+      "sha256": "796bbc6b769d11379862d5c9e47d9a29362418a071a322698f7aa5752f4676fc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/fold1.pkl",
+      "sha256": "9e566df5dae43e69b102ac8d68f8e6fd29a3ac38567f7c3a92bb693c11d2e61a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/fold0.pkl",
+      "sha256": "4211c4ff45c04b36229180324b062573a358165d77dece0bb00ea4462cb7db59"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/fold2.pkl",
+      "sha256": "3ce1f02f784a1e5988fdc81aa076acadba05d1b9b7ada3a84d1a2086ad5417ef"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/fold3.pkl",
+      "sha256": "3a3d0a4473586989970068cefd9f6f16e569f0d2a54d6bd68a3f920c676562fe"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/predictions.csv",
+      "sha256": "83fe7a7b1b0d55b34143a5713ac983449445848ba9e74aba8a84e4c5c2ac8b8f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_5/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_5/native_scores.csv",
+      "sha256": "10adc878569b6afe2a0f1eb79774879e120ec486b21e6e9af9db20497905f075"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/metrics.json",
+      "sha256": "111b990e032e377ce77f44e199d4861070216d9e1d56e00fb742dfcfe6611ba1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/spec.json",
+      "sha256": "5c42c0792249d7e0ed3343524b5a1fbbcc378566daf540b28d06698e861f9ab4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/summary.json",
+      "sha256": "df0782daeb4f1cb414fe3fd65eca35bb6665a8b97fcb697bbcff70cb91dcca46"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/fold4.pkl",
+      "sha256": "29353e125451b8e543fbee850edcdbe0e13f47d00b3c777be43fad6016b259ad"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/confusion_counts.csv",
+      "sha256": "ff225c4c08d57ca7168dc62d95d3f24eadacf543f87df46dd2854e30808dc852"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/fold1.pkl",
+      "sha256": "e344a81846781e7ac2e0dd8e1be253571aa246fe53318eead0b9d85b44956316"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/fold0.pkl",
+      "sha256": "4b620c03d6933de635e37c2cbdcc094a1256bd0b56691bc446f7458b9a959021"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/fold2.pkl",
+      "sha256": "8631acb7aa73337141cc44055410f3ffd71de3c4fcaad3edd61a0193918de90d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/fold3.pkl",
+      "sha256": "48566d41799a53b59ed0a61ad48d16d4b5bc11f2f66cecabb5245f29485d2b6f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/predictions.csv",
+      "sha256": "68b6b5c4d7b615d6d2d5462ccc6d37ed46824a974522e266af5ef9438dbe65af"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/fft_rms/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/fft_rms/native_scores.csv",
+      "sha256": "80acf4cd45a4ae0aaa7b874a8704c46aacc2d596787fcda13117cd9140d8c16f"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/metrics.json",
+      "sha256": "60d0129bdab09bcfa07c8aef04bbfde4a09df756b7bb626295963b3f1f6dbc1d"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/spec.json",
+      "sha256": "609a1e9927884c3a25effe1a4155b97e18d5d5736cfd6327dbdf80a55f768d03"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/summary.json",
+      "sha256": "01fca7cb4fe88a94026460b604e62a5b7408b5749e8e6791f854ea50d8179fca"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/fold4.pkl",
+      "sha256": "4049ebc298bc494d4998d08bdf9e451ac2f808621ad9b21e93c420be55abbc39"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/confusion_counts.csv",
+      "sha256": "1ec80ef23f1139ab6293b61d34836c9dce718426af63bf3f0ff08d3bce0bc12b"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/fold1.pkl",
+      "sha256": "b311b8e03a36583b1cda35a90f9c1a50c84e56db2aa98cc18a2ea16c8a14ede7"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/fold0.pkl",
+      "sha256": "f253a35ca506d0633c4d454a2da2b3a53ffc10621273d462e1b8c0f976540540"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/fold2.pkl",
+      "sha256": "5df1c9f6037b6448996fafa46bbb24baf3d8008216da06e87bd345437a9008a1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/fold3.pkl",
+      "sha256": "7dc1c2191173e633fbcb97fb84ad9be47e0990281bf81fc8ef39019fbb689f26"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/predictions.csv",
+      "sha256": "98b37a0451eb30724a306fdc866cf67d462dd31e7fdd4d0af439c73c55149ae3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_4/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_4/native_scores.csv",
+      "sha256": "c15fb336da67ec1edcc92a00b1b5ed4bc099df02eeb2db92a540c56968ddd2bd"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/metrics.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/metrics.json",
+      "sha256": "27606b14f0df2398c09243ed7f9da4b37eb8a3eb0c68d63cc8cb6a2e39dc55c4"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/spec.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/spec.json",
+      "sha256": "13c7d3541f4d10e7013c0cc179cb410f2afabc17071189d8cc2d86388c568acc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/summary.json",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/summary.json",
+      "sha256": "9b7683936c731377567e10d774f8db027b5e53f85c4f5b565e0f4956782477fc"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/fold4.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/fold4.pkl",
+      "sha256": "f2ba7984bd0bce97cc80dedceb583cd426fe15d9f778b56ef31fc9df92909b93"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/confusion_counts.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/confusion_counts.csv",
+      "sha256": "19264d9031f8fd0f197b6d568b5893e10185ff176d8934b14b76bea49e7a9362"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/fold1.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/fold1.pkl",
+      "sha256": "096ec36f7e1f1108e0993c951971a3b69a819cccaa3818d270b5cd99cf556db3"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/fold0.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/fold0.pkl",
+      "sha256": "36af0c8e909a63c2ab1b5d5f59bf610ed4bb2c6f34a2006c7e768c32f5ba5f98"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/fold2.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/fold2.pkl",
+      "sha256": "0f004f27b8d60345fcec19cf67911574710f6c09fc7b2eaffc1793cd8ab835a1"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/fold3.pkl",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/fold3.pkl",
+      "sha256": "d7b07800c1b0f19e4adcd85b3136f1638bf91bbd8b56759fa2b5e03a4cd8ed0a"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/predictions.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/predictions.csv",
+      "sha256": "df71a7671b0560b8ebfecdc0b44fedda845cf157fc1bb4831d3847121841b810"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/diagnostics.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/diagnostics.csv",
+      "sha256": "17b860517079341e01bb1cf145c2650b8155134ff72fe01f5b33b33b26eb7cab"
+    },
+    {
+      "origin": "experiments/bt1_bt2/histogram_boundary_v1/clean/baseline_mfcc_3/native_scores.csv",
+      "path": "experiments/bt1_bt2/final/controls/baseline_mfcc_3/native_scores.csv",
+      "sha256": "3225570a62948a8fb8afe7ddfc48c4d02b2ffb26ce26cea0165985b043ee6939"
+    }
+  ],
+  "new_all_train_baselines": [
+    "baseline_fft_512",
+    "baseline_fft_1024",
+    "baseline_fft_2048",
+    "baseline_mfcc_1",
+    "baseline_mfcc_2",
+    "baseline_mfcc_3",
+    "baseline_mfcc_4",
+    "baseline_mfcc_5"
+  ],
+  "feature_port_parity": [
+    {
+      "method": "baseline_fft_512",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_512",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_512",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_512",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_512",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_1024",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_1024",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_1024",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_1024",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_1024",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_2048",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_2048",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_2048",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_2048",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_fft_2048",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_1",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_1",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_1",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_1",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_1",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_2",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_2",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_2",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_2",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_2",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_3",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_3",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_3",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_3",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_3",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_4",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_4",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_4",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_4",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_4",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_5",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_5",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_5",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_5",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "baseline_mfcc_5",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "fft_utterance_l2",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "fft_utterance_l2",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "fft_utterance_l2",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "fft_utterance_l2",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "fft_utterance_l2",
+      "fold": 4,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "mfcc_suppress_c0",
+      "fold": 0,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "mfcc_suppress_c0",
+      "fold": 1,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "mfcc_suppress_c0",
+      "fold": 2,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "mfcc_suppress_c0",
+      "fold": 3,
+      "max_feature_error": 0.0
+    },
+    {
+      "method": "mfcc_suppress_c0",
+      "fold": 4,
+      "max_feature_error": 0.0
+    }
+  ],
+  "original_source_hashes": {
+    "src/xltn/experiments/histogram.py": "df0a8befa95ba1222cff6e326d4c9534afe858725b2cdd5e49860f2117f0d77b",
+    "src/xltn/dsp.py": "2b38395b066e18b246862eb98a0eec4de4d6c78cc1e96afd44fb98bd81b26149",
+    "src/xltn/features.py": "769c9422d0839b8e1a95a63b3af36db4f5f6a3059e93de0b90d48daf26ba15c0",
+    "src/xltn/segmentation.py": "f72ad678f417ec6a553d9f22259a09e9d7b9497f32fffe32b1fc2c48b09759b2",
+    "src/xltn/bt1/model.py": "c2eebdd58b1ea308b331c9cae3f3050d864a46bd84861a5398ed91e7dd8368df",
+    "src/xltn/bt1/strong.py": "68bbc41e0982fc372d7b4274df0b340f021373cbb629054fdd7ec42b8e574533",
+    "src/xltn/bt1/advanced.py": "11b08243a1632cbbe02f6dc33a67b37b90b4ad201ab470938648f7d013dd1cfa",
+    "src/xltn/bt2/model.py": "af6fd9d13f527601b5e33d25b85eb0d358c377ebe4c8e9caebbc325a1b0d0a88",
+    "src/xltn/bt2/advanced.py": "eff9a0f3d8df9c5c6397a55238a7d738a3b40bd07c7de45e09ffc5aca813df23",
+    "src/xltn/experiments/segmentation_reassessment.py": "23402557cb0f5ffeb88f3cc9ead19d0295d3808f853ab63b69280166fe9faba1",
+    "src/xltn/experiments/histogram_calibrated.py": "534e6d6136afbd4f25f61db391df196efc9fa625bcf8f9d8a2e07d10a4b2b3d4"
+  },
+  "official_audio_read": false
+}

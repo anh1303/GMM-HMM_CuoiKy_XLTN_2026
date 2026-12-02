@@ -1,0 +1,28 @@
+{
+  "model_sha256": "6addbd6c1420823964f9636f48cbc1cdf7397e9c2650dfb855e3c94324cc50bf",
+  "test_manifest_sha256": "ecc76398083707ac5bf040c4f4611857917ff85629f3b602ba35882c107fc974",
+  "dsp_sha256": "53e3e8cff3e9b3a51341e32285710796e0bccf4697ca9ab565979b6038808e81",
+  "frontend_spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 3.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "config": {
+    "family": "fft",
+    "frontend": "H1",
+    "region": "middle",
+    "nfft": 512
+  }
+}

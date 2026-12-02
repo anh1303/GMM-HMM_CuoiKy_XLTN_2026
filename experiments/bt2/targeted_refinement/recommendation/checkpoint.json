@@ -1,0 +1,10 @@
+{
+  "path": "experiments/bt2/targeted_refinement/recommendation/all_train.pkl",
+  "sha256": "39a919dc9ef159943bc5ab4e471f78b192c0bc253695ca27e27a38cfc7da60b2",
+  "spec_sha256": "4284cfb83d184ddbed05bcedb5e728356c70a5eea1a961240a3b509236a9129d",
+  "train_files": 140,
+  "new_all_train_fits": 0,
+  "compatible_scaler_and_centroids_reused": true,
+  "adapter": "scripts/bt2_targeted_refinement.py:recommendation_scores",
+  "warning": "wrapper matching is authoritative; inner model retains original hard config for provenance; do not call production scores directly"
+}

@@ -1,0 +1,186 @@
+
+BT2 · HISTOGRAM H1 · COMPARE
+┌────────────────────────┬─────────────────────────────────────┐
+│ Cấu hình               │ Giá trị                             │
+├────────────────────────┼─────────────────────────────────────┤
+│ Tập báo cáo            │ OFFICIAL TEST đã xác nhận           │
+│ Final model            │ mfcc_suppress_c0                    │
+│ Gain / noise           │ 0.5 / True · SNR 10.0dB · seed 17   │
+│ File thực sự inference │ /private/tmp/xltn_final_custom.wav  │
+│ Tín hiệu               │ 16000 Hz · 37800 mẫu · peak=0.18709 │
+└────────────────────────┴─────────────────────────────────────┘
+
+NHẬN DẠNG QUERY · baseline_mfcc_5 · all development train
+┌───────────────────┬───────────────────┬───────────────┬──────────┐
+│ Speech start/end  │ Threshold log-STE │ Stable frames │ Fallback │
+├───────────────────┼───────────────────┼───────────────┼──────────┤
+│ 0.9600 / 1.3000 s │ -37.752 dB        │ 8             │ không    │
+└───────────────────┴───────────────────┴───────────────┴──────────┘
+┌───────────┬───────────────────────────────┐
+│ Nguyên âm │ Native cost (nhỏ hơn tốt hơn) │
+├───────────┼───────────────────────────────┤
+│ a         │ 9.248137                      │
+│ e         │ 8.200081                      │
+│ i         │ 12.494573                     │
+│ o         │ 9.875718                      │
+│ u         │ 18.189038                     │
+└───────────┴───────────────────────────────┘
+┌───────────┬─────────┬──────────┐
+│ Nhãn thật │ Dự đoán │ Đúng/Sai │
+├───────────┼─────────┼──────────┤
+│ a         │ e       │ SAI      │
+└───────────┴─────────┴──────────┘
+
+NHẬN DẠNG QUERY · mfcc_suppress_c0 · all development train
+┌───────────────────┬───────────────────┬───────────────┬──────────┐
+│ Speech start/end  │ Threshold log-STE │ Stable frames │ Fallback │
+├───────────────────┼───────────────────┼───────────────┼──────────┤
+│ 0.9600 / 1.3000 s │ -37.752 dB        │ 8             │ không    │
+└───────────────────┴───────────────────┴───────────────┴──────────┘
+┌───────────┬───────────────────────────────┐
+│ Nguyên âm │ Native cost (nhỏ hơn tốt hơn) │
+├───────────┼───────────────────────────────┤
+│ a         │ 6.787270                      │
+│ e         │ 7.456756                      │
+│ i         │ 13.863249                     │
+│ o         │ 11.141046                     │
+│ u         │ 16.730795                     │
+└───────────┴───────────────────────────────┘
+┌───────────┬─────────┬──────────┐
+│ Nhãn thật │ Dự đoán │ Đúng/Sai │
+├───────────┼─────────┼──────────┤
+│ a         │ a       │ ĐÚNG     │
+└───────────┴─────────┴──────────┘
+
+BẢNG KHẢO SÁT THEO ĐỀ · đọc saved predictions, không vừa chạy lại toàn tập · OFFICIAL TEST đã xác nhận
+┌───────────┬──────────┬─────────────────┬───────────┬──────────┐
+│ K         │ Số hệ số │ Tổng prototypes │ Đúng/tổng │ Accuracy │
+├───────────┼──────────┼─────────────────┼───────────┼──────────┤
+│ 1 cơ bản  │ 13       │ 5               │ 55/70     │ 78.57%   │
+│ 2 K-means │ 13       │ 10              │ 62/70     │ 88.57%   │
+│ 3 K-means │ 13       │ 15              │ 61/70     │ 87.14%   │
+│ 4 K-means │ 13       │ 20              │ 64/70     │ 91.43%   │
+│ 5 K-means │ 13       │ 25              │ 63/70     │ 90.00%   │
+└───────────┴──────────┴─────────────────┴───────────┴──────────┘
+
+ĐỐI CHIẾU TỪNG FILE · baseline đang chọn và final · OFFICIAL TEST đã xác nhận
+┌─────────────┬──────┬──────────┬──────┬───────┬──────┬───────────┐
+│ File        │ Thật │ Baseline │ Đ/S  │ Final │ Đ/S  │ Thay đổi  │
+├─────────────┼──────┼──────────┼──────┼───────┼──────┼───────────┤
+│ 32MTP/a.wav │ a    │ o        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 32MTP/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 32MTP/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 32MTP/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 32MTP/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 33MHP/a.wav │ a    │ a        │ Đúng │ e     │ Sai  │ Sai thêm  │
+│ 33MHP/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 33MHP/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 33MHP/o.wav │ o    │ o        │ Đúng │ e     │ Sai  │ Sai thêm  │
+│ 33MHP/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 34MQP/a.wav │ a    │ e        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 34MQP/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 34MQP/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 34MQP/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 34MQP/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 35MMQ/a.wav │ a    │ e        │ Sai  │ o     │ Sai  │ Cùng sai  │
+│ 35MMQ/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 35MMQ/i.wav │ i    │ i        │ Đúng │ u     │ Sai  │ Sai thêm  │
+│ 35MMQ/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 35MMQ/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 36MAQ/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 36MAQ/e.wav │ e    │ e        │ Đúng │ a     │ Sai  │ Sai thêm  │
+│ 36MAQ/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 36MAQ/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 36MAQ/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 37MDS/a.wav │ a    │ a        │ Đúng │ e     │ Sai  │ Sai thêm  │
+│ 37MDS/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 37MDS/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 37MDS/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 37MDS/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 38MDS/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 38MDS/e.wav │ e    │ e        │ Đúng │ a     │ Sai  │ Sai thêm  │
+│ 38MDS/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 38MDS/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 38MDS/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 39MTS/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 39MTS/e.wav │ e    │ a        │ Sai  │ a     │ Sai  │ Cùng sai  │
+│ 39MTS/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 39MTS/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 39MTS/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 40MHS/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 40MHS/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 40MHS/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 40MHS/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 40MHS/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 41MVS/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 41MVS/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 41MVS/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 41MVS/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 41MVS/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 42FQT/a.wav │ a    │ e        │ Sai  │ a     │ Đúng │ Sửa đúng  │
+│ 42FQT/e.wav │ e    │ a        │ Sai  │ o     │ Sai  │ Cùng sai  │
+│ 42FQT/i.wav │ i    │ i        │ Đúng │ u     │ Sai  │ Sai thêm  │
+│ 42FQT/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 42FQT/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 43MNT/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 43MNT/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 43MNT/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 43MNT/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 43MNT/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 44MTT/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 44MTT/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 44MTT/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 44MTT/o.wav │ o    │ a        │ Sai  │ o     │ Đúng │ Sửa đúng  │
+│ 44MTT/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+│ 45MDV/a.wav │ a    │ a        │ Đúng │ a     │ Đúng │ Cùng đúng │
+│ 45MDV/e.wav │ e    │ e        │ Đúng │ e     │ Đúng │ Cùng đúng │
+│ 45MDV/i.wav │ i    │ i        │ Đúng │ i     │ Đúng │ Cùng đúng │
+│ 45MDV/o.wav │ o    │ o        │ Đúng │ o     │ Đúng │ Cùng đúng │
+│ 45MDV/u.wav │ u    │ u        │ Đúng │ u     │ Đúng │ Cùng đúng │
+└─────────────┴──────┴──────────┴──────┴───────┴──────┴───────────┘
+
+Baseline theo đề: baseline_mfcc_4 ; đồng hạng lấy NFFT/K nhỏ nhất; BT2 chỉ chọn tốt nhất trong K2–5.
+
+MA TRẬN NHẦM LẪN · baseline_mfcc_4 · hàng=thật,cột=dự đoán
+┌────────────────┬────┬────┬─────┬────┬────┬──────┐
+│ Thật / Dự đoán │ a  │ e  │ i   │ o  │ u  │ FAIL │
+├────────────────┼────┼────┼─────┼────┼────┼──────┤
+│ a              │ 12 │ 1  │ 0   │ 1  │ 0  │ 0    │
+│ e              │ 2! │ 12 │ 0   │ 0  │ 0  │ 0    │
+│ i              │ 0  │ 0  │ 14★ │ 0  │ 0  │ 0    │
+│ o              │ 1  │ 0  │ 0   │ 13 │ 0  │ 0    │
+│ u              │ 0  │ 0  │ 1   │ 0  │ 13 │ 0    │
+└────────────────┴────┴────┴─────┴────┴────┴──────┘
+★ Đúng nhiều nhất: i (14 lần); ! Sai nhiều nhất: /e/→/a/ (2 lần). Giữ tất cả đồng hạng.
+
+MA TRẬN NHẦM LẪN · mfcc_suppress_c0 · hàng=thật,cột=dự đoán
+┌────────────────┬────┬────┬────┬────┬─────┬──────┐
+│ Thật / Dự đoán │ a  │ e  │ i  │ o  │ u   │ FAIL │
+├────────────────┼────┼────┼────┼────┼─────┼──────┤
+│ a              │ 11 │ 2  │ 0  │ 1  │ 0   │ 0    │
+│ e              │ 3! │ 10 │ 0  │ 1  │ 0   │ 0    │
+│ i              │ 0  │ 0  │ 12 │ 0  │ 2   │ 0    │
+│ o              │ 0  │ 1  │ 0  │ 13 │ 0   │ 0    │
+│ u              │ 0  │ 0  │ 0  │ 0  │ 14★ │ 0    │
+└────────────────┴────┴────┴────┴────┴─────┴──────┘
+★ Đúng nhiều nhất: u (14 lần); ! Sai nhiều nhất: /e/→/a/ (3 lần). Giữ tất cả đồng hạng.
+
+SO SÁNH VỚI baseline_mfcc_4
+┌──────────────────┬───────────┬──────────┬──────────┐
+│ Phương án        │ Đúng/tổng │ Accuracy │ Macro-F1 │
+├──────────────────┼───────────┼──────────┼──────────┤
+│ baseline_mfcc_4  │ 64/70     │ 91.43%   │ 0.9147   │
+│ mfcc_suppress_c0 │ 60/70     │ 85.71%   │ 0.8559   │
+└──────────────────┴───────────┴──────────┴──────────┘
+Sửa đúng 3 · sai thêm 7 · Δaccuracy -5.71 điểm phần trăm · giảm lỗi tương đối -66.67%
+
+SO SÁNH VỚI baseline_mfcc_5
+┌──────────────────┬───────────┬──────────┬──────────┐
+│ Phương án        │ Đúng/tổng │ Accuracy │ Macro-F1 │
+├──────────────────┼───────────┼──────────┼──────────┤
+│ baseline_mfcc_5  │ 63/70     │ 90.00%   │ 0.8994   │
+│ mfcc_suppress_c0 │ 60/70     │ 85.71%   │ 0.8559   │
+└──────────────────┴───────────┴──────────┴──────────┘
+Sửa đúng 4 · sai thêm 7 · Δaccuracy -4.29 điểm phần trăm · giảm lỗi tương đối -42.86%
+
+Query có gain/noise được inference lại thật. Bảng tổng hợp là saved results của toàn tập đã nêu; score/margin không phải xác suất confidence.

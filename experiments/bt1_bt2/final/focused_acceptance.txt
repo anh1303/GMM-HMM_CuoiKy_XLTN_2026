@@ -1,0 +1,15 @@
+test_aggregation_alignment_best_and_no_hardcoded_denominator (test_delivery.DeliveryChecks.test_aggregation_alignment_best_and_no_hardcoded_denominator) ... ok
+test_baseline_has_no_improvement_flags_and_full_dimensions (test_delivery.DeliveryChecks.test_baseline_has_no_improvement_flags_and_full_dimensions) ... ok
+test_default_inference_no_training_and_source_scopes (test_delivery.DeliveryChecks.test_default_inference_no_training_and_source_scopes) ... ok
+test_equal_speaker_means_not_frame_weighted (test_delivery.DeliveryChecks.test_equal_speaker_means_not_frame_weighted) ... ok
+test_guard_can_still_block_without_permission (test_delivery.DeliveryChecks.test_guard_can_still_block_without_permission) ... ok
+test_mfcc_intermediate_and_hard_formula (test_delivery.DeliveryChecks.test_mfcc_intermediate_and_hard_formula) ... ok
+test_no_training_test_overlap_or_learned_preprocessing (test_delivery.DeliveryChecks.test_no_training_test_overlap_or_learned_preprocessing) ... ok
+test_override_false_one_and_baseline_parameter (test_delivery.DeliveryChecks.test_override_false_one_and_baseline_parameter) ... ok
+test_transformed_query_is_recomputed (test_delivery.DeliveryChecks.test_transformed_query_is_recomputed) ... ok
+test_unknown_label_not_inferred_from_filename (test_delivery.DeliveryChecks.test_unknown_label_not_inferred_from_filename) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.867s
+
+OK

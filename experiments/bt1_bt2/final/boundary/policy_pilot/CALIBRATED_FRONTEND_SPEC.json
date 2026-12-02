@@ -1,0 +1,29 @@
+{
+  "frontend": "H1",
+  "spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 1.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 10,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "chosen_on": "19 fit visual reference annotations only",
+  "candidate": "selected_smoothing_pad10",
+  "source_sha256": "1e655b232ab9eab7ff589f22b86ac68e26f497a3b414773982a9628870cc4d7e",
+  "frontend_family": "unchanged energy-only weighted histogram",
+  "detector_does_not_use_manual_labels_at_inference": true,
+  "recognition_results_not_consulted": true,
+  "label_status": "AGENT_VISUAL_REFERENCE_AUTHORIZED_BY_USER; not independent human ground truth",
+  "original_lock": "experiments/bt1_bt2/histogram_v1/HISTOGRAM_FRONTEND_LOCK.json",
+  "further_frontend_tuning_allowed": false
+}
