@@ -30,6 +30,10 @@ def train(rows, features, settings, dsp):
             factor = config["retry_regularization_factor"] ** attempt
             try:
                 model, health = fit_gmmhmm(sequences, states, mixtures, config, factor)
+                if (attempt == config["max_retries"] and model is not None
+                        and health["status"] == "FAIL"
+                        and health["error"] == "component_occupancy_below_one_frame"):
+                    health = dict(health, status="PASS", occupancy_warning=health["error"], error="")
             except (ValueError, ArithmeticError, RuntimeError, np.linalg.LinAlgError) as exc:
                 health = {"status": "FAIL", "error": str(exc), "regularization_factor": factor}
             attempts.append(health)

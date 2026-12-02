@@ -10,7 +10,7 @@ import numpy as np
 
 from xltn.artifacts import read_csv, read_json, write_csv
 from xltn.bt3 import cv, inference, report
-from xltn.bt3.model import LABELS, scores
+from xltn.bt3.model import LABELS, scores, train
 from xltn.data import fold_records, load_folds
 
 
@@ -20,6 +20,25 @@ class WorkflowTests(unittest.TestCase):
         cls.dsp = read_json(cv.DSP)
         rows, cls.features = cv.training_data(cls.dsp)
         cls.tr, cls.va = fold_records(rows, load_folds(cv.FOLDS, rows), 0)
+
+    def test_only_final_returned_occupancy_failures_are_warnings(self):
+        reason = "component_occupancy_below_one_frame"
+        failed = {"status": "FAIL", "error": reason}
+        rows = [dict(file_id=label, label_id=label) for label in LABELS]
+        features = {label: np.ones((4, 13)) for label in LABELS}
+        for final, accepted in [
+            ((object(), failed), True),
+            ((object(), {"status": "FAIL", "error": "invalid_model"}), False),
+            (ValueError(reason), False),
+        ]:
+            attempts = [(object(), failed), final] * len(LABELS)
+            with self.subTest(final=final), patch("xltn.bt3.model.fit_gmmhmm", side_effect=attempts):
+                bundle, history = train(rows, features, (13, 3, 1), self.dsp)
+                self.assertEqual(set(bundle["models"]), set(LABELS) if accepted else set())
+                for first, last in history.values():
+                    self.assertEqual(first, failed)
+                    self.assertEqual(last["status"], "PASS" if accepted else "FAIL")
+                    self.assertEqual(last.get("occupancy_warning"), reason if accepted else None)
 
     def test_pilot_checkpoint_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp:
