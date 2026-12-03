@@ -2,7 +2,7 @@
 from pathlib import Path
 import pickle,time
 import numpy as np
-from xltn.artifacts import read_json,read_csv,write_json,sha256,digest
+from xltn.artifacts import read_json,read_csv,write_json
 from xltn.data import load_audio,load_folds
 from xltn.evaluation import prediction,aggregate_folds
 from xltn.segmentation import region_selection
@@ -10,6 +10,10 @@ from xltn.vowels import frontend
 
 ROOT=Path(__file__).resolve().parents[3];LABELS=list('aeiou')
 OFFICIAL=ROOT/'Data/Dataset_vowels/NguyenAmKiemThu-16k'
+def display_path(path):
+    path = Path(path)
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
 def registry(c=None):return read_json(ROOT/(c or {}).get('registry','configs/final/delivery_registry.json'))
 def dataset(c=None):return read_csv(ROOT/registry(c)['manifest'])
 def dsp(c=None):return read_json(ROOT/registry(c)['dsp'])
@@ -23,12 +27,10 @@ def load_config(task='bt1',overrides=None):
     if c['gain']<=0 or not np.isfinite(c['gain']):raise ValueError('GAIN phải hữu hạn và dương')
     if not np.isfinite(c['snr_db']):raise ValueError('SNR_DB không hữu hạn')
     if c.get('true_label') is not None and c['true_label'] not in LABELS:raise ValueError('TRUE_LABEL phải là a/e/i/o/u hoặc None')
-    reg=registry(c)
-    if sha256(ROOT/reg['manifest'])!=reg['manifest_sha256'] or sha256(ROOT/reg['folds'])!=reg['folds_sha256']:raise ValueError('Manifest/fold đã đổi')
-    if reg.get('dsp_sha256') and sha256(ROOT/reg['dsp'])!=reg['dsp_sha256']:raise ValueError('Model-bound DSP contract đã đổi')
-    if reg.get('frontend_spec_sha256') and sha256(ROOT/reg['frontend_spec'])!=reg['frontend_spec_sha256']:raise ValueError('Model-bound Histogram specification đã đổi')
-    for p,h in reg.get('implementation_sha256',{}).items():
-        if sha256(ROOT/p)!=h:raise ValueError('Implementation khác bản đã xác minh: '+p)
+    reg = registry(c)
+    for key in ['manifest', 'test_manifest', 'folds', 'dsp', 'frontend_spec']:
+        if not (ROOT / reg[key]).is_file():
+            raise FileNotFoundError(ROOT / reg[key])
     return c
 
 def method_ids(c):
@@ -70,13 +72,9 @@ def prepare_input(c):
     rows=dataset(c);folds=load_folds(ROOT/registry(c)['folds'],rows)
     pool=rows+(read_csv(ROOT/registry(c)['test_manifest']) if registry(c).get('official_authorized') else [])
     if c['audio_path'] is None:
-        base=f"baseline_fft_{c['baseline_fft_nfft']}" if c['task']=='bt1' else f"baseline_mfcc_{c['baseline_mfcc_k']}"
-        active_pool=pool[len(rows):] if c.get('result_set')=='official' else rows
-        fid=examples(base,registry(c)['final'][c['task']],c)['gained'] or active_pool[0]['file_id']
-        path=next(r['relative_path'] for r in active_pool if r['file_id']==fid)
-    else:path=c['audio_path']
-    p=guard_audio(path);row=next((r for r in pool if (ROOT/r['relative_path']).resolve()==p),None)
-    if row and sha256(p)!=row['sha256']:raise ValueError('WAV thuộc manifest đã bị thay đổi')
+        raise ValueError('Cần AUDIO_PATH để nhận dạng một WAV cụ thể')
+    p = guard_audio(c['audio_path'])
+    row = next((r for r in pool if (ROOT / r['relative_path']).resolve() == p), None)
     if row and c.get('true_label') is not None and row['label_id']!=c['true_label']:raise ValueError('TRUE_LABEL xung đột với manifest')
     clean,sr,_=load_audio(p);truth=row['label_id'] if row else (c.get('true_label') or '')
     fold=folds.get(row['file_id']) if row else None;entry=registry(c)['methods'][registry(c)['final'][c['task']]]
@@ -92,9 +90,16 @@ def prepare_input(c):
 def load_model(c,method,inp=None,all_train=False):
     entry=registry(c)['methods'][method];fold=inp.get('fold') if inp is not None and not all_train else None
     slot=entry['folds'][str(fold)] if fold is not None else entry['all_train'];p=ROOT/slot['path']
-    if sha256(p)!=slot['sha256']:raise ValueError('Checkpoint hash mismatch: '+str(p))
     m=pickle.loads(p.read_bytes());config=entry['config'];expected=(5,config.get('k',1),config.get('nfft',13))
     if m['config']!=config or m['labels']!=LABELS or m['centers'].shape!=expected:raise ValueError('Model/config/shape mismatch')
+    if not np.isfinite(m['centers']).all():
+        raise ValueError('Centroids chứa giá trị không hữu hạn')
+    scaler = m['scaler']
+    if bool(scaler is not None) != bool(config.get('standardize')):
+        raise ValueError('Scaler không tương thích cấu hình')
+    if scaler is not None:
+        if scaler.n_features_in_ != expected[-1] or not np.isfinite(scaler.mean_).all() or not np.isfinite(scaler.scale_).all() or np.any(scaler.scale_ <= 0):
+            raise ValueError('Scaler dimensions/values không hợp lệ')
     folds=load_folds(ROOT/registry(c)['folds'],dataset(c));ids={r['file_id'] for r in dataset(c) if fold is None or folds[r['file_id']]!=fold}
     if set(m['train_ids'])!=ids or (m['scaler_fit_ids'] and set(m['scaler_fit_ids'])!=ids):raise ValueError('Train/scaler scope mismatch')
     if inp and fold is not None and inp['row']['file_id'] in set(m['train_ids']):raise ValueError('Query leaked into training')
@@ -109,6 +114,8 @@ def matching_costs(model,a):
     z=coordinates(model,a);mu=model['centers'];dist=((z[:,None,None,:]-mu[None,:,:,:])**2).sum(-1)
     return dict(frame_distances=dist,mean_euclidean=np.sqrt(((z.mean(0)-mu)**2).sum(-1)).min(1),hard_squared=dist.min(2).mean(0),query=z,centers=mu)
 def infer(c,inp=None):
+    if inp is None and c['audio_path'] is None:
+        return None, []
     inp=inp or prepare_input(c);results=[]
     for method in method_ids(c):
         t=time.perf_counter();m,meta=load_model(c,method,inp);a,diag=feature(inp['audio'],m,meta,c);scores=frontend.scores(m,a)

@@ -8,12 +8,12 @@
   "audio_path": null,
   "true_label": null,
   "show_figures": true,
-  "show_intermediate": true,
-  "show_all_files": true,
+  "show_intermediate": false,
   "save_figures": true,
   "play_audio": true,
   "output_dir": "outputs",
   "baseline_fft_nfft": 512,
   "baseline_mfcc_k": 4,
-  "result_set": "official"
+  "result_set": "official",
+  "show_cv": false
 }

@@ -18,7 +18,7 @@ def segmentation(inp,r,c):
     hh=m['energy_histogram'];axs[2].bar(hh['centers'],hh['counts'],width=np.diff(hh['centers']).mean(),alpha=.25,label='Histogram gốc');axs[2].plot(hh['centers'],hh['smooth'],label='Gaussian smoothing')
     for j,p in enumerate(hh['peaks'][:2]):
         axs[2].scatter(hh['centers'][p],hh['smooth'][p],s=60);axs[2].annotate(f'M{j+1}={hh["centers"][p]:.2f}',(hh['centers'][p],hh['smooth'][p]),xytext=(8,8),textcoords='offset points')
-    axs[2].axvline(s.high_db,color='crimson',label='Weighted threshold');axs[2].set(xlabel='Log-STE (dB)',ylabel='Số khung',title=s.fallback or 'Hai local maxima đầu theo vị trí, không theo độ cao');axs[2].legend()
+    axs[2].axvline(s.high_db,color='crimson',label='Ngưỡng phân đoạn');axs[2].set(xlabel='Log-STE (dB)',ylabel='Số khung',title=('Dùng ngưỡng Otsu: không đủ hai đỉnh tin cậy' if s.fallback and 'otsu' in s.fallback else s.fallback) or 'Hai đỉnh đầu theo vị trí, không theo độ cao');axs[2].legend()
     return fig
 
 def spectrogram(inp,r,c):
@@ -130,44 +130,91 @@ def hard_matching(inp,r,c):
     axs[1].plot(LABELS,t['mean_euclidean'],'o-',label='Vector trung bình: Euclidean');axs[1].plot(LABELS,t['hard_squared'],'s-',label='Từng khung: khoảng cách bình phương');axs[1].legend(fontsize=8);axs[1].set(xlabel='Nguyên âm',ylabel='Khoảng cách (khác đơn vị)',title='Cùng chuẩn hóa, xử lý c0 và tâm cụm')
     return fig
 
-def required_figures(inp,results,c):
-    """Six necessary panels in one window; numerical inference is unchanged."""
-    from .overview import method_label,train_test_records
-    task=c['task'];r=results[-1];best=best_baseline(task,c);final=registry(c)['final'][task]
-    fig,axes=plt.subplots(2,3,figsize=(17,10),layout='constrained');axs=axes.flat
-    fig.canvas.manager.set_window_title(task.upper()+' · Kết quả nhận dạng nguyên âm')
-    scope='Tập kiểm thử' if c.get('result_set')=='official' else 'Kiểm định chéo theo người nói'
-    fig.suptitle(task.upper()+' · '+scope+' · Kết quả và phương pháp',fontsize=16)
-    ax=axs[0];t=np.arange(len(inp['audio']))/inp['sr'];ax.plot(t,inp['audio'],lw=.6)
-    ax.axvspan(r['segment'].start/inp['sr'],r['segment'].end/inp['sr'],color='#0f766e',alpha=.2,label='Vùng nguyên âm')
-    ax.axvspan(r['region']['nominal_middle_start']/inp['sr'],r['region']['nominal_middle_end']/inp['sr'],color='#f59e0b',alpha=.4,label='1/3 giữa')
-    ax.set(title='Phân đoạn file đang chọn',xlabel='Thời gian (s)',ylabel='Biên độ');ax.legend(fontsize=8)
-    name=best if task=='bt1' else 'baseline_mfcc_1';m,meta=load_model(c,name,all_train=True);ax=axs[1]
-    for label,mu in zip(LABELS,m['centers'][:,0]):
-        if task=='bt1':ax.plot(np.arange(len(mu)//2+1)*16000/len(mu),mu[:len(mu)//2+1],label='/'+label+'/')
-        else:ax.plot(np.arange(13),mu,'o-',ms=3,label='/'+label+'/')
-    ax.set(title='Năm vector nguyên âm từ toàn bộ tập train',xlabel='Tần số (Hz)' if task=='bt1' else 'Hệ số c0–c12',ylabel='FFT magnitude' if task=='bt1' else 'MFCC');ax.legend(ncol=5,fontsize=8)
-    ax=axs[2];data=grid(task,c);x=np.arange(len(data));values=[100*s['accuracy'] for _,_,s in data];ax.bar(x,values,color='#0f766e')
-    ax.set(xticks=x,xticklabels=[v for v,_,_ in data],ylim=(0,110),xlabel='NFFT' if task=='bt1' else 'K (MFCC13)',ylabel='Độ chính xác (%)',title='Khảo sát theo đề · '+scope)
-    for i,(_,_,s) in enumerate(data):ax.text(i,values[i]+1,f"{round(s['accuracy']*s['n_samples'])}/{s['n_samples']}\n{values[i]:.1f}%",ha='center',fontsize=9)
-    for ax,name in zip([axs[3],axs[4]],[best,final]):
-        s=summary(name,c);a=np.array(s['confusion_counts'])[:,:5];ax.imshow(a,cmap='Blues',vmin=0,vmax=max(a.max(),1))
-        off=a.copy();np.fill_diagonal(off,0);diag=np.diag(a)
+def required_figures(inp, results, c):
+    """Whole-dataset overview; input-signal analysis only for an explicit WAV."""
+    from .overview import train_test_records
+
+    task = c['task']
+    official = dict(c, result_set='official')
+    best = best_baseline(task, official)
+    final = registry(c)['final'][task]
+    fig, axes = plt.subplots(2, 2, figsize=(15, 11), layout='constrained')
+    fig.canvas.manager.set_window_title(task.upper() + ' · Kết quả Train/Test')
+    fig.suptitle(task.upper() + ' · Kết quả Train/Test đã lưu', fontsize=16)
+    name = best if task == 'bt1' else 'baseline_mfcc_1'
+    model, _ = load_model(c, name, all_train=True)
+    ax = axes[0, 0]
+    for label, mu in zip(LABELS, model['centers'][:, 0]):
+        if task == 'bt1':
+            n = len(mu)
+            ax.plot(np.arange(n // 2 + 1) * dsp(c)['audio']['sample_rate'] / n,
+                    mu[:n // 2 + 1], label='/' + label + '/')
+        else:
+            ax.plot(np.arange(13), mu, 'o-', ms=3, label='/' + label + '/')
+    ax.set(title='Năm vector nguyên âm · ' + method_label(name) + '\nMô hình học từ toàn bộ Train',
+           xlabel='Tần số (Hz)' if task == 'bt1' else 'Hệ số c0–c12',
+           ylabel='Độ lớn FFT' if task == 'bt1' else 'MFCC')
+    ax.legend(ncol=5, fontsize=9)
+    ax.grid(alpha=.2)
+    rows = train_test_records(task, c, include_cv=False)
+    x = np.arange(len(rows))
+    ax = axes[0, 1]
+    for offset, key, label, color in [(-.19, 'train_accuracy_pct', 'Train (đã fit)', '#94a3b8'),
+                                     (.19, 'test_accuracy_pct', 'Test', '#0f766e')]:
+        values = [r[key] for r in rows]
+        bars = ax.bar(x + offset, values, width=.38, label=label, color=color)
+        ax.bar_label(bars, labels=[f'{v:.1f}' for v in values], fontsize=8, padding=2, rotation=90)
+    labels = (['512', '1024', '2048', '512 + L2\nNhóm'] if task == 'bt1' else
+              ['K1\nCơ bản', 'K2', 'K3', 'K4', 'K5', 'Hard K2\nNhóm'])
+    ax.set(xticks=x, xticklabels=labels, ylim=(0, 119), ylabel='Accuracy (%)',
+           xlabel='NFFT · FFT thô và L2' if task == 'bt1' else 'MFCC13 · K2–5 nâng cao theo đề',
+           title='Khảo sát và so sánh tất cả phương pháp')
+    ax.legend(loc='upper right', fontsize=9)
+    ax.grid(axis='y', alpha=.2)
+    ax.set_axisbelow(True)
+    for ax, name, role in zip(axes[1], [best, final], ['Tốt nhất theo đề', 'Phương án nhóm']):
+        stats = summary(name, official)
+        full = np.array(stats['confusion_counts'])
+        if full[:, 5].any():
+            raise ValueError('Có dự đoán lỗi ngoài 5 nhãn; cần thể hiện cột lỗi trong confusion matrix')
+        counts = full[:, :5]
+        ax.imshow(counts, cmap='Blues', vmin=0, vmax=max(counts.max(), 1))
+        off = counts.copy()
+        np.fill_diagonal(off, 0)
+        diagonal = np.diag(counts)
         for i in range(5):
             for j in range(5):
-                ax.text(j,i,str(a[i,j]),ha='center',va='center',color='white' if a[i,j]>a.max()/2 else 'black')
-                color='limegreen' if i==j and a[i,j]==diag.max() else 'crimson' if i!=j and off.max()>0 and a[i,j]==off.max() else None
-                if color:ax.add_patch(Rectangle((j-.48,i-.48),.96,.96,fill=False,ec=color,lw=2))
-        ax.set(xticks=range(5),xticklabels=LABELS,yticks=range(5),yticklabels=LABELS,xlabel='Nhãn dự đoán',ylabel='Nhãn thật',title=method_label(name)+f"\n{round(s['accuracy']*s['n_samples'])}/{s['n_samples']} · đúng: xanh; sai: đỏ")
-    ax=axs[5];names=[best,final] if task=='bt1' else ['baseline_mfcc_1','baseline_mfcc_4',final]
-    table={r['method_id']:r for r in train_test_records(task,c)};x=np.arange(len(names))
-    for offset,key,label,color in [(-.25,'train_accuracy_pct','Train (đã fit)','#94a3b8'),(0,'cv_accuracy_pct','CV tách người nói','#f59e0b'),(.25,'test_accuracy_pct','Test','#0f766e')]:
-        ax.bar(x+offset,[table[n][key] for n in names],width=.25,label=label,color=color)
-    ax.set(xticks=x,xticklabels=['Cơ bản / NFFT','Cải tiến'] if task=='bt1' else ['Cơ bản K1','Nâng cao K4','Cải tiến K2'],ylim=(0,110),ylabel='Độ chính xác (%)',title='Train, Cross-Validation và Test');ax.legend(fontsize=8)
-    for ax in axes.flat:ax.tick_params(labelsize=9)
-    return [('01_ket_qua_tong_hop',fig)]
+                ax.text(j, i, str(counts[i, j]), ha='center', va='center',
+                        color='white' if counts[i, j] > counts.max() / 2 else 'black')
+                color = ('limegreen' if i == j and counts[i, j] == diagonal.max() else
+                         'crimson' if i != j and off.max() > 0 and counts[i, j] == off.max() else None)
+                if color:
+                    ax.add_patch(Rectangle((j - .48, i - .48), .96, .96, fill=False, ec=color, lw=2))
+        ax.set(xticks=range(5), xticklabels=LABELS, yticks=range(5), yticklabels=LABELS,
+               xlabel='Nhãn dự đoán', ylabel='Nhãn thật',
+               title=role + ' · Test · ' + method_label(name) +
+                     f"\n{round(stats['accuracy'] * stats['n_samples'])}/{stats['n_samples']} · "
+                     'xanh: đúng nhiều nhất; đỏ: nhầm nhiều nhất')
+    figures = [('01_ket_qua_tong_hop', fig)]
+    if c.get('show_cv'):
+        figures.append(('02_cv_bo_sung', parameter_grid(task, dict(c, result_set='development'))))
+    if inp is not None:
+        figures.extend([('query_segmentation', segmentation(inp, results[-1], c)),
+                        ('query_distances', scores(results))])
+        if c['show_intermediate']:
+            figures.extend([('query_spectrogram', spectrogram(inp, results[-1], c)),
+                            ('query_framing', framing(inp, results[-1], c))])
+            if task == 'bt1':
+                figures.append(('query_fft', fft_sampling(inp, results[-1], c)))
+            else:
+                for i, detail in enumerate(mfcc_steps(inp, results[-1], c)):
+                    figures.append((f'query_mfcc_{i + 1}', detail))
+    return figures
 
 def export(fig,c,name):
     if c['save_figures']:
         folder=ROOT/c['output_dir']/c['task']/'figures';folder.mkdir(parents=True,exist_ok=True)
-        for ext in ['png','svg']:fig.savefig(folder/(name+'.'+ext),dpi=160,bbox_inches='tight')
+        for ext in ['png','svg']:
+            path = folder / (name + '.' + ext)
+            fig.savefig(path, dpi=160, bbox_inches='tight')
+            print(f'Xuất hình thành công: {display_path(path)}')

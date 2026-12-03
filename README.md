@@ -9,7 +9,7 @@ python run_bt2.py
 
 ## Cài môi trường
 
-Python≥3.11. Tạo môi trường và cài dependencies:
+Đã kiểm tra với Python 3.11.7; yêu cầu Python >=3.11. Tạo môi trường và cài dependencies:
 
 ```sh
 python -m venv .venv
@@ -17,30 +17,29 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Môi trường sẵn trên máy này: `preflight/.venv/bin/python`. Chạy từ repository root. Source,notebook và run scripts dùng chung engine `xltn.presentation.runtime` và numerical module `xltn.vowels.frontend`.
+Môi trường sẵn trên máy này: `preflight/.venv/bin/python`. Chạy từ repository root. Source, notebook và run scripts dùng chung engine `xltn.presentation.runtime` và numerical module `xltn.vowels.frontend`.
 
 ## Cấu hình chạy
 
-Sửa phần đầu `run_bt1.py`/`run_bt2.py`: AUDIO_PATH,N_FFT hoặc K,GAIN,ADD_NOISE,SNR_DB,NOISE_SEED,TRUE_LABEL,MODE,RESULT_SET,SHOW_FIGURES,SHOW_INTERMEDIATE,SHOW_ALL_FILES,SAVE_FIGURES. NFFT/K chỉ thay baseline; final BT1 vẫn FFT512,final BT2 original vẫn Hard K2+c0 suppression. None kế thừa defaults; False và1.0 là override hợp lệ.
+Sửa cấu hình đầu `run_bt1.py`/`run_bt2.py`: `AUDIO_PATH`, `N_FFT` hoặc `K`, `GAIN`, `ADD_NOISE`, `SNR_DB`, `NOISE_SEED`, `TRUE_LABEL`, `MODE`, `SHOW_CV`, `SHOW_FIGURES`, `SHOW_INTERMEDIATE`, `SAVE_FIGURES`.
 
-- AUDIO_PATH=None chọn gained example thật; nếu không có thì chọn mẫu hợp lệ.
-- WAV thuộc train dùng đúng held-out speaker-fold model; test hoặc WAV ngoài manifest dùng all-train checkpoints.
-- WAV ngoài manifest không suy nhãn từ tên file. TRUE_LABEL=None thì chỉ báo prediction/scores,không accuracy của WAV đó.
-- GAIN/noise thực sự áp dụng rồi chạy lại segmentation/features; không giả dùng saved clean prediction.
-- RESULT_SET="official" mặc định đọc saved official results; "development" đọc grouped OOF. Bảng toàn tập không được mô tả là vừa inference lại toàn bộ khi chỉ đọc saved artifacts.
-
-CLI thuận tiện:
+- `AUDIO_PATH=None`: chỉ tổng hợp Train/Test đã lưu; không chọn mẫu minh họa hay đọc WAV để nhận dạng.
+- Cung cấp `AUDIO_PATH` hoặc `--audio`: nhận dạng thêm đúng WAV đó. NFFT/K và MODE chỉ chọn phương pháp nhận dạng WAV; bảng toàn tập vẫn có đủ các phương pháp đã khảo sát. Phương án nhóm giữ FFT512 + L2 và StandardScaler + bỏ c0 + Hard K2.
+- WAV thuộc train dùng mô hình đã loại nhóm người nói tương ứng; test hoặc WAV ngoài manifest dùng mô hình học từ toàn bộ train. WAV ngoài manifest chỉ có Đúng/Sai nếu cung cấp `TRUE_LABEL` hoặc `--truth`.
+- Gain/AWGN chỉ áp dụng WAV được chọn, sau đó tính lại phân đoạn và đặc trưng. Kết quả Train/Test đã lưu không thay đổi.
+- `SHOW_CV=False` mặc định. Bật `SHOW_CV=True` hoặc `--show-cv` để xem thêm CV tách người nói; kết quả chính luôn là Train/Test. Notebook vẫn có tùy chọn `RESULT_SET` để đọc kết quả development và toàn bộ ví dụ hiện có.
 
 ```sh
-python run_bt1.py --parameter 1024 --gain 0.5 --no-figures
-python run_bt2.py --parameter 2 --noise --snr 10 --seed 42
-python run_bt1.py --audio /path/to/new.wav --truth a
-python run_bt2.py --results development --no-all-files
+python run_bt1.py --audio /path/to/new.wav --parameter 1024 --gain 0.5 --truth a
+python run_bt2.py --audio /path/to/new.wav --parameter 2 --noise --snr 10 --seed 42
+python run_bt2.py --show-cv --no-figures
 ```
+
+Terminal chỉ in cấu hình, một bảng Train/Test có phân biệt mức phương pháp, hai confusion matrix Test và nhận xét ngắn. Dự đoán từng file được xuất thành `train_predictions.csv` (140 dòng), `test_predictions.csv` (70 dòng) và `summary.csv` trong `outputs/bt1/` hoặc `outputs/bt2/`. Mỗi bảng dự đoán có tên file, mã người nói, nhãn thật và dự đoán/Đúng–Sai của **tất cả** phương pháp; CSV dùng UTF-8 BOM để mở bằng Excel/pandas. Không in lại từng dòng CSV. Khi có WAV, xuất thêm `query_predictions.csv` và `query_details.json`; các file query cũ trong outputs là của lần nhận dạng trước, không được dùng cho báo cáo mặc định.
 
 ## Figures và notebook
 
-SHOW_FIGURES=True dùng Matplotlib GUI và mở window thực sự; SAVE_FIGURES=True lưu PNG/SVG vào `outputs/bt1/figures/` hoặc `outputs/bt2/figures/`. Khi headless có thể đặt MPLBACKEND=Agg và dùng --no-figures. Figures không ghi vào immutable evidence.
+SHOW_FIGURES=True dùng Matplotlib GUI và mở window thực sự; SAVE_FIGURES=True lưu PNG/SVG vào `outputs/bt1/figures/` hoặc `outputs/bt2/figures/`. Khi headless có thể đặt MPLBACKEND=Agg và dùng --no-figures. Mặc định một figure 2×2 gồm năm vector nguyên âm trên cùng đồ thị, accuracy Train/Test của tất cả phương pháp, confusion matrix Test tốt nhất theo đề và confusion matrix của phương án nhóm. Giữ highlight mọi nguyên âm đúng nhiều nhất và cặp nhầm nhiều nhất, kể cả đồng hạng. Khi có WAV mới mở thêm hình waveform, phân đoạn/1⁄3 giữa, Histogram và khoảng cách; `SHOW_INTERMEDIATE=True` hoặc `--intermediate` bổ sung spectrogram và FFT/MFCC từng bước. `SHOW_CV=True` mới có figure CV. Figures không ghi đè evidence.
 
 - [BT1 notebook](notebooks/01_BT1_FFT_Vowel_Recognition.ipynb).
 - [BT2 notebook](notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb).
@@ -49,7 +48,7 @@ Mở bằng Jupyter hoặc VS Code và chọn kernel đã cài requirements. C�
 
 ## Dữ liệu và kết quả
 
-Train/test được người dùng xác nhận giữ nguyên:140 file/28 người train và70 file/14 người test. Khác105 file/21 người mỗi tập ghi trong đề; không tự chia lại. Speaker folders và hashes không giao nhau. Method/scaler/centroids/calibration không fit trên test. Các kết quả official đã quan sát không còn được coi là untouched test cho nghiên cứu BT2 bổ sung.
+Train/test được người dùng xác nhận giữ nguyên: 140 file/28 người train và 70 file/14 người test. Khác105 file/21 người mỗi tập ghi trong đề; không tự chia lại. Speaker folders và hashes không giao nhau. Method/scaler/centroids/calibration không fit trên test. Các kết quả official đã quan sát không còn được coi là untouched test cho nghiên cứu BT2 bổ sung.
 
 Official tables,per-file predictions,confusion matrices và metrics lấy từ `experiments/bt1_bt2/final/official/`. Development OOF nằm ở final/oof; matched fixed-front controls được ghi scope riêng ở final/controls. Báo cáo `reports/bt1_bt2/FINALIZATION_REPORT.md` lấy số liệu từ artifacts, bao gồm việc original MFCC final thấp hơn baseline K4 trên test. Các báo cáo BT1–BT2 chỉ lưu local, không đưa lên Git.
 
@@ -82,4 +81,4 @@ Git lưu cấu hình, các mô hình BT1–BT2 hiện hành, notebook có output
 
 Không còn demo directory hoặc archive BT1–BT2. Shared Core,BT3–BT4,preflight,dataset và reference documents được giữ. BT2 đã chốt phương án K-means K4 theo đề và phương án cải tiến Hard K2; báo cáo nghiên cứu bổ sung lưu riêng ở local, không thay vào kết quả chính.
 
-Hai notebook phân biệt cơ bản, nâng cao theo đề và cải tiến; BT1 không có thuật toán nâng cao riêng ngoài khảo sát NFFT bắt buộc. Công thức được đặt thành khối riêng, có giải thích ký hiệu. Bảng Train/CV/Test phân biệt kết quả chấm lại dữ liệu đã học với kiểm định chéo tách người nói và kiểm thử độc lập về người nói. Hai script hiển thị bảng so sánh, kết quả từng file, confusion matrix, recall và nhận dạng WAV mới; hình được gộp thành một cửa sổ sáu ô cho mỗi bài.
+Hai notebook phân biệt cơ bản, nâng cao theo đề và cải tiến; BT1 không có thuật toán nâng cao riêng ngoài khảo sát NFFT bắt buộc. Công thức được đặt thành khối riêng, có giải thích ký hiệu. Bảng Train/CV/Test phân biệt kết quả chấm lại dữ liệu đã học với kiểm định chéo tách người nói và kiểm thử độc lập về người nói. Hai script tập trung vào bảng Train/Test và confusion matrix; dự đoán từng file nằm trong CSV. Nhận dạng WAV và hình phân tích đầu vào chỉ xuất hiện khi được yêu cầu. Runtime kiểm tra file, kích thước/nhãn mô hình, phạm vi train và dữ liệu hợp lệ; không dùng hash lịch sử làm điều kiện chặn chạy.

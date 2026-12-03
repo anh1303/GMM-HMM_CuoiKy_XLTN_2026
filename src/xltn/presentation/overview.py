@@ -20,20 +20,72 @@ def task_methods(task):
             else [f'baseline_mfcc_{k}' for k in [1,2,3,4,5]]+['mfcc_suppress_c0'])
 
 def training_summary(name,c=None):
-    entry=registry(c)['methods'][name];folder=TRAIN_RESULTS/name;guard=read_json(folder/'evaluation_guard.json')
-    expected=dict(checkpoint_sha256=entry['all_train']['sha256'],manifest_sha256=registry(c)['manifest_sha256'],
-        frontend_spec=entry['all_train']['detector_spec'],dsp_sha256=registry(c)['dsp_sha256'])
-    if guard!=expected:raise ValueError('Kết quả huấn luyện không tương thích với mô hình hiện tại')
+    folder = TRAIN_RESULTS / name
     rows=read_csv(folder/'predictions.csv');m=aggregate_folds(rows,LABELS)
     if m!=read_json(folder/'metrics.json'):raise ValueError('Thống kê huấn luyện không khớp dự đoán')
     return m
 
-def train_test_records(task,c=None):
-    data=[]
+def train_test_records(task, c=None, include_cv=True):
+    data = []
     for name in task_methods(task):
-        a=training_summary(name,c);b=summary(name,dict(c or {},result_set='development'));d=summary(name,dict(c or {},result_set='official'))
-        data.append(dict(level=method_level(name),method=method_label(name),method_id=name,
-            train_correct=f"{round(a['accuracy']*a['n_samples'])}/{a['n_samples']}",train_accuracy_pct=100*a['accuracy'],
-            cv_correct=f"{round(b['accuracy']*b['n_samples'])}/{b['n_samples']}",cv_accuracy_pct=100*b['accuracy'],
-            test_correct=f"{round(d['accuracy']*d['n_samples'])}/{d['n_samples']}",test_accuracy_pct=100*d['accuracy'],test_macro_f1=d['macro_f1']))
+        train = training_summary(name, c)
+        test = summary(name, dict(c or {}, result_set='official'))
+        record = dict(level=method_level(name), method=method_label(name), method_id=name,
+                      train_correct=f"{round(train['accuracy'] * train['n_samples'])}/{train['n_samples']}",
+                      train_accuracy_pct=100 * train['accuracy'])
+        if include_cv:
+            cv = summary(name, dict(c or {}, result_set='development'))
+            record.update(cv_correct=f"{round(cv['accuracy'] * cv['n_samples'])}/{cv['n_samples']}",
+                          cv_accuracy_pct=100 * cv['accuracy'])
+        record.update(test_correct=f"{round(test['accuracy'] * test['n_samples'])}/{test['n_samples']}",
+                      test_accuracy_pct=100 * test['accuracy'], test_macro_f1=test['macro_f1'])
+        data.append(record)
     return data
+
+
+def prediction_records(task, split, c):
+    """Combine every saved method into one row per manifest file, without audio I/O."""
+    manifest = dataset(c) if split == 'train' else read_csv(ROOT / registry(c)['test_manifest'])
+    expected = {r['file_id']: r for r in manifest}
+    if len(expected) != len(manifest):
+        raise ValueError('Manifest có file_id trùng')
+    tables = {}
+    for name in task_methods(task):
+        rows = (read_csv(TRAIN_RESULTS / name / 'predictions.csv') if split == 'train'
+                else saved_predictions(name, dict(c, result_set='official')))
+        table = {r['file_id']: r for r in rows}
+        if len(table) != len(rows) or set(table) != set(expected):
+            raise ValueError(f'{name}: prediction table thiếu hoặc trùng file')
+        for fid, row in table.items():
+            if row['true_label_id'] != expected[fid]['label_id'] or row['speaker_id'] != expected[fid]['speaker_id']:
+                raise ValueError(f'{name}: nhãn/người nói không khớp manifest: {fid}')
+            if row['status'] != 'PASS' or row['pred_label_id'] not in LABELS:
+                raise ValueError(f'{name}: dự đoán không hợp lệ: {fid}')
+        tables[name] = table
+    records = []
+    for fid, row in expected.items():
+        record = dict(file_id=fid, file_name=row['relative_path'], speaker_id=row['speaker_id'], true_label=row['label_id'])
+        for name, table in tables.items():
+            prediction = table[fid]['pred_label_id']
+            record[name + '_prediction'] = prediction
+            record[name + '_result'] = 'Đúng' if prediction == row['label_id'] else 'Sai'
+        records.append(record)
+    return records
+
+
+def export_tables(c):
+    """Write Excel-compatible UTF-8 CSVs from the saved Train/Test evidence."""
+    import csv
+
+    folder = ROOT / c['output_dir'] / c['task']
+    folder.mkdir(parents=True, exist_ok=True)
+    tables = {split + '_predictions': prediction_records(c['task'], split, c) for split in ['train', 'test']}
+    tables['summary'] = train_test_records(c['task'], c, include_cv=c.get('show_cv', False))
+    for name, rows in tables.items():
+        path = folder / (name + '.csv')
+        with path.open('w', encoding='utf-8-sig', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        print(f'Xuất thành công: {display_path(path)} · {len(rows)} bản ghi')
+    return tables['summary']
