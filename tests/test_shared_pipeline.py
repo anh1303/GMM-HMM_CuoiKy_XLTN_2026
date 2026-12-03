@@ -16,6 +16,7 @@ class SharedPipelineTests(unittest.TestCase):
   from xltn.config import validate_config
   self.assertEqual(validate_config(copy.deepcopy(CFG))['version'],CFG['version']);bad=copy.deepcopy(CFG);bad['mfcc']['include_c0']=False
   with self.assertRaises(ValueError):validate_config(bad)
+ @unittest.skipUnless(all((ROOT / p).is_file() for p in ['preflight/scripts/audit.py', 'preflight/scripts/reference_checks.py']), 'So sánh lịch sử chỉ chạy khi có mã kiểm tra local')
  def test_promoted_numeric_parity(self):
   # Execute only the old pure function definitions, not lab main/import side effects.
   env={'np':np,'dct':dct}

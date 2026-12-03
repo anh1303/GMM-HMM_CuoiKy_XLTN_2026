@@ -1,5 +1,5 @@
 {
-  "registry": "configs/final/delivery_registry.json",
+  "registry": "configs/vowels/delivery_registry.json",
   "mode": "compare",
   "gain": 1.0,
   "add_noise": false,

@@ -14,12 +14,12 @@ def display_path(path):
     path = Path(path)
     return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
 
-def registry(c=None):return read_json(ROOT/(c or {}).get('registry','configs/final/delivery_registry.json'))
+def registry(c=None):return read_json(ROOT/(c or {}).get('registry','configs/vowels/delivery_registry.json'))
 def dataset(c=None):return read_csv(ROOT/registry(c)['manifest'])
 def dsp(c=None):return read_json(ROOT/registry(c)['dsp'])
 
 def load_config(task='bt1',overrides=None):
-    c=read_json(ROOT/'configs/final/run_defaults.json');c['task']=task
+    c=read_json(ROOT/'configs/vowels/run_defaults.json');c['task']=task
     c.update({k:v for k,v in (overrides or {}).items() if v is not None})
     if c['task'] not in ['bt1','bt2']:raise ValueError('Chỉ có bt1 hoặc bt2')
     if c['mode'] not in ['baseline','improved','compare']:raise ValueError('MODE: baseline / improved / compare')

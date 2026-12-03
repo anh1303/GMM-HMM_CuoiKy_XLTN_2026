@@ -12,7 +12,7 @@ ROOT=Path.cwd();OUT=Path('experiments/bt1_bt2/final');TEST=Path('Data/Dataset_vo
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--authorized-official',action='store_true');p.add_argument('--split-confirmed',action='store_true');p.add_argument('--rerun',action='store_true');a=p.parse_args()
     if not(a.authorized_official and a.split_confirmed):raise ValueError('Official evaluation requires explicit authorization and split confirmation before audio I/O')
-    reg=read_json('configs/final/delivery_registry.json');dsp=read_json(reg['dsp']);train=read_csv(reg['manifest']);train_files=sorted(TRAIN.rglob('*.wav'));test_files=sorted(TEST.rglob('*.wav'))
+    reg=read_json('configs/vowels/delivery_registry.json');dsp=read_json(reg['dsp']);train=read_csv(reg['manifest']);train_files=sorted(TRAIN.rglob('*.wav'));test_files=sorted(TEST.rglob('*.wav'))
     assert {str(x) for x in train_files}=={r['relative_path'] for r in train},'Training folder differs from locked manifest'
     speakers_train={x.parent.name for x in train_files};speakers_test={x.parent.name for x in test_files};assert not speakers_train&speakers_test
     train_hashes={r['sha256'] for r in train};rows=[]
@@ -40,7 +40,7 @@ def main():
         entry['official_predictions']=str(folder/'predictions.csv');entry['official_metrics']=str(folder/'metrics.json')
         summaries.append(dict(method=method,**metrics));print(method,round(metrics['accuracy']*len(rows)), '/',len(rows),flush=True)
     reg.update(official_authorized=True,official_root=str(TEST),test_manifest=str(OUT/'test_manifest.csv'),test_manifest_sha256=sha256(OUT/'test_manifest.csv'),official_test='EVALUATED_FIXED_METHODS_NO_TUNING')
-    write_json('configs/final/delivery_registry.json',reg);write_json(OUT/'official_summary.json',summaries)
-    defaults=read_json('configs/final/run_defaults.json');defaults['result_set']='official';write_json('configs/final/run_defaults.json',defaults)
+    write_json('configs/vowels/delivery_registry.json',reg);write_json(OUT/'official_summary.json',summaries)
+    defaults=read_json('configs/vowels/run_defaults.json');defaults['result_set']='official';write_json('configs/vowels/run_defaults.json',defaults)
 
 if __name__=='__main__':main()

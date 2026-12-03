@@ -11,3 +11,10 @@ reference_code/upstream_hmm/
 reference_code/hmm_work/datasets
 reference_code/hmm_work/models_train/
 *.pkl
+
+# Local audit tools and review worksheets
+/scripts/
+/reference_code/
+/manifests/manual_review_train.csv
+/manifests/manual_review_words.csv
+/manifests/reference_audio.csv

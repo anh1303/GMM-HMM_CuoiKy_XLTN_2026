@@ -1,13 +1,12 @@
-# Utilities đang dùng
+# Huấn luyện và đánh giá
 
-- `build_final_notebooks.py`: dựng notebook từ narrative/production helpers,không train.
-- `notebook_presentation.py`: lời giải thích tiếng Việt, công thức riêng dòng và chú thích ký hiệu.
-- `evaluate_training_vowels.py`: lưu kết quả chấm lại tập huấn luyện bằng checkpoint đã có, không fit thêm.
-- `bt2_targeted_refinement.py`: provenance của nghiên cứu BT2 đã kết thúc; không nằm trên đường chạy trình bày.
-- `verify_final_delivery.py`: fresh-kernel execution qua local IPC,lưu outputs.
-- `evaluate_vowels.py`: evaluation explicit cho split official đã xác nhận,không fit/tune.
-- `train_vowels.py`: reproduce một locked method vào checkpoint mới,train-only.
-- `write_final_reports.py`: đọc saved results và cập nhật bộ report bàn giao.
-- `finalize_cleanup.py`: cleanup allowlist một lần; không tạo archive.
+Chạy từ thư mục gốc, sau khi cài `requirements.txt`:
 
-Những script Phase01 giữ để teammate/Shared Core còn reproduce HMM pilots; không nằm trên đường chạy BT1/BT2. Trình diễn chỉ dùng hai root run scripts.
+```sh
+python scripts/train_vowels.py --method baseline_fft_512 --output /tmp/fft512.pkl
+PYTHONPATH=src python scripts/evaluate_vowels.py --authorized-official --split-confirmed
+```
+
+`train_vowels.py` học đúng cấu hình đã lưu từ dữ liệu train, yêu cầu output mới và không ghi đè checkpoint. Có thể dùng `--fold 0` đến `--fold 4` để học một lượt tách người nói.
+
+`evaluate_vowels.py` đánh giá bằng checkpoint đã có, mặc định tái sử dụng kết quả tương thích; chỉ thêm `--rerun` khi chủ động muốn đánh giá lại. Hai lệnh này không cần cho cách chạy mặc định `run_bt1.py`, `run_bt2.py` hoặc mở notebook với kết quả đã lưu.

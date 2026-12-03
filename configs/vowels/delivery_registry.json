@@ -1,8 +1,8 @@
 {
   "version": 2,
   "frontend": "H1",
-  "frontend_spec": "configs/final/histogram_frontend.json",
-  "dsp": "configs/final/dsp.json",
+  "frontend_spec": "configs/vowels/histogram_frontend.json",
+  "dsp": "configs/vowels/dsp.json",
   "labels": [
     "a",
     "e",

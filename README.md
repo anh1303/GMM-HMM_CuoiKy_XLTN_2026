@@ -17,7 +17,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Môi trường sẵn trên máy này: `preflight/.venv/bin/python`. Chạy từ repository root. Source, notebook và run scripts dùng chung engine `xltn.presentation.runtime` và numerical module `xltn.vowels.frontend`.
+Chạy các lệnh từ thư mục gốc repository, trong môi trường Python đã cài requirements. Source, notebook và run scripts dùng chung engine `xltn.presentation.runtime` và numerical module `xltn.vowels.frontend`.
 
 ## Cấu hình chạy
 
@@ -75,10 +75,23 @@ Các lệnh trên fit lại đúng phương pháp được chỉ định, chỉ 
 
 ## Cấu trúc và bằng chứng
 
-Active configuration/model mapping: `configs/final/`. Checkpoints: `models/vowels/` và fold models trong final/oof. Production source: `src/xltn/vowels` và `src/xltn/presentation`. Evidence: `experiments/bt1_bt2/final`. Báo cáo nguồn số liệu và cleanup nằm local trong `reports/bt1_bt2/`.
+Active configuration/model mapping: `configs/vowels/`. Checkpoints: `models/vowels/` và fold models trong final/oof. Production source: `src/xltn/vowels` và `src/xltn/presentation`. Evidence: `experiments/bt1_bt2/final`. Báo cáo nguồn số liệu và cleanup nằm local trong `reports/bt1_bt2/`.
 
 Git lưu cấu hình, các mô hình BT1–BT2 hiện hành, notebook có output và kết quả đánh giá cần để mở bản bàn giao mà không huấn luyện lại. `outputs/`, môi trường Python, cache và các mảng nhiễu `.npz` lớn được bỏ qua; hình đầu ra được sinh lại khi chạy script/notebook. Để chạy lại đúng các thí nghiệm robustness lịch sử trong script nghiên cứu, cần giữ các mảng nhiễu local tại `experiments/bt1_bt2/final/noise/`; chúng không cần cho inference, bảng kết quả đã lưu hoặc notebook bàn giao. Các file theo dõi đóng góp cá nhân được giữ ngoài Git.
 
-Không còn demo directory hoặc archive BT1–BT2. Shared Core,BT3–BT4,preflight,dataset và reference documents được giữ. BT2 đã chốt phương án K-means K4 theo đề và phương án cải tiến Hard K2; báo cáo nghiên cứu bổ sung lưu riêng ở local, không thay vào kết quả chính.
+Mã nguồn chung, BT3–BT4, dữ liệu và tài liệu tham khảo trong `references/` được giữ. `preflight/` cung cấp các manifest và tập huấn luyện từ rời rạc. Thư mục `plan/`, công cụ tạo báo cáo/notebook, kiểm toán và khảo sát nội bộ chỉ lưu local, không cần khi chạy bài. BT2 đã chốt phương án K-means K4 theo đề và phương án cải tiến Hard K2; báo cáo nghiên cứu bổ sung lưu riêng ở local, không thay vào kết quả chính.
 
 Hai notebook phân biệt cơ bản, nâng cao theo đề và cải tiến; BT1 không có thuật toán nâng cao riêng ngoài khảo sát NFFT bắt buộc. Công thức được đặt thành khối riêng, có giải thích ký hiệu. Bảng Train/CV/Test phân biệt kết quả chấm lại dữ liệu đã học với kiểm định chéo tách người nói và kiểm thử độc lập về người nói. Hai script tập trung vào bảng Train/Test và confusion matrix; dự đoán từng file nằm trong CSV. Nhận dạng WAV và hình phân tích đầu vào chỉ xuất hiện khi được yêu cầu. Runtime kiểm tra file, kích thước/nhãn mô hình, phạm vi train và dữ liệu hợp lệ; không dùng hash lịch sử làm điều kiện chặn chạy.
+
+
+## Các thư mục chính
+
+- `src/xltn/`: xử lý tín hiệu, trích xuất đặc trưng, mô hình và phần trình bày.
+- `configs/vowels/`: cấu hình, registry checkpoint và tham số chạy BT1–BT2.
+- `notebooks/`: cách thực hiện từng bước, hình minh họa và kết quả đã lưu.
+- `Data/`, `preflight/manifests/`, `preflight/downloads/words/`: dữ liệu và danh sách file cần dùng.
+- `models/vowels/`, `experiments/`: checkpoint và kết quả dùng bởi chương trình/notebook.
+- `references/`, `docs/`: tài liệu tham khảo và yêu cầu bài tập.
+- `scripts/`: lệnh huấn luyện và đánh giá tùy chọn.
+
+Các file trong `plan/` và report cá nhân được giữ trên máy, không đưa vào Git. Khi tải repository, chạy chương trình và notebook theo hướng dẫn trên; không cần các công cụ dựng tài liệu hoặc kiểm toán nội bộ.

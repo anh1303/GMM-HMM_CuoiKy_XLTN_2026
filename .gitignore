@@ -34,17 +34,16 @@ ENV/
 # Logs
 *.log
 
-# Personal research planning and local reports
-# Shared/group plans (including BT3/BT4 in MASTER_EXPERIMENT_PLAN.md)
-# remain versionable; ignore only this personal BT1/BT2 research plan.
-/plan/BT1_BT2_RESEARCH_PLAN.md
+# Local planning, reports and development tools
+/plan/
 /DEMO_QUICK_START.md
-# Local assistant tooling for notebook construction / delivery verification
-/scripts/internal/delivery/
-/reports/*
-!/reports/handoff/
-/reports/handoff/*
-!/reports/handoff/BT3_BT4_HANDOFF.md
+/scripts/*
+!/scripts/README.md
+!/scripts/train_vowels.py
+!/scripts/evaluate_vowels.py
+/src/xltn/cli.py
+/experiments/bt1_bt2/final/boundary/policy_pilot/calibration_source.py
+/reports/
 
 # Generated experiment/model artifacts (source datasets are versioned)
 /experiments/*
