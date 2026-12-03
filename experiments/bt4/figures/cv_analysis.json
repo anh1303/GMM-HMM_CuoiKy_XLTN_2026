@@ -1,0 +1,250 @@
+{
+  "cv_dir": "experiments\\bt4\\cv_verified",
+  "grid_scope": "nStates in {3,4,5,6,7,8}, nMixes in {1,2,3}, N_MFCC=39, 5 speaker-disjoint folds",
+  "winner": {
+    "dimension": 39,
+    "states": 8,
+    "mixtures": 3,
+    "valid_folds": 5,
+    "accuracy": 0.7759615384615385,
+    "accuracy_pct": 77.6,
+    "macro_f1": 0.7793086611311388,
+    "failure_count": 0,
+    "failure_rate": 0.0,
+    "fold_accuracy_sample_sd": 0.044272555512389795,
+    "parameter_count": 98540,
+    "runtime_s": 1018.624
+  },
+  "pooled_accuracy_pct": 77.6,
+  "pooled_correct": 807,
+  "pooled_total": 1040,
+  "macro_f1_pct": 77.93,
+  "failure_count": 0,
+  "fold_accuracy_mean_pct": 77.6,
+  "fold_accuracy_sample_sd_pct": 4.43,
+  "fold_gap_pct": 11.06,
+  "folds": [
+    {
+      "fold": 0,
+      "validation_speakers": "E,J,O,T",
+      "correct": 160,
+      "total": 208,
+      "accuracy_pct": 76.92
+    },
+    {
+      "fold": 1,
+      "validation_speakers": "F,K,P,S",
+      "correct": 169,
+      "total": 208,
+      "accuracy_pct": 81.25
+    },
+    {
+      "fold": 2,
+      "validation_speakers": "B,G,L,Q",
+      "correct": 166,
+      "total": 208,
+      "accuracy_pct": 79.81
+    },
+    {
+      "fold": 3,
+      "validation_speakers": "C,H,M,R",
+      "correct": 166,
+      "total": 208,
+      "accuracy_pct": 79.81
+    },
+    {
+      "fold": 4,
+      "validation_speakers": "A,D,I,N",
+      "correct": 146,
+      "total": 208,
+      "accuracy_pct": 70.19
+    }
+  ],
+  "top_confusions": [
+    {
+      "true_label_id": "VC041",
+      "true_word": "Bốn",
+      "pred_label_id": "VC038",
+      "pred_word": "Một",
+      "count": 4,
+      "file_ids": "G41;J41;M41;N41"
+    },
+    {
+      "true_label_id": "VC002",
+      "true_word": "Về",
+      "pred_label_id": "VC025",
+      "pred_word": "Hủy",
+      "count": 3,
+      "file_ids": "I02;J02;O02"
+    },
+    {
+      "true_label_id": "VC024",
+      "true_word": "Xóa",
+      "pred_label_id": "VC027",
+      "pred_word": "Xong",
+      "count": 3,
+      "file_ids": "K24;O24;R24"
+    },
+    {
+      "true_label_id": "VC049",
+      "true_word": "I",
+      "pred_label_id": "VC046",
+      "pred_word": "Chín",
+      "count": 3,
+      "file_ids": "I49;O49;R49"
+    },
+    {
+      "true_label_id": "VC012",
+      "true_word": "Tiếp",
+      "pred_label_id": "VC030",
+      "pred_word": "Giúp",
+      "count": 3,
+      "file_ids": "G12;I12;K12"
+    },
+    {
+      "true_label_id": "VC036",
+      "true_word": "Mục",
+      "pred_label_id": "VC038",
+      "pred_word": "Một",
+      "count": 3,
+      "file_ids": "G36;N36;Q36"
+    },
+    {
+      "true_label_id": "VC003",
+      "true_word": "Vào",
+      "pred_label_id": "VC016",
+      "pred_word": "To",
+      "count": 2,
+      "file_ids": "J03;Q03"
+    },
+    {
+      "true_label_id": "VC010",
+      "true_word": "Ngừng",
+      "pred_label_id": "VC028",
+      "pred_word": "Đúng",
+      "count": 2,
+      "file_ids": "J10;R10"
+    },
+    {
+      "true_label_id": "VC016",
+      "true_word": "To",
+      "pred_label_id": "VC018",
+      "pred_word": "Nhỏ",
+      "count": 2,
+      "file_ids": "J16;K16"
+    },
+    {
+      "true_label_id": "VC024",
+      "true_word": "Xóa",
+      "pred_label_id": "VC029",
+      "pred_word": "Sai",
+      "count": 2,
+      "file_ids": "J24;Q24"
+    }
+  ],
+  "worst_words": [
+    {
+      "label_id": "VC016",
+      "word": "To",
+      "recall_pct": 60.0
+    },
+    {
+      "label_id": "VC045",
+      "word": "Tám",
+      "recall_pct": 60.0
+    },
+    {
+      "label_id": "VC002",
+      "word": "Về",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC003",
+      "word": "Vào",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC015",
+      "word": "Tăng",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC024",
+      "word": "Xóa",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC041",
+      "word": "Bốn",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC051",
+      "word": "U",
+      "recall_pct": 65.0
+    },
+    {
+      "label_id": "VC007",
+      "word": "Kế",
+      "recall_pct": 70.0
+    },
+    {
+      "label_id": "VC033",
+      "word": "Tươi",
+      "recall_pct": 70.0
+    }
+  ],
+  "best_words": [
+    {
+      "label_id": "VC042",
+      "word": "Năm",
+      "recall_pct": 85.0
+    },
+    {
+      "label_id": "VC046",
+      "word": "Chín",
+      "recall_pct": 85.0
+    },
+    {
+      "label_id": "VC006",
+      "word": "Cuối",
+      "recall_pct": 90.0
+    },
+    {
+      "label_id": "VC021",
+      "word": "Nhanh",
+      "recall_pct": 90.0
+    },
+    {
+      "label_id": "VC022",
+      "word": "Chậm",
+      "recall_pct": 90.0
+    },
+    {
+      "label_id": "VC043",
+      "word": "Sáu",
+      "recall_pct": 90.0
+    },
+    {
+      "label_id": "VC048",
+      "word": "E",
+      "recall_pct": 90.0
+    },
+    {
+      "label_id": "VC013",
+      "word": "Lui",
+      "recall_pct": 95.0
+    },
+    {
+      "label_id": "VC028",
+      "word": "Đúng",
+      "recall_pct": 95.0
+    },
+    {
+      "label_id": "VC052",
+      "word": "Thổ địa",
+      "recall_pct": 95.0
+    }
+  ],
+  "total_grid_configs": 18
+}

@@ -7,6 +7,8 @@ Nhận dạng năm nguyên âm **/a/, /e/, /i/, /o/, /u/** từ các file WAV, v
 
 Cả hai bài dùng Weighted Histogram trên log-năng lượng để tìm vùng nguyên âm, sau đó lấy đoạn 1/3 giữa làm vùng trích xuất đặc trưng. Cách thực hiện, hình minh họa và phân tích kết quả được trình bày trong hai notebook bên dưới. Hướng dẫn BT3 nằm tại [configs/bt3/README.md](configs/bt3/README.md).
 
+**BT4** nhận dạng 52 từ rời rạc bằng MFCC39 và GMM-HMM. Xem [lệnh chạy tập kiểm thử và danh mục kết quả BT4](configs/bt4/README.md).
+
 ## Cài đặt
 
 Môi trường đã dùng: **Python 3.11.7**. Các phiên bản thư viện được ghi trong [requirements.txt](requirements.txt).

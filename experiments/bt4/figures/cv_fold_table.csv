@@ -1,0 +1,6 @@
+fold,validation_speakers,correct,total,accuracy_pct
+0,"E,J,O,T",160,208,76.92
+1,"F,K,P,S",169,208,81.25
+2,"B,G,L,Q",166,208,79.81
+3,"C,H,M,R",166,208,79.81
+4,"A,D,I,N",146,208,70.19

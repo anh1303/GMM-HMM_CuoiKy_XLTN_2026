@@ -1,0 +1,24 @@
+{
+  "total_files": 1040,
+  "strictly_trimmed_count": 1027,
+  "strictly_trimmed_pct": 98.75,
+  "raw_duration_s": {
+    "mean": 1.664,
+    "median": 1.6986,
+    "min": 0.5625,
+    "max": 3.1375
+  },
+  "crop_duration_s": {
+    "mean": 0.7456,
+    "median": 0.58,
+    "min": 0.33,
+    "max": 2.57
+  },
+  "trimmed_fraction_pct": {
+    "mean": 54.71,
+    "median": 64.38
+  },
+  "fallback_counts": {
+    "NONE": 1040
+  }
+}

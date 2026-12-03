@@ -3,15 +3,43 @@
 Windows PowerShell, from the repo root (`.venv` with requirements installed):
 
 ```powershell
-$env:PYTHONPATH='src'; $env:OMP_NUM_THREADS='1'; $env:OPENBLAS_NUM_THREADS='1'
+$env:PYTHONPATH = 'src'
+$testDir = 'D:\DeThi\BT4_Test'
+$output = "experiments/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+.\.venv\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root "$testDir" --output "$output"
+```
+
+Set `$testDir` to the folder supplied for the exam. The repository includes the trained model.
+
+## Kết quả đã lưu
+
+| Thư mục | Nội dung |
+|---|---|
+| `experiments/bt4/cv_verified/` | Bảng accuracy của 18 cấu hình, heatmap, thông tin đầu vào và dự đoán từng WAV của cấu hình thắng S8_M3. Cấu hình này đạt 807/1.040 trên 5 fold tách theo người nói. |
+| `experiments/bt4/figures/` | Phân tích cắt khoảng lặng, kết quả từng fold và các cặp từ nhầm nhiều nhất. |
+| `experiments/bt4/fit_verified/` | Lịch sử EM dạng CSV và đồ thị hội tụ khi huấn luyện lại trên toàn bộ tập Train. Bản JSON chi tiết được giữ cục bộ. |
+| `experiments/bt4/train_demo/` | Ví dụ dự đoán, ma trận nhầm lẫn và Viterbi khi chấm lại tập Train. Accuracy trên tập này là 1.038/1.040. |
+
+Git lưu bộ kết quả trong bảng cùng mô hình dùng để demo. Checkpoint theo fold và kết quả kiểm thử tại buổi thi được lưu cục bộ.
+
+## Huấn luyện lại
+
+Chọn thư mục mới cho mỗi lần chạy CV. Phần kiểm tra nguồn gốc của CV đối chiếu cả phiên bản môi trường.
+
+```powershell
+$env:PYTHONPATH = 'src'
+$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$runId = Get-Date -Format 'yyyyMMdd_HHmmss'
+$cvDir = "experiments/bt4/cv_retrain_$runId"
+$fitDir = "experiments/bt4/fit_retrain_$runId"
 # 1) Model selection: nStates 3..8 x nMixes 1..3, N_MFCC=39, 5 speaker-held-out folds (4 speakers each)
-python -m xltn.bt4.cli cv --output experiments/bt4/cv_verified
+.\.venv\Scripts\python.exe -m xltn.bt4.cli cv --output "$cvDir"
 
-# 2) Re-train the CV winner on all 20 speakers (saves model, EM history CSV/JSON, 52-word & 6-word EM plots)
-python -m xltn.bt4.cli fit --selection experiments/bt4/cv_verified/selection.json --output models/bt4/final_verified
-
-# 3) Predict & evaluate on a test folder shaped like train (<speaker>/<X##>.wav); label comes from filename
-python -m xltn.bt4.cli predict --model models/bt4/final_verified/model.pkl --wav-root <TEST_DIR> --output experiments/bt4/test
+# 2) Refit on all 20 speakers after CV succeeds
+if ($LASTEXITCODE -eq 0) {
+    .\.venv\Scripts\python.exe -m xltn.bt4.cli fit --selection "$cvDir/selection.json" --output "$fitDir"
+}
 ```
 
 ## Notes
