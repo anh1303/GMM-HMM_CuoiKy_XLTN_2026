@@ -16,10 +16,10 @@ TRAIN_DIR = data.TRAIN_ROOT / "train"
 
 
 def _find_model():
-    for candidate in (Path("models/bt4/final_verified/model.pkl"), Path("models/bt4/final/model.pkl")):
-        if candidate.exists():
-            return candidate
-    pytest.skip("Need a trained BT4 model under models/bt4/")
+    model_path = Path("models/bt4/model.pkl")
+    if model_path.is_file():
+        return model_path
+    pytest.skip(f"Need a trained BT4 model at {model_path}")
 
 
 def _copy_sample_wavs(dst_dir, speaker="A", indices=(1, 2, 3, 4, 5, 6)):

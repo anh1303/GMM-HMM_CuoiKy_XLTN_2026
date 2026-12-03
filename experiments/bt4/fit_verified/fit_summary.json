@@ -1,0 +1,418 @@
+{
+  "VC001": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -57716.96496422021,
+    "occupancy_warning": ""
+  },
+  "VC002": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -48420.090627951075,
+    "occupancy_warning": ""
+  },
+  "VC003": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -49261.54842301467,
+    "occupancy_warning": ""
+  },
+  "VC004": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -50680.95470820699,
+    "occupancy_warning": ""
+  },
+  "VC005": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -51555.88527895929,
+    "occupancy_warning": ""
+  },
+  "VC006": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52236.82701187934,
+    "occupancy_warning": ""
+  },
+  "VC007": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 33,
+    "stopping": "map_parameter_stable",
+    "final_ll": -51375.27160469813,
+    "occupancy_warning": ""
+  },
+  "VC008": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 33,
+    "stopping": "map_parameter_stable",
+    "final_ll": -44973.59516196704,
+    "occupancy_warning": ""
+  },
+  "VC009": {
+    "attempts": 2,
+    "retries": 1,
+    "em_updates": 18,
+    "stopping": "map_parameter_stable",
+    "final_ll": -52313.72387208888,
+    "occupancy_warning": "component_occupancy_below_one_frame"
+  },
+  "VC010": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 30,
+    "stopping": "map_parameter_stable",
+    "final_ll": -60399.09513221299,
+    "occupancy_warning": ""
+  },
+  "VC011": {
+    "attempts": 2,
+    "retries": 1,
+    "em_updates": 48,
+    "stopping": "map_parameter_stable",
+    "final_ll": -51194.97896227594,
+    "occupancy_warning": "component_occupancy_below_one_frame"
+  },
+  "VC012": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -43950.299689429194,
+    "occupancy_warning": ""
+  },
+  "VC013": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -54850.35110100429,
+    "occupancy_warning": ""
+  },
+  "VC014": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -58856.65692424963,
+    "occupancy_warning": ""
+  },
+  "VC015": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -49593.54438272226,
+    "occupancy_warning": ""
+  },
+  "VC016": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -54298.92759673885,
+    "occupancy_warning": ""
+  },
+  "VC017": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52670.58639256207,
+    "occupancy_warning": ""
+  },
+  "VC018": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -57125.53428594544,
+    "occupancy_warning": ""
+  },
+  "VC019": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 43,
+    "stopping": "map_parameter_stable",
+    "final_ll": -55794.21083994738,
+    "occupancy_warning": ""
+  },
+  "VC020": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -47097.193797969696,
+    "occupancy_warning": ""
+  },
+  "VC021": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -60827.72782551405,
+    "occupancy_warning": ""
+  },
+  "VC022": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52038.602586745954,
+    "occupancy_warning": ""
+  },
+  "VC023": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -53207.41451201688,
+    "occupancy_warning": ""
+  },
+  "VC024": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -65132.42565433333,
+    "occupancy_warning": ""
+  },
+  "VC025": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -64312.10302719199,
+    "occupancy_warning": ""
+  },
+  "VC026": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -53270.50290587862,
+    "occupancy_warning": ""
+  },
+  "VC027": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 49,
+    "stopping": "map_parameter_stable",
+    "final_ll": -62418.57353075807,
+    "occupancy_warning": ""
+  },
+  "VC028": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 49,
+    "stopping": "map_parameter_stable",
+    "final_ll": -53626.76714645983,
+    "occupancy_warning": ""
+  },
+  "VC029": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -61483.24995363829,
+    "occupancy_warning": ""
+  },
+  "VC030": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -44576.337235794424,
+    "occupancy_warning": ""
+  },
+  "VC031": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 26,
+    "stopping": "map_parameter_stable",
+    "final_ll": -57301.34504414416,
+    "occupancy_warning": ""
+  },
+  "VC032": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52959.6515972592,
+    "occupancy_warning": ""
+  },
+  "VC033": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 46,
+    "stopping": "map_parameter_stable",
+    "final_ll": -50789.72866222857,
+    "occupancy_warning": ""
+  },
+  "VC034": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 42,
+    "stopping": "map_parameter_stable",
+    "final_ll": -53927.108578044885,
+    "occupancy_warning": ""
+  },
+  "VC035": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "map_parameter_stable",
+    "final_ll": -55679.059640354724,
+    "occupancy_warning": ""
+  },
+  "VC036": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -46141.69663928167,
+    "occupancy_warning": ""
+  },
+  "VC037": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -54361.043163956114,
+    "occupancy_warning": ""
+  },
+  "VC038": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 35,
+    "stopping": "map_parameter_stable",
+    "final_ll": -60670.327241222905,
+    "occupancy_warning": ""
+  },
+  "VC039": {
+    "attempts": 2,
+    "retries": 1,
+    "em_updates": 47,
+    "stopping": "map_parameter_stable",
+    "final_ll": -55614.04315669016,
+    "occupancy_warning": "component_occupancy_below_one_frame"
+  },
+  "VC040": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 25,
+    "stopping": "map_parameter_stable",
+    "final_ll": -53531.86807711146,
+    "occupancy_warning": ""
+  },
+  "VC041": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52121.24383131341,
+    "occupancy_warning": ""
+  },
+  "VC042": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -53480.18592810205,
+    "occupancy_warning": ""
+  },
+  "VC043": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -59549.15296323029,
+    "occupancy_warning": ""
+  },
+  "VC044": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52185.20514226087,
+    "occupancy_warning": ""
+  },
+  "VC045": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -54972.737102822175,
+    "occupancy_warning": ""
+  },
+  "VC046": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 34,
+    "stopping": "map_parameter_stable",
+    "final_ll": -57581.22403476887,
+    "occupancy_warning": ""
+  },
+  "VC047": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -56593.56536097142,
+    "occupancy_warning": ""
+  },
+  "VC048": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -52039.07302208763,
+    "occupancy_warning": ""
+  },
+  "VC049": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -51101.03369455132,
+    "occupancy_warning": ""
+  },
+  "VC050": {
+    "attempts": 2,
+    "retries": 1,
+    "em_updates": 49,
+    "stopping": "map_parameter_stable",
+    "final_ll": -49528.14191794493,
+    "occupancy_warning": "component_occupancy_below_one_frame"
+  },
+  "VC051": {
+    "attempts": 2,
+    "retries": 1,
+    "em_updates": 50,
+    "stopping": "map_parameter_stable",
+    "final_ll": -50677.93408935931,
+    "occupancy_warning": "component_occupancy_below_one_frame"
+  },
+  "VC052": {
+    "attempts": 1,
+    "retries": 0,
+    "em_updates": 50,
+    "stopping": "iteration_cap",
+    "final_ll": -71339.45968930385,
+    "occupancy_warning": ""
+  }
+}
