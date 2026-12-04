@@ -63,3 +63,25 @@ On a machine with run01 already present, reuse the model for prediction, or chan
 ## Occupancy-warning run
 
 The training-only run in `experiments/bt3/occupancy_warning/cv` produced five valid folds for all 27 settings. Four previously failed folds recovered; all 131 previously valid folds reproduced their prediction rows. The winner remained D26/S4/M1 at 132/140 (94.29%). For D39/S5/M3 fold 4, all 125 class scores were finite. The model recognized 23/25 vowels, including four of five /o/ recordings, and never predicted /o/ for another vowel.
+
+## Five test-set Viterbi paths
+
+After running official prediction, sample five recordings and plot the winning class model's Viterbi states alongside the waveform. Use a fresh output directory. The plotter checks each recomputed label and score against the saved prediction. Seed 42 repeats the same five IDs.
+
+```sh
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" \
+  --manifest preflight/manifests/test_vowels_integrity.csv \
+  --predictions "$run/test_predictions/predictions.csv" \
+  --seed 42 --output "$run/viterbi_test5"
+```
+
+The output includes the five-panel overview, individual PNGs, selection.json and a frame-level states.csv. Blue shading marks the detected speech crop. State numbers index the winning model’s hidden states; the model can finish before visiting the last state.
+
+## Middle-third comparison
+
+```sh
+"$p" scripts/bt3_crop_comparison.py --full-cv "$run/cv" \
+  --output experiments/bt3/middle_third_cv
+```
+
+This is a training-only matched comparison. The model receives central-third frames in order, using the same full-context MFCC and delta calculation. Each setting is retrained on the same folds as the full-crop run. summary.csv reports paired counts and technical failures; paired.csv contains each held-out prediction. The exam predictor continues to use the full-crop model.
