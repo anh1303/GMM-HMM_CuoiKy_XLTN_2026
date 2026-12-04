@@ -5,7 +5,7 @@ Windows PowerShell, from the repo root (`.venv` with requirements installed):
 ```powershell
 $env:PYTHONPATH = 'src'
 $testDir = 'D:\DeThi\BT4_Test'
-$output = "experiments/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+$output = "outputs/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss_ffffff')"
 .\.venv\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root "$testDir" --output "$output"
 ```
 
@@ -20,7 +20,7 @@ Set `$testDir` to the folder supplied for the exam. The repository includes the 
 | `experiments/bt4/fit_verified/` | Lịch sử EM dạng CSV và đồ thị hội tụ khi huấn luyện lại trên toàn bộ tập Train. Bản JSON chi tiết được giữ cục bộ. |
 | `experiments/bt4/train_demo/` | Ví dụ dự đoán, ma trận nhầm lẫn và Viterbi khi chấm lại tập Train. Accuracy trên tập này là 1.038/1.040. |
 
-Git lưu bộ kết quả trong bảng cùng mô hình dùng để demo. Checkpoint theo fold và kết quả kiểm thử tại buổi thi được lưu cục bộ.
+Git lưu bộ kết quả trong bảng cùng mô hình dùng để demo. Khi chấm WAV bằng `run_bt4.py` hoặc notebook, mỗi lần chạy có một thư mục riêng trong `outputs/bt4/`, với tiền tố `train_` hoặc `test_` và thời điểm chạy.
 
 ## Huấn luyện lại
 
