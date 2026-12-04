@@ -48,8 +48,8 @@ def grid_heatmap(out_dir, summaries):
     lookup = {(row["states"], row["mixtures"]): 100.0 * row["accuracy"] for row in summaries}
     acc = np.array([[lookup[(states, mixtures)] for mixtures in mixes_list] for states in states_list])
 
-    fig, ax = plt.subplots(layout="constrained")
-    image = ax.imshow(acc, cmap="Blues", alpha=0.7)
+    fig, ax = plt.subplots(figsize=(5.4, 4.6), layout="constrained")
+    image = ax.imshow(acc, cmap="Blues", alpha=0.7, aspect="auto")
     for (row_idx, col_idx), value in np.ndenumerate(acc):
         ax.text(col_idx, row_idx, f"{value:.1f}", ha="center", va="center")
     ax.set(
@@ -59,8 +59,8 @@ def grid_heatmap(out_dir, summaries):
         yticklabels=states_list,
         xlabel="nMixes",
         ylabel="nStates",
-        title="5-fold speaker-held-out accuracy (%) · 39 MFCC",
     )
+    fig.suptitle("5-fold speaker-held-out accuracy (%) · 39 MFCC")
     fig.colorbar(image, ax=ax)
     fig.savefig(Path(out_dir) / "accuracy_grid.png", dpi=130)
     plt.close(fig)
@@ -290,6 +290,8 @@ def viterbi_paths(out_dir, bundle, rows, predictions, word_names, k=5, seed=0, f
     picked_rows = _select_viterbi_rows(valid_rows, k, seed)
 
     fig, axes = plt.subplots(len(picked_rows), 2, figsize=(14, 3.2 * len(picked_rows)), layout="constrained")
+    filenames = ", ".join(row.get("relative_path", Path(row["path"]).name) for row in picked_rows)
+    fig.suptitle(f"Viterbi · {len(picked_rows)} mẫu chọn ngẫu nhiên, seed = {seed}\n{filenames}", wrap=True)
     axes = np.atleast_2d(axes)
     hop_s = dsp["framing"]["hop_ms"] / 1000.0
 
