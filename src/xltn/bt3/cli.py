@@ -9,6 +9,8 @@ def main():
     cross = commands.add_parser("cv", help="compare 27 settings across five speaker folds")
     cross.add_argument("--config", required=True)
     cross.add_argument("--output", required=True)
+    cross.add_argument("--center-c0", action="store_true",
+                       help="subtract each D0 crop's mean static C0 before fold scaling")
     fit = commands.add_parser("fit", help="refit the CV winner on all training speakers")
     fit.add_argument("--selection", required=True)
     fit.add_argument("--output", required=True)
@@ -22,7 +24,7 @@ def main():
     evaluate.add_argument("--output", required=True)
     args = parser.parse_args()
     if args.command == "cv":
-        summaries, winner = cv.run(args.config, args.output)
+        summaries, winner = cv.run(args.config, args.output, center_c0=args.center_c0)
         report.grid_figures(args.output, summaries)
         if winner is None:
             parser.exit(1, "No eligible setting. Inspect summary.csv.\n")

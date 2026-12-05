@@ -9,6 +9,9 @@ def extract(x,config):
  sr=config['audio']['sample_rate'];f=config['framing'];p=config['mfcc'];x=np.asarray(x,dtype=np.float64);x=x-x.mean();emph=np.r_[x[0],x[1:]-p['preemphasis']*x[:-1]];a,starts=frames(emph,sr,f['frame_ms'],f['hop_ms'],pad_short=True);S=abs(np.fft.rfft(a*np.hamming(a.shape[1]),n=p['n_fft']))**2
  bank=librosa.filters.mel(sr=sr,n_fft=p['n_fft'],n_mels=p['n_mels'],fmin=p['fmin'],fmax=p['fmax'],htk=True,norm=None,dtype=np.float64);logmel=np.log(np.maximum(bank@S.T,p['log_floor']));static=librosa.feature.mfcc(S=logmel,n_mfcc=13,dct_type=2,norm='ortho',lifter=0).T
  d1=librosa.feature.delta(static.T,width=p['delta_width'],order=1,mode='nearest').T;d2=librosa.feature.delta(static.T,width=p['delta_width'],order=2,mode='nearest').T;full=np.c_[static,d1,d2]
+ if p.get('center_c0', False):
+  # One offset per recording, after derivative extraction and before fold scaling.
+  full[:, 0] -= full[:, 0].mean()
  if not np.isfinite(full).all():raise ValueError('Nonfinite MFCC')
  return full,starts
 

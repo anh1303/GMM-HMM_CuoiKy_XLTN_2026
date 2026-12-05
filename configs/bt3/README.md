@@ -25,6 +25,30 @@ Open `cv/summary.csv` for all 27 settings, `cv/accuracy_D*.png` for the heatmaps
 
 Re-running the same CV command resumes completed folds and rebuilds the table and heatmaps. Choose a new run ID after changing training inputs. Final fit saves its five log-likelihood curves and numerical histories in `$run/fit/`. A stopping reason of `iteration_cap` means the model reached the configured update limit.
 
+## C0 centering experiment
+
+For each recording, subtract the mean of its static C0 over the full D0 crop from each frame's static C0. This preserves the C0 contour, the other static coefficients, and both derivative blocks. The fold scaler then learns from the transformed training recordings. Prediction and Viterbi plotting read the feature setting from the saved model. Existing bundles use their original features.
+
+With the environment above, use a fresh output directory for the paired comparison. It takes the winning setting from the frozen baseline and writes `paired.csv` with both predictions for each held-out speaker and file.
+
+```sh
+run=experiments/bt3/c0_centered
+model=models/bt3/c0_centered.pkl
+"$p" scripts/bt3_c0_comparison.py --baseline-cv experiments/bt3/occupancy_warning/cv \
+  --output "$run/screen"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/screen/D26_S4_M1/predictions.csv" \
+  --output "$run/screen_evaluation"
+```
+
+Use the full grid for model selection. The selection file carries the C0 setting into the all-training refit. For a held-out prediction or Viterbi rehearsal, use a saved fold bundle and its matching validation manifest.
+
+```sh
+"$p" -m xltn.bt3.cli cv --center-c0 --config configs/bt3/grid.json --output "$run/cv"
+"$p" -m xltn.bt3.cli fit --selection "$run/cv/selection.json" --output "$model"
+```
+
+On 5 December 2026, centering at D26/S4/M1 raised speaker-separated CV accuracy from 132/140 (94.29%) to 133/140 (95.00%). It corrected three recordings and lost two. In fold order, the net changes were −1, 0, 0, +2 and 0. Across the 27 matched settings, centering improved 13, tied one and reduced accuracy for 13. All centered settings completed five valid folds. D26/S4/M1 won the centered grid and was refit on all 140 training recordings. The saved refit scored 65/70 (92.86%) on the 14 official test speakers with zero technical failures, compared with 64/70 for the uncentered winner. It corrected the /i/ recordings from 39MTS and 42FQT and introduced one /a/ → /o/ error for 32MTP. This test set had previously been evaluated and inspected during baseline error analysis.
+
 ## Rehearse with held-out speakers
 
 ```sh

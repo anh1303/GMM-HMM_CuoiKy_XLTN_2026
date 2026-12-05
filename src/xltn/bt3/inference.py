@@ -6,21 +6,22 @@ import tempfile
 
 from xltn.artifacts import read_csv, read_json, write_csv, write_json
 from xltn.evaluation import prediction
-from .cv import DSP, provenance, task_path, training_data
+from .cv import dsp_config, provenance, task_path, training_data
 from .model import LABELS, scores, sequence, train
 
 
 def fit(selection, output):
     selected = read_json(selection)
     winner = selected["winner"]
-    if not winner or winner["valid_folds"] != 5 or selected["inputs"] != provenance():
+    center_c0 = selected["inputs"].get("center_c0", False)
+    if not winner or winner["valid_folds"] != 5 or selected["inputs"] != provenance(center_c0):
         raise ValueError("Selection requires five valid folds and matching training inputs")
     path = task_path(output, "models")
     if path.suffix != ".pkl" or path.exists():
         raise ValueError("Choose a fresh .pkl model path")
     diagnostics = Path("experiments/bt3") / path.relative_to(Path("models/bt3").resolve()).with_suffix("") / "fit"
     diagnostics.mkdir(parents=True, exist_ok=False)
-    dsp = read_json(DSP)
+    dsp = dsp_config(center_c0)
     rows, features = training_data(dsp)
     settings = tuple(winner[k] for k in ("dimension", "states", "mixtures"))
     model, histories = train(rows, features, settings, dsp)
