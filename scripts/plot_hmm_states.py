@@ -9,7 +9,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from xltn.artifacts import read_csv, write_csv, write_json
+from xltn.artifacts import read_csv, read_json, write_csv, write_json
+from xltn.bt3.decoding import final_log_likelihood, final_viterbi
 from xltn.data import load_audio
 from xltn.features import extract
 from xltn.segmentation import segment
@@ -32,12 +33,14 @@ def main():
         raise ValueError("Expected one trained model per class")
     rows = read_csv(args.manifest)
     logged = {r["file_id"]:r for r in read_csv(args.predictions)}
+    metadata = args.predictions.with_name("decoding.json")
+    final_state = read_json(metadata)["final_state"] if metadata.is_file() else bundle.get("final_state", False)
     if len(rows) != len(logged) or {r["file_id"] for r in rows} != set(logged):
         raise ValueError("Manifest and prediction IDs must match")
     chosen = random.Random(args.seed).sample(sorted(rows, key=lambda r:r["file_id"]), 5)
     args.output.mkdir(parents=True, exist_ok=False)
     write_json(args.output/"selection.json", dict(seed=args.seed, model=str(args.model),
-               manifest=str(args.manifest), predictions=str(args.predictions),
+               manifest=str(args.manifest), predictions=str(args.predictions), final_state=final_state,
                ids=[r["file_id"] for r in chosen]))
     overview = plt.figure(figsize=(13, 10), layout="constrained")
     grid = overview.add_gridspec(3, 2)
@@ -56,13 +59,19 @@ def main():
         features, starts = extract(wave[crop.start:crop.end], dsp)
         frames = bundle["scaler"].transform(features)[:, :dim]
         models = bundle["models"]
-        scores = [models[label].score(frames)/len(frames) for label in labels]
+        if final_state:
+            scores = [final_log_likelihood(models[label], frames)/len(frames) for label in labels]
+        else:
+            scores = [models[label].score(frames)/len(frames) for label in labels]
         winner = labels[np.argmax(scores)]
         saved = logged[row["file_id"]]
         if winner != saved["pred_label_id"] or row["label_id"] != saved["true_label_id"]:
             raise ValueError(f"Prediction mismatch for {path}")
         np.testing.assert_allclose(max(scores), float(saved["score_top1"]), rtol=1e-8)
-        _, states = models[winner].decode(frames, algorithm="viterbi")
+        if final_state:
+            _, states = final_viterbi(models[winner], frames)
+        else:
+            _, states = models[winner].decode(frames, algorithm="viterbi")
         length = round(sr*dsp["framing"]["frame_ms"]/1000)
         left = starts + crop.start
         right = np.minimum(left+length, crop.end)
@@ -72,6 +81,8 @@ def main():
             paths.append(dict(file_id=row["file_id"], filename=str(path), truth=row["label_id"],
                               predicted=winner, frame=i, center_s=centers[i], state=int(state)+1))
         title = f"{path.parent.name}/{path.name}   ·   true /{row['label_id']}/   ·   predicted /{winner}/"
+        if final_state:
+            title += f"   ·   required end S{models[winner].n_components}"
         fig, detail = plt.subplots(2, 1, sharex=True, figsize=(9, 4.3), layout="constrained")
         for top, bottom in (detail, axes):
             top.plot(np.arange(len(wave))/sr, wave, lw=.5, color="#315b74")

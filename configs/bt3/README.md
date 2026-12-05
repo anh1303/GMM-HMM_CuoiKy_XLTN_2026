@@ -49,6 +49,34 @@ Use the full grid for model selection. The selection file carries the C0 setting
 
 On 5 December 2026, centering at D26/S4/M1 raised speaker-separated CV accuracy from 132/140 (94.29%) to 133/140 (95.00%). It corrected three recordings and lost two. In fold order, the net changes were −1, 0, 0, +2 and 0. Across the 27 matched settings, centering improved 13, tied one and reduced accuracy for 13. All centered settings completed five valid folds. D26/S4/M1 won the centered grid and was refit on all 140 training recordings. The saved refit scored 65/70 (92.86%) on the 14 official test speakers with zero technical failures, compared with 64/70 for the uncentered winner. It corrected the /i/ recordings from 39MTS and 42FQT and introduced one /a/ → /o/ error for 32MTP. This test set had previously been evaluated and inspected during baseline error analysis.
 
+## Require the final HMM state
+
+This optional decoder scores each candidate vowel with `log p(frames, last state = S | vowel) / T`, where S is its number of states and T its number of frames. The forward algorithm sums all paths that finish in S. For the winning vowel, Viterbi finds the single best path with that same endpoint. Training, frame order and the C0 setting come from the saved bundle.
+
+Use a fresh output directory. The following commands compare all 27 settings over the five saved C0-centered folds. Each setting produces a confusion matrix and a paired prediction CSV. The summary lists gains and losses relative to scoring the same models with any ending state.
+
+```sh
+run=experiments/bt3/c0_final_state
+"$p" -m xltn.bt3.cli rescore --source-cv experiments/bt3/c0_centered/cv --output "$run/cv"
+```
+
+The selected setting was again D26/S4/M1, so the official run reused its existing all-training refit. For a newly selected setting, use `fit --selection "$run/cv/selection.json" --output models/bt3/c0_final_state.pkl`. That bundle uses final-state scoring by default.
+
+```sh
+model=models/bt3/c0_centered.pkl
+manifest=preflight/manifests/test_vowels_integrity.csv
+"$p" -m xltn.bt3.cli predict --model "$model" --final-state --allow-official-test \
+  --manifest "$manifest" --output "$run/test_predictions"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/test_predictions/predictions.csv" \
+  --output "$run/test_evaluation"
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" --manifest "$manifest" \
+  --predictions "$run/test_predictions/predictions.csv" --seed 42 --output "$run/viterbi_test5"
+```
+
+Keep `decoding.json` beside its predictions CSV. The plotter uses it to reproduce the endpoint rule when an existing bundle was scored with `--final-state`.
+
+On 6 December 2026, both endpoint rules gave identical D26/S4/M1 labels on the 140 held-out training recordings (133 correct) and the 70 previously examined official test recordings (65 correct). Across the 27 CV settings, requiring the last state improved accuracy for six, tied for 17 and reduced it for four, with zero technical failures. In the five seeded official plots, the last frame of `37MDS/o.wav` moved from state 3 to state 4. The four other paths were identical.
+
 ## Rehearse with held-out speakers
 
 ```sh

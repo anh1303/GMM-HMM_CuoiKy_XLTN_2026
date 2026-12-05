@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import numpy as np
 
-from xltn.artifacts import read_csv
+from xltn.artifacts import read_csv, read_json, write_json
 from xltn.evaluation import export_evaluation
 from .cv import task_path
 from .model import LABELS
@@ -58,6 +58,9 @@ def evaluate(predictions, output):
     dest = task_path(output, "experiments")
     dest.mkdir(parents=True, exist_ok=False)
     result = export_evaluation(dest, rows, LABELS)
+    decoding = Path(predictions).with_name("decoding.json")
+    if decoding.is_file():
+        write_json(dest / "decoding.json", read_json(decoding))
     counts = np.array(result["confusion_counts"])
     fig, ax = plt.subplots(layout="constrained")
     ax.imshow(counts, cmap="Blues", vmin=0, alpha=0.6)
