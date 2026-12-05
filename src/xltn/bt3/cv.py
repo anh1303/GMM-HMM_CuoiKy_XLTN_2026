@@ -23,12 +23,19 @@ def task_path(path, base):
     return path
 
 
-def provenance():
+def dsp_config(center_c0=False):
+    dsp = read_json(DSP)
+    if center_c0:
+        dsp["mfcc"]["center_c0"] = True
+    return dsp
+
+
+def provenance(center_c0=False):
     core = Path(__file__).resolve().parents[1]
     sources = [*core.glob("*.py"), Path(__file__), core / "bt3/model.py"]
     return dict(train=sha256(TRAIN), folds=sha256(FOLDS), dsp=sha256(DSP),
                 code={str(p.relative_to(core)): sha256(p) for p in sources},
-                environment=environment())
+                environment=environment(), **({"center_c0": True} if center_c0 else {}))
 
 
 def training_data(dsp):
@@ -64,7 +71,7 @@ def checkpoint(folder, fold, train_rows, validation, features, setting, dsp):
         stage.rename(folder)
 
 
-def run(config, output):
+def run(config, output, *, center_c0=False):
     out = task_path(output, "experiments")
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".lock").open("a") as lock:
@@ -73,14 +80,14 @@ def run(config, output):
         expected = {"dimensions": [13, 26, 39], "states": [3, 4, 5], "mixtures": [1, 2, 3]}
         if grid != expected:
             raise ValueError("BT3 requires the fixed 27-setting grid")
-        guard = dict(grid=grid, inputs=provenance())
+        guard = dict(grid=grid, inputs=provenance(center_c0))
         guard_path = out / "provenance.json"
         if guard_path.exists() and guard != read_json(guard_path):
             raise ValueError("Inputs or implementation changed. Use a fresh run path.")
         if not guard_path.exists():
             write_json(guard_path.with_suffix(".tmp"), guard)
             guard_path.with_suffix(".tmp").replace(guard_path)
-        dsp = read_json(DSP)
+        dsp = dsp_config(center_c0)
         rows, features = training_data(dsp)
         folds = load_folds(FOLDS, rows)
         summaries = []

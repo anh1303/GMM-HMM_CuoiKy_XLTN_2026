@@ -10,7 +10,7 @@ import numpy as np
 
 from xltn.artifacts import read_csv, read_json, write_csv
 from xltn.bt3 import cv, inference, report
-from xltn.bt3.model import LABELS, scores, train
+from xltn.bt3.model import LABELS, scores, sequence, train
 from xltn.data import fold_records, load_folds
 
 
@@ -20,6 +20,16 @@ class WorkflowTests(unittest.TestCase):
         cls.dsp = read_json(cv.DSP)
         rows, cls.features = cv.training_data(cls.dsp)
         cls.tr, cls.va = fold_records(rows, load_folds(cv.FOLDS, rows), 0)
+
+    def test_c0_centering_is_per_recording_and_preserves_dynamics(self):
+        centered = cv.dsp_config(center_c0=True)
+        for row in self.va[:2]:
+            original = self.features[row["file_id"]]
+            actual = sequence(row["relative_path"], centered)
+            np.testing.assert_allclose(actual[:, 0], original[:, 0] - original[:, 0].mean())
+            np.testing.assert_array_equal(actual[:, 1:], original[:, 1:])
+            self.assertAlmostEqual(actual[:, 0].mean(), 0.0)
+        self.assertNotIn("center_c0", cv.dsp_config()["mfcc"])
 
     def test_only_final_returned_occupancy_failures_are_warnings(self):
         reason = "component_occupancy_below_one_frame"

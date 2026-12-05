@@ -25,6 +25,58 @@ Open `cv/summary.csv` for all 27 settings, `cv/accuracy_D*.png` for the heatmaps
 
 Re-running the same CV command resumes completed folds and rebuilds the table and heatmaps. Choose a new run ID after changing training inputs. Final fit saves its five log-likelihood curves and numerical histories in `$run/fit/`. A stopping reason of `iteration_cap` means the model reached the configured update limit.
 
+## C0 centering experiment
+
+For each recording, subtract the mean of its static C0 over the full D0 crop from each frame's static C0. This preserves the C0 contour, the other static coefficients, and both derivative blocks. The fold scaler then learns from the transformed training recordings. Prediction and Viterbi plotting read the feature setting from the saved model. Existing bundles use their original features.
+
+With the environment above, use a fresh output directory for the paired comparison. It takes the winning setting from the frozen baseline and writes `paired.csv` with both predictions for each held-out speaker and file.
+
+```sh
+run=experiments/bt3/c0_centered
+model=models/bt3/c0_centered.pkl
+"$p" scripts/bt3_c0_comparison.py --baseline-cv experiments/bt3/occupancy_warning/cv \
+  --output "$run/screen"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/screen/D26_S4_M1/predictions.csv" \
+  --output "$run/screen_evaluation"
+```
+
+Use the full grid for model selection. The selection file carries the C0 setting into the all-training refit. For a held-out prediction or Viterbi rehearsal, use a saved fold bundle and its matching validation manifest.
+
+```sh
+"$p" -m xltn.bt3.cli cv --center-c0 --config configs/bt3/grid.json --output "$run/cv"
+"$p" -m xltn.bt3.cli fit --selection "$run/cv/selection.json" --output "$model"
+```
+
+On 5 December 2026, centering at D26/S4/M1 raised speaker-separated CV accuracy from 132/140 (94.29%) to 133/140 (95.00%). It corrected three recordings and lost two. In fold order, the net changes were −1, 0, 0, +2 and 0. Across the 27 matched settings, centering improved 13, tied one and reduced accuracy for 13. All centered settings completed five valid folds. D26/S4/M1 won the centered grid and was refit on all 140 training recordings. The saved refit scored 65/70 (92.86%) on the 14 official test speakers with zero technical failures, compared with 64/70 for the uncentered winner. It corrected the /i/ recordings from 39MTS and 42FQT and introduced one /a/ → /o/ error for 32MTP. This test set had previously been evaluated and inspected during baseline error analysis.
+
+## Require the final HMM state
+
+This optional decoder scores each candidate vowel with `log p(frames, last state = S | vowel) / T`, where S is its number of states and T its number of frames. The forward algorithm sums all paths that finish in S. For the winning vowel, Viterbi finds the single best path with that same endpoint. Training, frame order and the C0 setting come from the saved bundle.
+
+Use a fresh output directory. The following commands compare all 27 settings over the five saved C0-centered folds. Each setting produces a confusion matrix and a paired prediction CSV. The summary lists gains and losses relative to scoring the same models with any ending state.
+
+```sh
+run=experiments/bt3/c0_final_state
+"$p" -m xltn.bt3.cli rescore --source-cv experiments/bt3/c0_centered/cv --output "$run/cv"
+```
+
+The selected setting was again D26/S4/M1, so the official run reused its existing all-training refit. For a newly selected setting, use `fit --selection "$run/cv/selection.json" --output models/bt3/c0_final_state.pkl`. That bundle uses final-state scoring by default.
+
+```sh
+model=models/bt3/c0_centered.pkl
+manifest=preflight/manifests/test_vowels_integrity.csv
+"$p" -m xltn.bt3.cli predict --model "$model" --final-state --allow-official-test \
+  --manifest "$manifest" --output "$run/test_predictions"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/test_predictions/predictions.csv" \
+  --output "$run/test_evaluation"
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" --manifest "$manifest" \
+  --predictions "$run/test_predictions/predictions.csv" --seed 42 --output "$run/viterbi_test5"
+```
+
+Keep `decoding.json` beside its predictions CSV. The plotter uses it to reproduce the endpoint rule when an existing bundle was scored with `--final-state`.
+
+On 6 December 2026, both endpoint rules gave identical D26/S4/M1 labels on the 140 held-out training recordings (133 correct) and the 70 previously examined official test recordings (65 correct). Across the 27 CV settings, requiring the last state improved accuracy for six, tied for 17 and reduced it for four, with zero technical failures. In the five seeded official plots, the last frame of `37MDS/o.wav` moved from state 3 to state 4. The four other paths were identical.
+
 ## Rehearse with held-out speakers
 
 ```sh
@@ -63,3 +115,25 @@ On a machine with run01 already present, reuse the model for prediction, or chan
 ## Occupancy-warning run
 
 The training-only run in `experiments/bt3/occupancy_warning/cv` produced five valid folds for all 27 settings. Four previously failed folds recovered; all 131 previously valid folds reproduced their prediction rows. The winner remained D26/S4/M1 at 132/140 (94.29%). For D39/S5/M3 fold 4, all 125 class scores were finite. The model recognized 23/25 vowels, including four of five /o/ recordings, and never predicted /o/ for another vowel.
+
+## Five test-set Viterbi paths
+
+After running official prediction, sample five recordings and plot the winning class model's Viterbi states alongside the waveform. Use a fresh output directory. The plotter checks each recomputed label and score against the saved prediction. Seed 42 repeats the same five IDs.
+
+```sh
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" \
+  --manifest preflight/manifests/test_vowels_integrity.csv \
+  --predictions "$run/test_predictions/predictions.csv" \
+  --seed 42 --output "$run/viterbi_test5"
+```
+
+The output includes the five-panel overview, individual PNGs, selection.json and a frame-level states.csv. Blue shading marks the detected speech crop. State numbers index the winning model’s hidden states; the model can finish before visiting the last state.
+
+## Middle-third comparison
+
+```sh
+"$p" scripts/bt3_crop_comparison.py --full-cv "$run/cv" \
+  --output experiments/bt3/middle_third_cv
+```
+
+This is a training-only matched comparison. The model receives central-third frames in order, using the same full-context MFCC and delta calculation. Each setting is retrained on the same folds as the full-crop run. summary.csv reports paired counts and technical failures; paired.csv contains each held-out prediction. The exam predictor continues to use the full-crop model.
