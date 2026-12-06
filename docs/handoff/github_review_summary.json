@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-12-06",
+  "remote_commit": "8d2f3e0a27b0065e40bf34b954587611184a72f4",
+  "remote_verified_via": "GitHub connector branches/main",
+  "inventory_counts": {
+    "ON_GITHUB_SAME": 5093,
+    "LOCAL_DIFFERS": 4,
+    "LOCAL_ONLY": 83
+  },
+  "registry_references": 106,
+  "registry_missing_local": [],
+  "registry_missing_remote": []
+}

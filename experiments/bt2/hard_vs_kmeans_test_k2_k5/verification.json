@@ -1,0 +1,92 @@
+{
+  "scope": "user-requested official test comparison",
+  "train_files": 140,
+  "test_files": 70,
+  "train_speakers": 28,
+  "test_speakers": 14,
+  "speaker_overlap": [],
+  "content_overlap": [],
+  "fit_on_test": false,
+  "recomputed_saved_predictions": 350,
+  "models": [
+    {
+      "method": "kmeans_K2",
+      "action": "reused_all_train_model",
+      "path": "models/vowels/baseline_mfcc_2.pkl",
+      "sha256": "2a7821612653e6d978d88b339278161c04e4e14947259a4bfe74daaa8c498a34"
+    },
+    {
+      "method": "hard_K2",
+      "action": "reused_all_train_model",
+      "path": "models/vowels/mfcc_suppress_c0.pkl",
+      "sha256": "5487ea9524e8e409ae965ce23d3a7a4d62ec9cd10704410dd85b612a87baee90"
+    },
+    {
+      "method": "kmeans_K3",
+      "action": "reused_all_train_model",
+      "path": "models/vowels/baseline_mfcc_3.pkl",
+      "sha256": "e27572c1330f74030549c859dea5a37d18dc9dd7f5f35bac0a9020d3145fc370"
+    },
+    {
+      "method": "hard_K3",
+      "action": "new_all_train_fit",
+      "path": "experiments/bt2/hard_vs_kmeans_test_k2_k5/models/hard_K3.pkl",
+      "sha256": "a75c45717b61d4c78c2344dfaaa0cc3286a1232fd60fdce691fdf094b1882d8b"
+    },
+    {
+      "method": "kmeans_K4",
+      "action": "reused_all_train_model",
+      "path": "models/vowels/baseline_mfcc_4.pkl",
+      "sha256": "92360b8644ffb8547740b5381d95739f789fd3a793403b2c11ef7c06404830c8"
+    },
+    {
+      "method": "hard_K4",
+      "action": "new_all_train_fit",
+      "path": "experiments/bt2/hard_vs_kmeans_test_k2_k5/models/hard_K4.pkl",
+      "sha256": "b80feb198bde034f3ddc619a1d224d62c027a3b9f622d02358fd00177252e833"
+    },
+    {
+      "method": "kmeans_K5",
+      "action": "reused_all_train_model",
+      "path": "models/vowels/baseline_mfcc_5.pkl",
+      "sha256": "0ed806aab333da5e242f1de4058c2ab2b1fa77ad413b988a81a1c5cda9d82972"
+    },
+    {
+      "method": "hard_K5",
+      "action": "new_all_train_fit",
+      "path": "experiments/bt2/hard_vs_kmeans_test_k2_k5/models/hard_K5.pkl",
+      "sha256": "05bc1584323e2f8657297e30291fde7f3709af56e7a3d63b3839039b33c90191"
+    }
+  ],
+  "train_manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "test_manifest_sha256": "ecc76398083707ac5bf040c4f4611857917ff85629f3b602ba35882c107fc974",
+  "runner_sha256": "2ab9429bfac2d490992554a55de07938ab175a7709c0833277f2b6ecac5c35cd",
+  "frontend_spec": {
+    "frame_ms": 30,
+    "hop_ms": 10,
+    "window": "hamming",
+    "remove_dc": true,
+    "bins": 48,
+    "smoothing_sigma": 3.0,
+    "prominence_fraction": 0.08,
+    "minimum_peak_count": 0.5,
+    "peak_distance_bins": 4,
+    "weight": 1.0,
+    "minimum_speech_ms": 60,
+    "padding_ms": 20,
+    "energy_scale": "log10_db",
+    "fallback": "otsu_then_full_span_flagged",
+    "centroid": "rfft_magnitude_Hz"
+  },
+  "hard_config": {
+    "family": "mfcc",
+    "frontend": "H1",
+    "region": "middle",
+    "k": 2,
+    "standardize": true,
+    "framewise": true,
+    "suppress_c0": true
+  },
+  "default_changed": false,
+  "note": "Single fixed K grid; observed test results are descriptive, not untouched validation."
+}

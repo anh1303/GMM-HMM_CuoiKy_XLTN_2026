@@ -3,6 +3,10 @@
 .AppleDouble
 .LSOverride
 
+# Office lock files and temporary document previews
+~$*
+/docs/*_preview.pdf
+
 # Python
 __pycache__/
 *.py[cod]
@@ -41,6 +45,14 @@ ENV/
 !/scripts/README.md
 !/scripts/train_vowels.py
 !/scripts/evaluate_vowels.py
+!/scripts/plot_hmm_states.py
+!/scripts/bt3_c0_comparison.py
+!/scripts/bt3_crop_comparison.py
+# Sources needed to review the saved BT2 research and Train evaluation
+!/scripts/bt2_targeted_refinement.py
+!/scripts/bt2_compare_k.py
+!/scripts/bt2_compare_k_test.py
+!/scripts/evaluate_training_vowels.py
 /src/xltn/cli.py
 /experiments/bt1_bt2/final/boundary/policy_pilot/calibration_source.py
 /reports/
@@ -54,6 +66,8 @@ ENV/
 !/experiments/bt2/
 /experiments/bt2/*
 !/experiments/bt2/targeted_refinement/
+!/experiments/bt2/hard_vs_kmeans_k2_k5/
+!/experiments/bt2/hard_vs_kmeans_test_k2_k5/
 !/experiments/bt4/
 /experiments/bt4/*
 !/experiments/bt4/cv_verified/

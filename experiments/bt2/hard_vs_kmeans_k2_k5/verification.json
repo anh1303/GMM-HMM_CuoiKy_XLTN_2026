@@ -1,0 +1,336 @@
+{
+  "recomputed_saved_predictions": 1120,
+  "native_hard_parity": 560,
+  "official_test_audio_reads": 0,
+  "train_files": 140,
+  "train_speakers": 28,
+  "manifest_sha256": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+  "folds_sha256": "0f6b31990cfb79bda856322e68f7a26305a7a3ec46816a848bb0b5b99f0c4ccb",
+  "runner_sha256": "eb3b5ac887e8c6efe905f54bf249177fe983834fddd6f66555f71552fe63694d",
+  "model_events": [
+    {
+      "k": 2,
+      "policy": "raw",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold0.pkl",
+      "sha256": "1a9dbe1ee3e5c3830ddfd88f36d26940605ce0fd9b4b9e480d99cd821e62e852"
+    },
+    {
+      "k": 2,
+      "policy": "raw",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold1.pkl",
+      "sha256": "8f7fbbe46501f9ebfd22e32af7e823da5091a6943a8314e80ce23022ec65002f"
+    },
+    {
+      "k": 2,
+      "policy": "raw",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold2.pkl",
+      "sha256": "a5e78babe1c651749d14c6583f273c78e09ef34d89058f97bcd9a4496466d238"
+    },
+    {
+      "k": 2,
+      "policy": "raw",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold3.pkl",
+      "sha256": "2f20626fefc88b2370209b16d8599f2ff4288a0c87e434e1f4d46f85222e886d"
+    },
+    {
+      "k": 2,
+      "policy": "raw",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_2/fold4.pkl",
+      "sha256": "3ac8eba358a1b4bed916018b3de361c1dd5f27b55cc9035ac8779b9a938ed8a1"
+    },
+    {
+      "k": 2,
+      "policy": "c0",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K2/fold0.pkl",
+      "sha256": "78aa2729101896fd95afea57f1b90a844e589bc9f6ee8296767859918cf8b43b"
+    },
+    {
+      "k": 2,
+      "policy": "c0",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K2/fold1.pkl",
+      "sha256": "73a4333cf2805c1e65a069186952108be1c9c792fe788b4d7d3870c1d3d76f55"
+    },
+    {
+      "k": 2,
+      "policy": "c0",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K2/fold2.pkl",
+      "sha256": "4bfc25cdbab2c2846993fc255ff0522059b9e6bbdb02f4c8235efe03219c1321"
+    },
+    {
+      "k": 2,
+      "policy": "c0",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K2/fold3.pkl",
+      "sha256": "c4a326482d7aff7f2880ba60b22e11084e41256c3a22eb01d753dbc7cdd6334b"
+    },
+    {
+      "k": 2,
+      "policy": "c0",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K2/fold4.pkl",
+      "sha256": "bf7bb8a5536e380fb1e6e1911395ea4c5401c3145c01c83d5ff5e7663d0efeb5"
+    },
+    {
+      "k": 3,
+      "policy": "raw",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold0.pkl",
+      "sha256": "3946f19d02341b50f047e026e4b2e5ddf8530fa8c1e4b7f997c9ae606049532e"
+    },
+    {
+      "k": 3,
+      "policy": "raw",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold1.pkl",
+      "sha256": "8df278f240e8195055c1ebb7bf28eac89110efe4dcfbd5a74eb1a254e0770566"
+    },
+    {
+      "k": 3,
+      "policy": "raw",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold2.pkl",
+      "sha256": "3c1baa5b655f248e02ea6cd9b61210ccd84dde635b664b66537f6533205edfd4"
+    },
+    {
+      "k": 3,
+      "policy": "raw",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold3.pkl",
+      "sha256": "f3b906a6cc77616be2f877f2edfb026e0ca42bf0eec3ccc06baf57f8b44550b1"
+    },
+    {
+      "k": 3,
+      "policy": "raw",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_3/fold4.pkl",
+      "sha256": "66b8df67f5a2baed0c7787c8faf02b5b748e04d7dbe430b477ab47cd28e4ab0b"
+    },
+    {
+      "k": 3,
+      "policy": "c0",
+      "fold": 0,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K3/fold0.pkl",
+      "sha256": "37eda3d92361782d5d8fa23fa6d4d199a1ec830323fbf771a01b6c20a7cd4c60"
+    },
+    {
+      "k": 3,
+      "policy": "c0",
+      "fold": 1,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K3/fold1.pkl",
+      "sha256": "f1e2ffd3fe6edbb865b9cebb12445b38e833072b4cae4bb01b760dc5b4c56445"
+    },
+    {
+      "k": 3,
+      "policy": "c0",
+      "fold": 2,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K3/fold2.pkl",
+      "sha256": "826d870add15eca7e3166636786092643ab6ea2a9af61722de37c6bd9c155639"
+    },
+    {
+      "k": 3,
+      "policy": "c0",
+      "fold": 3,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K3/fold3.pkl",
+      "sha256": "a5808c44fa42dcdac20ab807275bfb5bfc45aee63c62d911eb0283acb746a6c1"
+    },
+    {
+      "k": 3,
+      "policy": "c0",
+      "fold": 4,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K3/fold4.pkl",
+      "sha256": "93efc318ed2248546baa99875b03a3a2a6d81a973229f340f0f6177212855f4a"
+    },
+    {
+      "k": 4,
+      "policy": "raw",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold0.pkl",
+      "sha256": "a6b5964c275fb7c4b7e58bc024add7b8b8b3da51ea99a8e5a87cd23c907fe169"
+    },
+    {
+      "k": 4,
+      "policy": "raw",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold1.pkl",
+      "sha256": "0f99dcfd0e081d638581850f052ddc174ca1b0ade99a39960c65ca7f9a5e9182"
+    },
+    {
+      "k": 4,
+      "policy": "raw",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold2.pkl",
+      "sha256": "46bf09cc79d242c96561a523cdee72d2beb5d75c1b2ee150b8f133dfafce6666"
+    },
+    {
+      "k": 4,
+      "policy": "raw",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold3.pkl",
+      "sha256": "2f223fe2fd57884b0b035ee474c12ce8348a285e10ef4554a0205d9fd4f28586"
+    },
+    {
+      "k": 4,
+      "policy": "raw",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_4/fold4.pkl",
+      "sha256": "f3a517168e0746d04bf66a31d1552925a2f1b62f603b77605656d83bb9ae7ab5"
+    },
+    {
+      "k": 4,
+      "policy": "c0",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K4/fold0.pkl",
+      "sha256": "d4c4358e566bfb3abf8263ef1129a80683ed37b948e83400a3f13f6e2d61bf92"
+    },
+    {
+      "k": 4,
+      "policy": "c0",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K4/fold1.pkl",
+      "sha256": "cbcf6b455aeaddb024f36215ef70ceebeec1ab8ac8705cd66dc6497d9986e6c4"
+    },
+    {
+      "k": 4,
+      "policy": "c0",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K4/fold2.pkl",
+      "sha256": "6b43e98907b6c134cc2a7cf6ae38f2d04667391239d21e031aba406e1ef5f318"
+    },
+    {
+      "k": 4,
+      "policy": "c0",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K4/fold3.pkl",
+      "sha256": "dd7ee9331c668a9d5988cc2f14007e9ce6546749acd3cfee346b529541e4deb7"
+    },
+    {
+      "k": 4,
+      "policy": "c0",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt2/targeted_refinement/models/c0_K4/fold4.pkl",
+      "sha256": "d9332499e10111b64607748e6b12c2f6815a622d9965a473a5b698a2ee0406ae"
+    },
+    {
+      "k": 5,
+      "policy": "raw",
+      "fold": 0,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold0.pkl",
+      "sha256": "a927c57dba93e12667e2d8df384263f90c6c1d7b2842108f9423c1f7491dd095"
+    },
+    {
+      "k": 5,
+      "policy": "raw",
+      "fold": 1,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold1.pkl",
+      "sha256": "38bf0c3e2c7c4e8c400b3f818ae283757e641370f7fba38df7ae9e8bcdf8841c"
+    },
+    {
+      "k": 5,
+      "policy": "raw",
+      "fold": 2,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold2.pkl",
+      "sha256": "83ba23222752042acca6d794d638b847b4eee7e009c4dcfa319b26378f9350dc"
+    },
+    {
+      "k": 5,
+      "policy": "raw",
+      "fold": 3,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold3.pkl",
+      "sha256": "d466e47cff1c9e9371b9d9903a75c7089cfddea59739a42f7fb2c02db31db09c"
+    },
+    {
+      "k": 5,
+      "policy": "raw",
+      "fold": 4,
+      "action": "reused",
+      "model": "experiments/bt1_bt2/final/oof/baseline_mfcc_5/fold4.pkl",
+      "sha256": "f7f6cf92ea739d68f210517d4d90375ffac2f5020acdf0d6fccc5cb95e1d0cfe"
+    },
+    {
+      "k": 5,
+      "policy": "c0",
+      "fold": 0,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K5/fold0.pkl",
+      "sha256": "d18a8de4dffe028997b45e164f1605d65e2818d5eed892a69e66f1209152e091"
+    },
+    {
+      "k": 5,
+      "policy": "c0",
+      "fold": 1,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K5/fold1.pkl",
+      "sha256": "aff26065c98f1405c4152928872bc9b2a2f95dd31add1bc9ff453a5569482f6e"
+    },
+    {
+      "k": 5,
+      "policy": "c0",
+      "fold": 2,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K5/fold2.pkl",
+      "sha256": "11832df5c6e6968b34b9036a7e90f4bea893d7bab0cb8910e58cd8f8a98687d4"
+    },
+    {
+      "k": 5,
+      "policy": "c0",
+      "fold": 3,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K5/fold3.pkl",
+      "sha256": "d05746054de8a76a2abf664ead5f8b2bb9bcd8031aa8ba10b014e45c2ee4fb8c"
+    },
+    {
+      "k": 5,
+      "policy": "c0",
+      "fold": 4,
+      "action": "new_train_only_fit",
+      "model": "experiments/bt2/hard_vs_kmeans_k2_k5/models/c0_K5/fold4.pkl",
+      "sha256": "ee30f8acd418742332f6ac7de04a2e443c97c8315d7925d6318c679f070f6936"
+    }
+  ],
+  "hard_definition": "StandardScaler -> zero c0 -> KMeans -> mean framewise nearest-centroid squared distance",
+  "kmeans_definition": "raw MFCC -> KMeans -> nearest centroid to utterance mean",
+  "matched_mean_definition": "same Hard scaler/c0/centroids; nearest centroid to utterance mean",
+  "note": "Development OOF only; existing fold-local boundary calibration; seed42 n_init10; no default changes"
+}

@@ -1,5 +1,7 @@
 # Bài tập cuối kỳ Xử lý tiếng nói
 
+Tiến độ nghiệm thu, vấn đề còn mở và danh mục bàn giao external review: [REVIEW_README.md](REVIEW_README.md).
+
 Nhận dạng năm nguyên âm **/a/, /e/, /i/, /o/, /u/** từ các file WAV, với tập huấn luyện và kiểm thử gồm những người nói khác nhau.
 
 - **BT1:** trích xuất phổ FFT, lấy trung bình để tạo vector đại diện cho từng nguyên âm và so khớp bằng khoảng cách Euclidean. Khảo sát NFFT = 512, 1024, 2048; so sánh thêm phương án chuẩn hóa L2.
@@ -133,6 +135,8 @@ PYTHONPATH=src python scripts/evaluate_vowels.py --authorized-official --split-c
 Lệnh này mặc định dùng lại kết quả tương thích đã có. Chỉ thêm `--rerun` khi muốn tính lại dự đoán toàn tập. Xem thêm tại [scripts/README.md](scripts/README.md).
 
 ## Thư mục chính
+
+Xem [cấu trúc BT1–BT2 và hướng dẫn bảo trì](configs/vowels/README.md) để xác định nơi sửa mã, cấu hình và các kết quả cần giữ.
 
 | Thư mục | Nội dung |
 |---|---|

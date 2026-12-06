@@ -1,0 +1,9 @@
+k,baseline,hard_gained,hard_lost
+2,kmeans,22,5
+2,matched_mean,0,1
+3,kmeans,25,8
+3,matched_mean,0,0
+4,kmeans,24,8
+4,matched_mean,2,0
+5,kmeans,17,10
+5,matched_mean,4,2
