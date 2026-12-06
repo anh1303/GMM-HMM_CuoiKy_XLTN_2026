@@ -2,6 +2,8 @@
 
 Tiến độ nghiệm thu, vấn đề còn mở và danh mục bàn giao external review: [REVIEW_README.md](REVIEW_README.md).
 
+Split nguyên âm **140 file Train / 70 file Test** đã được giảng viên xác nhận đúng.
+
 Nhận dạng năm nguyên âm **/a/, /e/, /i/, /o/, /u/** từ các file WAV, với tập huấn luyện và kiểm thử gồm những người nói khác nhau.
 
 - **BT1:** trích xuất phổ FFT, lấy trung bình để tạo vector đại diện cho từng nguyên âm và so khớp bằng khoảng cách Euclidean. Khảo sát NFFT = 512, 1024, 2048; so sánh thêm phương án chuẩn hóa L2.

@@ -1,13 +1,15 @@
 # Tiến độ và bàn giao review bốn bài tập
 
+**Xác nhận dữ liệu ngày 06/12/2026:** giảng viên đã xác nhận split nguyên âm hiện tại **140 Train / 70 Test là đúng**. Đây không phải sai lệch cần xử lý hay điều kiện chờ nghiệm thu. Đề gốc vẫn được giữ nguyên văn 105/105; số liệu kết quả báo cáo dùng split thực tế đã xác nhận.
+
 Cập nhật ngày **06/12/2026**. Đây là tài liệu kiểm tra nội bộ; template và giới hạn báo cáo nộp cuối được xử lý riêng. Trạng thái dưới đây dựa trên source, artifact đang có và các kiểm tra đã thực hiện trong phiên review, không thay cho nghiệm thu của giảng viên.
 
 ## Bài nào có thể nghiệm thu
 
 | Bài | Trạng thái hiện tại | Bằng chứng và kết quả | Điều kiện hoặc việc còn lại |
 |---|---|---|---|
-| **BT1** | **Có thể đưa vào nghiệm thu kỹ thuật** cho pipeline và kết quả hiện có | Đủ FFT512/1024/2048, mẫu năm lớp, dự đoán từng file, Train/Test, confusion; FFT thô 56/70 (80,00%), FFT512+L2 61/70 (87,14%) Test | Công khai split thực tế 140 Train/70 Test khác 105/105 trong đề; duyệt highlight/đọc hình và hồ sơ nộp cuối |
-| **BT2** | **Có thể đưa vào nghiệm thu kỹ thuật** cho phần cơ bản và K-means theo đề | MFCC13 K1–K5, model và số liệu; K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) | Hard K2 không tốt hơn K4 trên Test; giữ hai scope riêng. Không cần mở thêm nghiên cứu chỉ để săn điểm. Ghi rõ split 140/70 |
+| **BT1** | **Có thể đưa vào nghiệm thu kỹ thuật** cho pipeline và kết quả hiện có | Đủ FFT512/1024/2048, mẫu năm lớp, dự đoán từng file, Train/Test, confusion; FFT thô 56/70 (80,00%), FFT512+L2 61/70 (87,14%) Test | Split 140/70 đã được giảng viên xác nhận; còn duyệt highlight/đọc hình và hồ sơ nộp cuối |
+| **BT2** | **Có thể đưa vào nghiệm thu kỹ thuật** cho phần cơ bản và K-means theo đề | MFCC13 K1–K5, model và số liệu; K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) | Hard K2 không tốt hơn K4 trên Test; giữ hai scope riêng. Không cần mở thêm nghiên cứu chỉ để săn điểm. Split 140/70 đã được giảng viên xác nhận |
 | **BT3** | **Chưa thể nghiệm thu kết quả thực nghiệm** | Có source grid 27 cấu hình, refit, predict, EM, confusion, Viterbi; tests qua | Thiếu model, bảng CV, selection, EM, predictions và hình Test trong checkout/remote. Không xác nhận các accuracy trong README khi chưa có artifact |
 | **BT4** | **Có thể nghiệm thu phần triển khai và bằng chứng CV/Train có điều kiện**; chưa nghiệm thu trọn bài | Đủ 20×52=1.040 Train, MFCC39, grid 18 cấu hình, model 52 lớp; CV S8/M3 807/1.040 (77,60%), Train 1.038/1.040 (99,81%) | Xử lý plotter dùng chung, môi trường checkpoint và README; Test thi chờ GV cung cấp. Không gọi Train accuracy là Test accuracy |
 
