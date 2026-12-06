@@ -18,14 +18,14 @@ def fit(selection, output):
     center_c0 = selected["inputs"].get("center_c0", False)
     if selected.get("final_state") and selected.get("decoder_sha256") != decoder_signature():
         raise ValueError("Final-state decoder differs from the one used for selection")
-    if not winner or winner["valid_folds"] != 5 or selected["inputs"] != provenance(center_c0):
+    if not winner or winner["valid_folds"] != 5 or selected["inputs"] != provenance(center_c0, selected["inputs"].get("vtlp", False)):
         raise ValueError("Selection requires five valid folds and matching training inputs")
     path = task_path(output, "models")
     if path.suffix != ".pkl" or path.exists():
         raise ValueError("Choose a fresh .pkl model path")
     diagnostics = Path("experiments/bt3") / path.relative_to(Path("models/bt3").resolve()).with_suffix("") / "fit"
     diagnostics.mkdir(parents=True, exist_ok=False)
-    dsp = dsp_config(center_c0)
+    dsp = dsp_config(center_c0, selected["inputs"].get("vtlp", False))
     rows, features = training_data(dsp)
     settings = tuple(winner[k] for k in ("dimension", "states", "mixtures"))
     model, histories = train(rows, features, settings, dsp)

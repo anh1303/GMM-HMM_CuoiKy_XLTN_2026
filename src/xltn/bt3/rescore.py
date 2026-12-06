@@ -21,13 +21,13 @@ def run(source, output):
     guard = read_json(source / "provenance.json")
     original = guard["inputs"]
     center_c0 = original.get("center_c0", False)
-    inputs = cv.provenance(center_c0)
+    inputs = cv.provenance(center_c0, original.get("vtlp", False))
     if original != inputs:
         raise ValueError("Source CV must match training inputs and feature implementation")
     grid = guard["grid"]
     if grid != read_json("configs/bt3/grid.json"):
         raise ValueError("Expected the complete BT3 model-selection grid")
-    dsp = cv.dsp_config(center_c0)
+    dsp = cv.dsp_config(center_c0, original.get("vtlp", False))
     rows, features = cv.training_data(dsp)
     folds = load_folds(cv.FOLDS, rows)
     out = cv.task_path(output, "experiments")

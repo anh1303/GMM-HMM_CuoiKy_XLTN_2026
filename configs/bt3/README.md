@@ -137,3 +137,25 @@ The output includes the five-panel overview, individual PNGs, selection.json and
 ```
 
 This is a training-only matched comparison. The model receives central-third frames in order, using the same full-context MFCC and delta calculation. Each setting is retrained on the same folds as the full-crop run. summary.csv reports paired counts and technical failures; paired.csv contains each held-out prediction. The exam predictor continues to use the full-crop model.
+
+## Training with vocal tract length perturbation
+
+Use `--vtlp` to add two separately aligned training sequences per original recording. Before mel filtering, linearly interpolate each frame's power spectrum on a warped frequency axis. Frequencies up to the pivot move by the factor 0.95 or 1.05. The upper interval connects the warped pivot to Nyquist, where the warp returns to the identity. The pivot is the smaller of 90% of Nyquist and that frequency divided by the warp factor. MFCCs and derivatives are recomputed for each view. Frame times and D0 boundaries are shared.
+
+The feature cache may hold all training-manifest views, but each fold selects views only for its training speakers. The fold scaler fits those frames, and each vowel HMM receives three independent sequences per source recording. Validation and prediction use the original sequence once. The all-training refit uses 420 sequences from 140 distinct recordings. These extra views represent simulated variation of the existing speakers.
+
+Run from the repository root with the environment defined above. The following experiment keeps C0 centering and selects the winner under the final-state decoder. The ordinary-scoring grid is also available in `cv/summary.csv`. Select fresh run and model paths when repeating a completed experiment.
+
+```sh
+run=experiments/bt3/c0_vtlp
+model=models/bt3/c0_vtlp_final.pkl
+manifest=preflight/manifests/test_vowels_integrity.csv
+"$p" -m xltn.bt3.cli cv --vtlp --center-c0 --jobs 5 --config configs/bt3/grid.json --output "$run/cv"
+"$p" -m xltn.bt3.cli rescore --source-cv "$run/cv" --output "$run/final_cv"
+"$p" -m xltn.bt3.cli fit --selection "$run/final_cv/selection.json" --output "$model"
+"$p" -m xltn.bt3.cli predict --model "$model" --manifest "$manifest" --allow-official-test --output "$run/test_predictions"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/test_predictions/predictions.csv" --output "$run/test_evaluation"
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" --manifest "$manifest" --predictions "$run/test_predictions/predictions.csv" --seed 42 --output "$run/viterbi_test5"
+```
+
+On 6 December 2026, final-state CV selected 26 features, five states and one Gaussian with VTLP (134/140). Without VTLP the five-state setting scored 132/140, and the selected four-state model scored 133/140. The two selected models each recognized 65/70 on the previously examined official test set. VTLP corrected two /a/ recordings and introduced one /i/ and one /o/ error.
