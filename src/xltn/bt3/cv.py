@@ -23,24 +23,30 @@ def task_path(path, base):
     return path
 
 
-def dsp_config(center_c0=False):
+def dsp_config(center_c0=False, vtlp=False):
     dsp = read_json(DSP)
     if center_c0:
         dsp["mfcc"]["center_c0"] = True
+    if vtlp:
+        dsp["training_warps"] = [0.95, 1.05]
     return dsp
 
 
-def provenance(center_c0=False):
+def provenance(center_c0=False, vtlp=False):
     core = Path(__file__).resolve().parents[1]
     sources = [*core.glob("*.py"), Path(__file__), core / "bt3/model.py"]
     return dict(train=sha256(TRAIN), folds=sha256(FOLDS), dsp=sha256(DSP),
                 code={str(p.relative_to(core)): sha256(p) for p in sources},
-                environment=environment(), **({"center_c0": True} if center_c0 else {}))
+                environment=environment(), **({"vtlp": True} if vtlp else {}), **({"center_c0": True} if center_c0 else {}))
 
 
 def training_data(dsp):
     rows = read_manifest(TRAIN, Path.cwd())
-    return rows, {r["file_id"]: sequence(r["relative_path"], dsp) for r in rows}
+    features = {r["file_id"]: sequence(r["relative_path"], dsp) for r in rows}
+    for factor in dsp.get("training_warps", []):
+        for row in rows:
+            features[row["file_id"], factor] = sequence(row["relative_path"], dsp, warp_factor=factor)
+    return rows, features
 
 
 def checkpoint(folder, fold, train_rows, validation, features, setting, dsp):
@@ -71,7 +77,7 @@ def checkpoint(folder, fold, train_rows, validation, features, setting, dsp):
         stage.rename(folder)
 
 
-def run(config, output, *, center_c0=False):
+def run(config, output, *, center_c0=False, vtlp=False, jobs=1):
     out = task_path(output, "experiments")
     out.mkdir(parents=True, exist_ok=True)
     with (out / ".lock").open("a") as lock:
@@ -80,14 +86,14 @@ def run(config, output, *, center_c0=False):
         expected = {"dimensions": [13, 26, 39], "states": [3, 4, 5], "mixtures": [1, 2, 3]}
         if grid != expected:
             raise ValueError("BT3 requires the fixed 27-setting grid")
-        guard = dict(grid=grid, inputs=provenance(center_c0))
+        guard = dict(grid=grid, inputs=provenance(center_c0, vtlp))
         guard_path = out / "provenance.json"
         if guard_path.exists() and guard != read_json(guard_path):
             raise ValueError("Inputs or implementation changed. Use a fresh run path.")
         if not guard_path.exists():
             write_json(guard_path.with_suffix(".tmp"), guard)
             guard_path.with_suffix(".tmp").replace(guard_path)
-        dsp = dsp_config(center_c0)
+        dsp = dsp_config(center_c0, vtlp)
         rows, features = training_data(dsp)
         folds = load_folds(FOLDS, rows)
         summaries = []
@@ -95,10 +101,12 @@ def run(config, output, *, center_c0=False):
             d, s, m = setting
             folder = out / f"D{d}_S{s}_M{m}"
             records, valid_folds, seconds = [], 0, 0.
+            from joblib import Parallel, delayed
+            Parallel(n_jobs=jobs)(delayed(checkpoint)(
+                folder / f"fold{fold}", fold, *fold_records(rows, folds, fold), features, setting, dsp
+            ) for fold in range(5))
             for fold in range(5):
-                tr, va = fold_records(rows, folds, fold)
                 dest = folder / f"fold{fold}"
-                checkpoint(dest, fold, tr, va, features, setting, dsp)
                 status = read_json(dest / "status.json")
                 valid_folds += int(status["valid"])
                 seconds += status["fit_seconds"]

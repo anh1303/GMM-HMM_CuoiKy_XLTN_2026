@@ -5,8 +5,20 @@ from .dsp import frames,magnitude_spectrum
 from .artifacts import digest,source_hash,write_json
 
 FEATURE_VERSION='phase01-fullcrop-grid-v1'
-def extract(x,config):
+def warp_power_spectrum(power, sample_rate, n_fft, factor):
+    """Map input frequencies to warped frequencies, fixing DC and Nyquist."""
+    if factor == 1.0:
+        return power
+    nyquist = sample_rate / 2
+    pivot = min(0.9 * nyquist, 0.9 * nyquist / factor)
+    frequencies = np.fft.rfftfreq(n_fft, 1 / sample_rate)
+    source = np.interp(frequencies, [0, factor * pivot, nyquist], [0, pivot, nyquist])
+    return np.stack([np.interp(source, frequencies, frame) for frame in power])
+
+
+def extract(x,config, *, warp_factor=1.0):
  sr=config['audio']['sample_rate'];f=config['framing'];p=config['mfcc'];x=np.asarray(x,dtype=np.float64);x=x-x.mean();emph=np.r_[x[0],x[1:]-p['preemphasis']*x[:-1]];a,starts=frames(emph,sr,f['frame_ms'],f['hop_ms'],pad_short=True);S=abs(np.fft.rfft(a*np.hamming(a.shape[1]),n=p['n_fft']))**2
+ S=warp_power_spectrum(S,sr,p['n_fft'],warp_factor)
  bank=librosa.filters.mel(sr=sr,n_fft=p['n_fft'],n_mels=p['n_mels'],fmin=p['fmin'],fmax=p['fmax'],htk=True,norm=None,dtype=np.float64);logmel=np.log(np.maximum(bank@S.T,p['log_floor']));static=librosa.feature.mfcc(S=logmel,n_mfcc=13,dct_type=2,norm='ortho',lifter=0).T
  d1=librosa.feature.delta(static.T,width=p['delta_width'],order=1,mode='nearest').T;d2=librosa.feature.delta(static.T,width=p['delta_width'],order=2,mode='nearest').T;full=np.c_[static,d1,d2]
  if p.get('center_c0', False):

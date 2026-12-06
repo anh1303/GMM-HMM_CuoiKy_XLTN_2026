@@ -11,6 +11,8 @@ def main():
     cross.add_argument("--output", required=True)
     cross.add_argument("--center-c0", action="store_true",
                        help="subtract each D0 crop's mean static C0 before fold scaling")
+    cross.add_argument("--vtlp", action="store_true", help="add training warps 0.95 and 1.05")
+    cross.add_argument("--jobs", type=int, default=1, help="number of parallel fold workers")
     res = commands.add_parser("rescore", help="repeat CV scoring with a required final state")
     res.add_argument("--source-cv", required=True)
     res.add_argument("--output", required=True)
@@ -30,7 +32,7 @@ def main():
     args = parser.parse_args()
     if args.command in ("cv", "rescore"):
         if args.command == "cv":
-            summaries, winner = cv.run(args.config, args.output, center_c0=args.center_c0)
+            summaries, winner = cv.run(args.config, args.output, center_c0=args.center_c0, vtlp=args.vtlp, jobs=args.jobs)
         else:
             summaries, winner = rescore.run(args.source_cv, args.output)
         report.grid_figures(args.output, summaries)

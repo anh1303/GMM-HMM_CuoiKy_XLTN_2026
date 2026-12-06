@@ -10,21 +10,28 @@ from xltn.segmentation import segment
 LABELS = ["a", "e", "i", "o", "u"]
 
 
-def sequence(path, dsp):
+def sequence(path, dsp, *, warp_factor=1.0):
     wave, _, _ = load_audio(path, target_sr=dsp["audio"]["sample_rate"])
     crop, _, _ = segment(wave, dsp, "D0", "vowels")
-    return extract(wave[crop.start:crop.end], dsp)[0]
+    return extract(wave[crop.start:crop.end], dsp, warp_factor=warp_factor)[0]
 
 
 def train(rows, features, settings, dsp):
     dimension, states, mixtures = settings
     ids = [row["file_id"] for row in rows]
-    scaler = StandardScaler().fit(np.vstack([features[key] for key in ids]))
+    # Each view is an independent sequence with its own HMM start state.
+    all_views = []
+    by_label = {label: [] for label in LABELS}
+    for row in rows:
+        key = row["file_id"]
+        views = [features[key], *(features[key, factor] for factor in dsp.get("training_warps", []))]
+        by_label[row["label_id"]].extend(views)
+        all_views.extend(views)
+    scaler = StandardScaler().fit(np.vstack(all_views))
     config = dsp["hmm_pilot"]
     models, history = {}, {}
     for label in LABELS:
-        sequences = [scaler.transform(features[row["file_id"]])[:, :dimension]
-                     for row in rows if row["label_id"] == label]
+        sequences = [scaler.transform(x)[:, :dimension] for x in by_label[label]]
         attempts = []
         for attempt in range(config["max_retries"] + 1):
             factor = config["retry_regularization_factor"] ** attempt
