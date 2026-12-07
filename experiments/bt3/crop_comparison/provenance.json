@@ -1,0 +1,54 @@
+{
+  "full_cv": "experiments/bt3/occupancy_warning/cv",
+  "grid": {
+    "dimensions": [
+      13,
+      26,
+      39
+    ],
+    "states": [
+      3,
+      4,
+      5
+    ],
+    "mixtures": [
+      1,
+      2,
+      3
+    ]
+  },
+  "inputs": {
+    "train": "031798ceb436e22dc5b03d368cb0d43a18a432322fc02ddac7ccda494b89841e",
+    "folds": "0f6b31990cfb79bda856322e68f7a26305a7a3ec46816a848bb0b5b99f0c4ccb",
+    "dsp": "a97a0e734649852558e7b6b8e7ffb11fabaa13298cff0d22e5a74a3cac8aaa37",
+    "code": {
+      "dsp.py": "2b38395b066e18b246862eb98a0eec4de4d6c78cc1e96afd44fb98bd81b26149",
+      "config.py": "5c8404b6579ae4b62479dcfd0cb909156610d8db47ab8f9c925de17601aac471",
+      "evaluation.py": "52ed3f437d486b2e3ea87c0a9738591d966cb49204899a00cc43625dbd4c6e29",
+      "__init__.py": "4cde3bb0bf9a1c3e0874dc04980513c3460fd76a41fe2549b2eb9a33bfebe516",
+      "acoustic.py": "acc7836c72c698dd0f8f9e8e8d8f2c6be0df3874b974b9677784979b788f5a8f",
+      "features.py": "769c9422d0839b8e1a95a63b3af36db4f5f6a3059e93de0b90d48daf26ba15c0",
+      "visualization.py": "17424931bae53203a0c982da5d4df9f98ffcab6b394011d2a9c0a25d01784fb5",
+      "cli.py": "3f280188d82ead31d0b0e1dd97620ecbe2d5ca7b15616ceecc3e17c2cc9208b7",
+      "artifacts.py": "fc889368108bfaa1cf630c3fe091f976a7042bb94f36bd07bd5217f83255e159",
+      "data.py": "6672c59f23d0d7935e7b6a133110a9e301c58d606b5dc0a870a3757a4854c506",
+      "segmentation.py": "f72ad678f417ec6a553d9f22259a09e9d7b9497f32fffe32b1fc2c48b09759b2",
+      "bt3/cv.py": "a0cc5ba441573d196f24436a0b4c5f0a2994c2d72965596a06832f356f525e4b",
+      "bt3/model.py": "3501fcf3f8dec921e5d4fa897ff9ad6797b30f4f9b3461ed138b50f4fb59bcfb"
+    },
+    "environment": {
+      "python": "3.11.9",
+      "platform": "macOS-15.6-arm64-arm-64bit",
+      "cpu_arch": "arm64",
+      "versions": {
+        "numpy": "2.4.4",
+        "scipy": "1.17.1",
+        "soundfile": "0.14.0",
+        "librosa": "0.11.0",
+        "scikit-learn": "1.8.0",
+        "hmmlearn": "0.3.3",
+        "matplotlib": "3.10.8"
+      }
+    }
+  }
+}
