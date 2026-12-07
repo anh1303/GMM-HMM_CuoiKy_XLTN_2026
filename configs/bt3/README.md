@@ -1,4 +1,85 @@
-# BT3 vowel recognition
+# BT3 · Hướng dẫn thi ngày 07/12/2026
+
+Mở [notebook tiếng Việt](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và chọn **Run All**. [Danh mục bằng chứng](EVIDENCE.md) dẫn tới bản bàn giao tạm thời **semi-tied 26/3/3**, bộ giải mã final-state, đúng 134/140 trên CV và 69/70 trên Test đã xem. CV ban đầu chọn 26/4/1.
+
+### Chuẩn bị từ thư mục gốc repository
+
+macOS/Linux, dùng Python 3.11:
+
+```sh
+python3.11 -m venv preflight/.venv
+. preflight/.venv/bin/activate
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+```
+
+Windows PowerShell, dùng Python 3.11:
+
+```powershell
+py -3.11 -m venv preflight/.venv
+$env:PATH = "$PWD\preflight\.venv\Scripts;$env:PATH"
+$env:PYTHONPATH = "src"
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:OMP_NUM_THREADS = "1"
+```
+
+Các lệnh sau dùng chung cho hai nền tảng. Trong VS Code/Jupyter chọn interpreter của preflight/.venv làm kernel. Thư viện số dùng đúng phiên bản đã ghi khi huấn luyện.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/verify_bt3_delivery.py
+```
+
+### Predict, evaluate và vẽ Viterbi từ checkpoint có sẵn
+
+Chạy từ gốc repo. Dùng tên mới thay cho rehearsal_01 mỗi lần chạy. Lệnh predict đọc manifest WAV, evaluate tính accuracy và vẽ confusion từ CSV vừa xuất. Plotter kiểm tra lại nhãn và điểm trước khi xuất hình và states.csv.
+
+```sh
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/predict
+python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/predict/predictions.csv --output experiments/bt3/rehearsal_01/evaluate
+python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/rehearsal_01/predict/predictions.csv --output experiments/bt3/rehearsal_01/viterbi
+```
+
+### CV · Tái lập từ Train khi cần huấn luyện
+
+Chọn đường dẫn đầu ra mới. Bước một tạo các checkpoint đường chéo theo fold, bước hai chấm với ràng buộc trạng thái cuối, bước ba ước lượng hiệp phương sai semi-tied trên phần Train của từng fold rồi xuất bảng accuracy và heatmap. Thư mục source phải chứa cả cv và final_cv. Thời lượng phụ thuộc máy.
+
+```sh
+python -m xltn.bt3.cli cv --center-c0 --vtlp --jobs 1 --config configs/bt3/grid.json --output experiments/bt3/rehearsal_01/diagonal/cv
+python -m xltn.bt3.cli rescore --source-cv experiments/bt3/rehearsal_01/diagonal/cv --output experiments/bt3/rehearsal_01/diagonal/final_cv
+python scripts/bt3_semi_tied.py --grid --jobs 1 --source experiments/bt3/rehearsal_01/diagonal --output experiments/bt3/rehearsal_01/semi_tied/cv
+```
+
+### Fit · Huấn luyện riêng cấu hình bàn giao
+
+Sao chép yêu cầu 26/3/3 sang thư mục riêng vì fit ghi chẩn đoán vào thư mục fit cùng cấp với config. Có thể chạy độc lập với CV. Lệnh tạo các đường EM trong lần refit, ghi objective semi-tied và tạo checkpoint mới.
+
+```sh
+python -c "from pathlib import Path; import shutil; p=Path('experiments/bt3/rehearsal_01/refit/config'); p.mkdir(parents=True); shutil.copyfile('experiments/bt3/semi_tied_full/additional/D26_S3_M3/config/requested.json', p/'requested.json')"
+python scripts/bt3_semi_tied.py --fit-selection experiments/bt3/rehearsal_01/refit/config/requested.json --output models/bt3/rehearsal_01_D26_S3_M3.pkl
+```
+
+### Vẽ lại heatmap và đường EM từ kết quả gốc
+
+```sh
+python -c "from pathlib import Path; import pandas as pd; from xltn.bt3.report import grid_figures; out=Path('experiments/bt3/rehearsal_01/grid_plots'); out.mkdir(parents=True); grid_figures(out,pd.read_csv('experiments/bt3/semi_tied_full/cv/summary.csv').to_dict('records'))"
+python -c "from pathlib import Path; from xltn.artifacts import read_json; from xltn.bt3.report import training_curves; out=Path('experiments/bt3/rehearsal_01/em_plots'); out.mkdir(parents=True); training_curves(out,read_json('experiments/bt3/semi_tied_full/additional/D26_S3_M3/fit/diagonal_history.json'))"
+```
+
+### Kiểm tra trước buổi thi trên Windows
+
+Mở PowerShell trong một checkout sạch, chạy phần chuẩn bị trên, rồi chạy:
+
+```powershell
+python -m xltn.bt3.cli --help
+python -m unittest discover -s tests/bt3 -v
+python scripts/verify_bt3_delivery.py
+```
+
+Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 69/70, lỗi duy nhất test_0016, cùng năm ID ở viterbi_test5/selection.json. Đến 07/12/2026 đã kiểm tra trên macOS; cần chạy các bước này trên Windows thật trước khi xác nhận môi trường thi.
+
+## Lịch sử thử nghiệm · 02–06/12/2026
+
+Các biến run/model bên dưới áp dụng riêng cho từng lần chạy. Bộ lệnh thi hiện hành nằm ở đầu trang.
 
 Run from the repository root on macOS or Linux using Python 3.11. CV uses a POSIX file lock to prevent two processes from writing to the same run. On a fresh clone:
 
@@ -159,3 +240,32 @@ manifest=preflight/manifests/test_vowels_integrity.csv
 ```
 
 On 6 December 2026, final-state CV selected 26 features, five states and one Gaussian with VTLP (134/140). Without VTLP the five-state setting scored 132/140, and the selected four-state model scored 133/140. The two selected models each recognized 65/70 on the previously examined official test set. VTLP corrected two /a/ recordings and introduced one /i/ and one /o/ error.
+
+## Shared covariance transform at 26/5/1
+
+Run from the repository root with the environment above and a fresh output path:
+
+```sh
+"$p" scripts/bt3_semi_tied.py --source experiments/bt3/c0_vtlp --output experiments/bt3/semi_tied_screen
+```
+
+Each fold starts with its saved diagonal models. Frozen soft state alignments for the training views provide state means, occupancies and scatter matrices. One shared maximum-likelihood linear transform and 25 diagonal variances are estimated by alternating updates, with at most 50 sweeps. Recognition uses the final-state forward score with the per-frame log-Jacobian. Paired predictions, confusion counts and fold transforms are saved. The screen scored 133/140 versus 134/140 for the diagonal models, so the experiment stopped before test evaluation.
+
+### Full semi-tied grid and official evaluation
+
+For multiple mixtures, adaptation uses each frame's state posterior times its conditional mixture probability. All five vowel models share one transform per setting and fold. Mixture weights, transitions and the original soft alignments stay fixed. The adapted covariances are stored in the scaled MFCC coordinates so the usual final-state prediction and plotting commands can read the bundle.
+
+Run from the repository root after the VTLP grid with the environment above. Use fresh output paths. Selection uses pooled held-out accuracy and the existing BT3 tie-break rules. Fit starts from diagonal HMMs trained on all 140 originals and their training warps, then estimates the shared transform on those same sequences.
+
+```sh
+run=experiments/bt3/semi_tied_full
+model=models/bt3/semi_tied_full.pkl
+manifest=preflight/manifests/test_vowels_integrity.csv
+"$p" scripts/bt3_semi_tied.py --grid --jobs 5 --output "$run/cv"
+"$p" scripts/bt3_semi_tied.py --fit-selection "$run/cv/selection.json" --output "$model"
+"$p" -m xltn.bt3.cli predict --model "$model" --manifest "$manifest" --allow-official-test --output "$run/test_predictions"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/test_predictions/predictions.csv" --output "$run/test_evaluation"
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" --manifest "$manifest" --predictions "$run/test_predictions/predictions.csv" --seed 42 --output "$run/viterbi_test5"
+```
+
+All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 134/140 on CV and 66/70 on the official set, with zero technical failures. Compared with the selected diagonal model, it corrected three test recordings and lost two.

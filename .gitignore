@@ -127,3 +127,27 @@ CONTRIBUTION_TRACKER.md
 htmlcov/
 
 /local_docs/
+
+# BT3 review package, chosen 7 December 2026
+!/scripts/bt3_semi_tied.py
+!/scripts/verify_bt3_delivery.py
+!/models/bt3/
+/models/bt3/*
+!/models/bt3/semi_tied_D26_S3_M3.pkl
+!/experiments/bt3/
+/experiments/bt3/*
+!/experiments/bt3/semi_tied_full/
+/experiments/bt3/semi_tied_full/*
+!/experiments/bt3/semi_tied_full/cv/
+!/experiments/bt3/semi_tied_full/additional/
+/experiments/bt3/semi_tied_full/additional/*
+!/experiments/bt3/semi_tied_full/additional/D26_S3_M3/
+!/experiments/bt3/crop_comparison/
+/experiments/bt3/crop_comparison/*
+!/experiments/bt3/crop_comparison/summary.csv
+!/experiments/bt3/crop_comparison/provenance.json
+!/experiments/bt3/c0_vtlp/
+/experiments/bt3/c0_vtlp/*
+!/experiments/bt3/c0_vtlp/cv/
+/experiments/bt3/c0_vtlp/cv/*
+!/experiments/bt3/c0_vtlp/cv/provenance.json

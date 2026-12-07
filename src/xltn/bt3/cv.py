@@ -1,5 +1,6 @@
 """Five speaker-separated folds. A completed fold is published by atomic rename."""
-import fcntl
+import os
+from contextlib import contextmanager
 import itertools
 import pickle
 import tempfile
@@ -77,11 +78,25 @@ def checkpoint(folder, fold, train_rows, validation, features, setting, dsp):
         stage.rename(folder)
 
 
+@contextmanager
+def run_lock(out):
+    """Hold an exclusive, nonblocking lock until the descriptor closes."""
+    with (out / ".lock").open("a+b") as lock:
+        lock.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            # Windows permits byte-range locks beyond the end of a file.
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
 def run(config, output, *, center_c0=False, vtlp=False, jobs=1):
     out = task_path(output, "experiments")
     out.mkdir(parents=True, exist_ok=True)
-    with (out / ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with run_lock(out):
         grid = read_json(config)
         expected = {"dimensions": [13, 26, 39], "states": [3, 4, 5], "mixtures": [1, 2, 3]}
         if grid != expected:

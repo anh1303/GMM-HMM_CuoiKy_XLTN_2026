@@ -1,5 +1,7 @@
 # Tiến độ và bàn giao review bốn bài tập
 
+**BT3 · 07/12/2026.** [Notebook thi](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/3/3](configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
+
 **Xác nhận dữ liệu ngày 06/12/2026:** giảng viên đã xác nhận split nguyên âm hiện tại **140 Train / 70 Test là đúng**. Đây không phải sai lệch cần xử lý hay điều kiện chờ nghiệm thu. Đề gốc vẫn được giữ nguyên văn 105/105; số liệu kết quả báo cáo dùng split thực tế đã xác nhận.
 
 Cập nhật ngày **06/12/2026**. Đây là tài liệu kiểm tra nội bộ; template và giới hạn báo cáo nộp cuối được xử lý riêng. Trạng thái dưới đây dựa trên source, artifact đang có và các kiểm tra đã thực hiện trong phiên review, không thay cho nghiệm thu của giảng viên.

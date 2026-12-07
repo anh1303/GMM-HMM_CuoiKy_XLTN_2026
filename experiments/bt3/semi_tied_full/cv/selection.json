@@ -1,0 +1,16 @@
+{
+  "winner": {
+    "dimension": 26,
+    "states": 4,
+    "mixtures": 1,
+    "correct": 134,
+    "valid_folds": 5,
+    "parameter_count": 1705,
+    "runtime_s": 1.434769542014692,
+    "accuracy": 0.9571428571428572,
+    "macro_f1": 0.9570936983435698,
+    "failure_rate": 0.0,
+    "failure_count": 0
+  },
+  "source": "experiments/bt3/c0_vtlp"
+}

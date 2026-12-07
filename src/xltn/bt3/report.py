@@ -14,6 +14,11 @@ from .model import LABELS
 
 
 def grid_figures(output, summaries):
+    eligible = [100 * row["accuracy"] for row in summaries if row["valid_folds"] == 5]
+    lower = np.floor(min(eligible)) if eligible else 0
+    upper = max(lower + 1, np.ceil(max(eligible))) if eligible else 100
+    palette = plt.get_cmap("viridis")
+    norm = plt.Normalize(lower, upper)
     for dimension in (13, 26, 39):
         values = np.full((3, 3), np.nan)
         fig, ax = plt.subplots()
@@ -25,8 +30,11 @@ def grid_figures(output, summaries):
             if row["valid_folds"] == 5:
                 values[i, j] = 100 * row["accuracy"]
                 label = f"{values[i, j]:.1f}"
-            ax.text(j, i, label, ha="center", va="center")
-        image = ax.imshow(values, cmap="Blues", vmin=0, vmax=100, alpha=0.6)
+            rgb = np.array(palette(norm(values[i, j]))[:3])
+            linear = np.where(rgb <= .04045, rgb / 12.92, ((rgb + .055) / 1.055) ** 2.4)
+            dark = np.isfinite(values[i, j]) and linear @ [.2126, .7152, .0722] < .179
+            ax.text(j, i, label, ha="center", va="center", color="white" if dark else "black")
+        image = ax.imshow(values, cmap=palette, norm=norm)
         ax.set(xticks=range(3), xticklabels=[1, 2, 3], yticks=range(3), yticklabels=[3, 4, 5],
                xlabel="Gaussian components per state", ylabel="Hidden states",
                title=f"Held-out speaker accuracy · {dimension} MFCC features")
