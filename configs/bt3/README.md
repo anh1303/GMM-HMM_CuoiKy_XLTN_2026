@@ -159,3 +159,32 @@ manifest=preflight/manifests/test_vowels_integrity.csv
 ```
 
 On 6 December 2026, final-state CV selected 26 features, five states and one Gaussian with VTLP (134/140). Without VTLP the five-state setting scored 132/140, and the selected four-state model scored 133/140. The two selected models each recognized 65/70 on the previously examined official test set. VTLP corrected two /a/ recordings and introduced one /i/ and one /o/ error.
+
+## Shared covariance transform at 26/5/1
+
+Run from the repository root with the environment above and a fresh output path:
+
+```sh
+"$p" scripts/bt3_semi_tied.py --source experiments/bt3/c0_vtlp --output experiments/bt3/semi_tied_screen
+```
+
+Each fold starts with its saved diagonal models. Frozen soft state alignments for the training views provide state means, occupancies and scatter matrices. One shared maximum-likelihood linear transform and 25 diagonal variances are estimated by alternating updates, with at most 50 sweeps. Recognition uses the final-state forward score with the per-frame log-Jacobian. Paired predictions, confusion counts and fold transforms are saved. The screen scored 133/140 versus 134/140 for the diagonal models, so the experiment stopped before test evaluation.
+
+### Full semi-tied grid and official evaluation
+
+For multiple mixtures, adaptation uses each frame's state posterior times its conditional mixture probability. All five vowel models share one transform per setting and fold. Mixture weights, transitions and the original soft alignments stay fixed. The adapted covariances are stored in the scaled MFCC coordinates so the usual final-state prediction and plotting commands can read the bundle.
+
+Run from the repository root after the VTLP grid with the environment above. Use fresh output paths. Selection uses pooled held-out accuracy and the existing BT3 tie-break rules. Fit starts from diagonal HMMs trained on all 140 originals and their training warps, then estimates the shared transform on those same sequences.
+
+```sh
+run=experiments/bt3/semi_tied_full
+model=models/bt3/semi_tied_full.pkl
+manifest=preflight/manifests/test_vowels_integrity.csv
+"$p" scripts/bt3_semi_tied.py --grid --jobs 5 --output "$run/cv"
+"$p" scripts/bt3_semi_tied.py --fit-selection "$run/cv/selection.json" --output "$model"
+"$p" -m xltn.bt3.cli predict --model "$model" --manifest "$manifest" --allow-official-test --output "$run/test_predictions"
+"$p" -m xltn.bt3.cli evaluate --predictions "$run/test_predictions/predictions.csv" --output "$run/test_evaluation"
+"$p" scripts/plot_hmm_states.py --task bt3 --model "$model" --manifest "$manifest" --predictions "$run/test_predictions/predictions.csv" --seed 42 --output "$run/viterbi_test5"
+```
+
+All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 134/140 on CV and 66/70 on the official set, with zero technical failures. Compared with the selected diagonal model, it corrected three test recordings and lost two.
