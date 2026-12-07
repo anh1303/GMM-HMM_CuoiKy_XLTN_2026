@@ -1,5 +1,7 @@
 # Handoff review BT3
 
+**BT3 · 07/12/2026.** [Notebook thi](../../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/3/3](../../../configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
+
 **Xác nhận dữ liệu ngày 06/12/2026:** giảng viên đã xác nhận split nguyên âm hiện tại **140 Train / 70 Test là đúng**. Đây không phải sai lệch cần xử lý hay điều kiện chờ nghiệm thu. Đề gốc vẫn được giữ nguyên văn 105/105; số liệu kết quả báo cáo dùng split thực tế đã xác nhận.
 
 Ngày review: 06/12/2026. Phạm vi: checkout hiện tại, mã BT3, decoder, CLI, test và yêu cầu đề thi. Không sửa thuật toán, không huấn luyện lại, không đánh giá lại toàn bộ Test. Các chỉnh sửa thử trong script Viterbi đã được hoàn tác theo yêu cầu người dùng.

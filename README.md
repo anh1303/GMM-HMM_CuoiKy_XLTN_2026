@@ -1,5 +1,7 @@
 # Bài tập cuối kỳ Xử lý tiếng nói
 
+**BT3 · 07/12/2026.** [Notebook thi](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/3/3](configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
+
 Tiến độ nghiệm thu, vấn đề còn mở và danh mục bàn giao external review: [REVIEW_README.md](REVIEW_README.md).
 
 Split nguyên âm **140 file Train / 70 file Test** đã được giảng viên xác nhận đúng.
