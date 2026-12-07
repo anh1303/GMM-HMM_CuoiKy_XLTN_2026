@@ -65,6 +65,18 @@ python -c "from pathlib import Path; import pandas as pd; from xltn.bt3.report i
 python -c "from pathlib import Path; from xltn.artifacts import read_json; from xltn.bt3.report import training_curves; out=Path('experiments/bt3/rehearsal_01/em_plots'); out.mkdir(parents=True); training_curves(out,read_json('experiments/bt3/semi_tied_full/additional/D26_S3_M3/fit/diagonal_history.json'))"
 ```
 
+### Kiểm tra trước buổi thi trên Windows
+
+Mở PowerShell trong một checkout sạch, chạy phần chuẩn bị trên, rồi chạy:
+
+```powershell
+python -m xltn.bt3.cli --help
+python -m unittest discover -s tests/bt3 -v
+python scripts/verify_bt3_delivery.py
+```
+
+Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 69/70, lỗi duy nhất test_0016, cùng năm ID ở viterbi_test5/selection.json. Đến 07/12/2026 đã kiểm tra trên macOS; cần chạy các bước này trên Windows thật trước khi xác nhận môi trường thi.
+
 ## Lịch sử thử nghiệm · 02–06/12/2026
 
 Các biến run/model bên dưới áp dụng riêng cho từng lần chạy. Bộ lệnh thi hiện hành nằm ở đầu trang.
