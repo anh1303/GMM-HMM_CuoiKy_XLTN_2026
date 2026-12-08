@@ -13,7 +13,7 @@
     "failure_rate": 0.0,
     "fold_accuracy_sample_sd": 0.044272555512389795,
     "parameter_count": 98540,
-    "runtime_s": 1018.624
+    "runtime_s": 1008.7
   },
   "pooled_accuracy_pct": 77.6,
   "pooled_correct": 807,

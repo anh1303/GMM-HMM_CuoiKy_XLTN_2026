@@ -382,8 +382,9 @@ def test_plot_hmm_states_bt4_build_predict_rows_fail_and_duplicate_stems(tmp_pat
     a01_rows = [row for row in state_rows if row["file_id"] == a01_id]
     assert len(a01_rows) == 45
     assert {row["predicted"] for row in a01_rows} == {"VC001"}
+    expected_states = pickle.loads(model_path.read_bytes())["settings"][0]
     states = [int(row["state"]) for row in a01_rows]
-    assert states[0] == 1 and min(states) >= 1 and max(states) <= 8
+    assert states[0] == 1 and min(states) >= 1 and max(states) <= expected_states
     assert all(0 <= nxt - cur <= 1 for cur, nxt in zip(states, states[1:]))
     centers = [float(row["center_s"]) for row in a01_rows]
     assert centers[0] == pytest.approx(0.635, abs=1e-6)
