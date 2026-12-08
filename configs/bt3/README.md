@@ -1,6 +1,6 @@
-# BT3 · Hướng dẫn thi ngày 07/12/2026
+# BT3 · Hướng dẫn thi ngày 08/12/2026
 
-Mở [notebook tiếng Việt](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và chọn **Run All**. [Danh mục bằng chứng](EVIDENCE.md) dẫn tới bản bàn giao tạm thời **semi-tied 26/3/3**, bộ giải mã final-state, đúng 134/140 trên CV và 69/70 trên Test đã xem. CV ban đầu chọn 26/4/1.
+Mở [notebook tiếng Việt](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và chọn **Run All**. [Danh mục bằng chứng](EVIDENCE.md) dẫn tới mô hình chính **semi-tied 26/4/1**, bộ giải mã final-state, đúng 134/140 trên CV và 66/70 trên Test đã xem. Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi.
 
 ### Chuẩn bị từ thư mục gốc repository
 
@@ -34,9 +34,27 @@ python scripts/verify_bt3_delivery.py
 Chạy từ gốc repo. Dùng tên mới thay cho rehearsal_01 mỗi lần chạy. Lệnh predict đọc manifest WAV, evaluate tính accuracy và vẽ confusion từ CSV vừa xuất. Plotter kiểm tra lại nhãn và điểm trước khi xuất hình và states.csv.
 
 ```sh
-python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/predict
-python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/predict/predictions.csv --output experiments/bt3/rehearsal_01/evaluate
-python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/rehearsal_01/predict/predictions.csv --output experiments/bt3/rehearsal_01/viterbi
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_full.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/D26_S4_M1/predict
+python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/D26_S4_M1/predict/predictions.csv --output experiments/bt3/rehearsal_01/D26_S4_M1/evaluate
+python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_full.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/rehearsal_01/D26_S4_M1/predict/predictions.csv --output experiments/bt3/rehearsal_01/D26_S4_M1/viterbi
+```
+
+### Hai phương án thi thay thế
+
+Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi.
+
+**26/3/3**
+
+```sh
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/D26_S3_M3/predict
+python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/D26_S3_M3/predict/predictions.csv --output experiments/bt3/rehearsal_01/D26_S3_M3/evaluate
+```
+
+**39/5/3**
+
+```sh
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D39_S5_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/D39_S5_M3/predict
+python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/D39_S5_M3/predict/predictions.csv --output experiments/bt3/rehearsal_01/D39_S5_M3/evaluate
 ```
 
 ### CV · Tái lập từ Train khi cần huấn luyện
@@ -51,18 +69,18 @@ python scripts/bt3_semi_tied.py --grid --jobs 1 --source experiments/bt3/rehears
 
 ### Fit · Huấn luyện riêng cấu hình bàn giao
 
-Sao chép yêu cầu 26/3/3 sang thư mục riêng vì fit ghi chẩn đoán vào thư mục fit cùng cấp với config. Có thể chạy độc lập với CV. Lệnh tạo các đường EM trong lần refit, ghi objective semi-tied và tạo checkpoint mới.
+Sao chép quyết định CV 26/4/1 sang thư mục riêng vì fit ghi chẩn đoán vào thư mục fit cùng cấp với config. Có thể chạy độc lập với CV. Lệnh tạo các đường EM trong lần refit, ghi objective semi-tied và tạo checkpoint mới.
 
 ```sh
-python -c "from pathlib import Path; import shutil; p=Path('experiments/bt3/rehearsal_01/refit/config'); p.mkdir(parents=True); shutil.copyfile('experiments/bt3/semi_tied_full/additional/D26_S3_M3/config/requested.json', p/'requested.json')"
-python scripts/bt3_semi_tied.py --fit-selection experiments/bt3/rehearsal_01/refit/config/requested.json --output models/bt3/rehearsal_01_D26_S3_M3.pkl
+python -c "from pathlib import Path; import shutil; p=Path('experiments/bt3/rehearsal_01/refit/config'); p.mkdir(parents=True); shutil.copyfile('experiments/bt3/semi_tied_full/cv/selection.json', p/'selection.json')"
+python scripts/bt3_semi_tied.py --fit-selection experiments/bt3/rehearsal_01/refit/config/selection.json --output models/bt3/rehearsal_01_D26_S4_M1.pkl
 ```
 
 ### Vẽ lại heatmap và đường EM từ kết quả gốc
 
 ```sh
 python -c "from pathlib import Path; import pandas as pd; from xltn.bt3.report import grid_figures; out=Path('experiments/bt3/rehearsal_01/grid_plots'); out.mkdir(parents=True); grid_figures(out,pd.read_csv('experiments/bt3/semi_tied_full/cv/summary.csv').to_dict('records'))"
-python -c "from pathlib import Path; from xltn.artifacts import read_json; from xltn.bt3.report import training_curves; out=Path('experiments/bt3/rehearsal_01/em_plots'); out.mkdir(parents=True); training_curves(out,read_json('experiments/bt3/semi_tied_full/additional/D26_S3_M3/fit/diagonal_history.json'))"
+python -c "from pathlib import Path; from xltn.artifacts import read_json; from xltn.bt3.report import training_curves; out=Path('experiments/bt3/rehearsal_01/em_plots'); out.mkdir(parents=True); training_curves(out,read_json('experiments/bt3/semi_tied_full/fit/diagonal_history.json'),setting='26/4/1')"
 ```
 
 ### Kiểm tra trước buổi thi trên Windows
@@ -75,7 +93,7 @@ python -m unittest discover -s tests/bt3 -v
 python scripts/verify_bt3_delivery.py
 ```
 
-Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 69/70, lỗi duy nhất test_0016, cùng năm ID ở viterbi_test5/selection.json. Đến 07/12/2026 đã kiểm tra trên macOS; cần chạy các bước này trên Windows thật trước khi xác nhận môi trường thi.
+Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 66/70, bốn lỗi test_0016, test_0052, test_0053 và test_0056, cùng năm ID ở viterbi_test5/selection.json. Ngày 08/12/2026, [lượt diễn tập trên Windows Server 2022, Python 3.11](https://github.com/anh1303/GMM-HMM_CuoiKy_XLTN_2026/actions/runs/48095646951) đã thành công tại commit `01beb76`. Môi trường được kiểm tra là máy ảo GitHub-hosted.
 
 ## Lịch sử thử nghiệm · 02–06/12/2026
 

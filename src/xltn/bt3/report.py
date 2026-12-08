@@ -43,7 +43,7 @@ def grid_figures(output, summaries):
         plt.close(fig)
 
 
-def training_curves(output, histories):
+def training_curves(output, histories, *, setting=None):
     for label, attempts in histories.items():
         last = attempts[-1]
         history = last["history"]
@@ -54,7 +54,11 @@ def training_curves(output, histories):
             ax.plot(updates, [r[field] for r in history])
             ax.set_ylabel(ylabel)
         axes[-1].set_xlabel("EM updates")
-        fig.suptitle(f"Training /{label}/ · {last['stopping_reason']}")
+        if setting:
+            fig.suptitle("Log-likelihood qua các vòng EM của GMM-HMM có hiệp phương sai đường chéo\n"
+                         f"— nguyên âm /{label}/ ({setting})", fontsize=11)
+        else:
+            fig.suptitle(f"Training /{label}/ · {last['stopping_reason']}")
         fig.savefig(output / f"training_{label}.png")
         plt.close(fig)
 

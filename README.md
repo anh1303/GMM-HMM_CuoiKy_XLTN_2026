@@ -8,10 +8,10 @@ Thầy có thể xem cách làm và kết quả trong các notebook, hoặc ch�
 |---|---|---|
 | BT1 | FFT, NFFT 512/1024/2048; so sánh thêm chuẩn hoá L2 | FFT thô 56/70 (80,00%) Test; FFT512+L2 61/70 (87,14%) |
 | BT2 | MFCC13, mẫu trung bình và K-means K2–K5 | K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) |
-| BT3 | Chuỗi MFCC và GMM-HMM; C0 centering, VTLP, semi-tied và final-state decoding | CV 134/140 (95,71%); mô hình 26/3/3 dùng để trình bày đạt 69/70 (98,57%) Test |
+| BT3 | Chuỗi MFCC và GMM-HMM; C0 centering, VTLP, semi-tied và final-state decoding | CV 134/140 (95,71%); mô hình chính 26/4/1 đạt 66/70 (94,29%) Test |
 | BT4 | MFCC39 và GMM-HMM cho 52 từ rời rạc | S8/M3 đạt 807/1.040 (77,60%) CV; chấm lại Train đạt 1.038/1.040 (99,81%); chờ Test thi |
 
-Ở **BT3**, cấu hình 26/4/1 được chọn theo quy tắc xếp hạng CV. Cấu hình 26/3/3 có cùng số mẫu đúng trên CV và được nhóm chọn tạm để trình bày sau khi so sánh kết quả Test; vì vậy kết quả 69/70 có sử dụng thông tin từ lần so sánh này. Ở **BT4**, nhóm mới có kết quả CV và chấm lại Train, còn kết quả Test sẽ bổ sung khi nhận dữ liệu thi.
+Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi. Ở **BT4**, nhóm mới có kết quả CV và chấm lại Train, còn kết quả Test sẽ bổ sung khi nhận dữ liệu thi.
 
 ## Dữ liệu
 
@@ -92,9 +92,9 @@ Có thể sửa trực tiếp `AUDIO_PATH`, `N_FFT`/`K` và `SHOW_FIGURES` ở �
 Dùng môi trường BT1–BT3 và chọn tên thư mục mới cho mỗi lần chạy. Ví dụ dưới đây nhận dạng tập Test nguyên âm bằng mô hình đã lưu:
 
 ```sh
-python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/demo_01/predict
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_full.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/demo_01/predict
 python -m xltn.bt3.cli evaluate --predictions experiments/bt3/demo_01/predict/predictions.csv --output experiments/bt3/demo_01/evaluate
-python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/demo_01/predict/predictions.csv --output experiments/bt3/demo_01/viterbi
+python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_full.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/demo_01/predict/predictions.csv --output experiments/bt3/demo_01/viterbi
 ```
 
 Ba lệnh lần lượt nhận dạng từng file, tính độ chính xác và ma trận nhầm lẫn, rồi vẽ chuỗi trạng thái Viterbi của năm mẫu. Danh sách mẫu và trạng thái từng khung được lưu cùng hình.

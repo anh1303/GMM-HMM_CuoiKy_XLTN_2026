@@ -1,6 +1,6 @@
 # Tiến độ và bàn giao review bốn bài tập
 
-**BT3 · 07/12/2026.** [Notebook thi](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/3/3](configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
+**BT3 · 08/12/2026.** [Notebook thi](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/4/1](configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
 
 **Xác nhận dữ liệu ngày 06/12/2026:** giảng viên đã xác nhận split nguyên âm hiện tại **140 Train / 70 Test là đúng**. Đây không phải sai lệch cần xử lý hay điều kiện chờ nghiệm thu. Đề gốc vẫn được giữ nguyên văn 105/105; số liệu kết quả báo cáo dùng split thực tế đã xác nhận.
 
@@ -116,7 +116,7 @@ Bản checkout chỉ chứa các file đã stage đã chạy qua **31 tests và 
 
 Mục này thay thế các trạng thái BT3/BT4 ở mốc review06/12 phía trên. Đánh giá theo hướng thực dụng: các điểm minor được ghi để sửa nhanh, không ngăn PASS phần kỹ thuật.
 
-- **BT3 PASS kỹ thuật:** đã có đầy đủ model/notebook/grid27/refit/EM/70 dự đoán Test/confusion/5 Viterbi. 278hash khớp; CV134/140, model demo26/3/3 đạt69/70 Test đã xem. Ghi chú cần chốt cách gọi winnerCV26/4/1 và model demo đồng hạng chọn tạm sau Test; không gọi kết quả là blind.
+- **BT3 PASS kỹ thuật.** Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi.
 - **BT4 PASS triển khai, sẵn sàng nhận Test thi:** lỗi plotter39chiều/D1 đã sửa và có tests. Đã có requirements/freeze môi trường Windows riêng. Test thi chờ theo lịch cấp dữ liệu của đề; không phải bug hiện tại. Môi trường chung macOS vẫn có cảnh báo version, phải chạy đúng môi trường khi demo.
 - Lượt hiện tại:24tests và3subtests qua;5đường Viterbi BT3 tái hiện;A01BT4 khớp score. Không refit hoặc full-test lại. Notebook outputs đã lưu không có error output; chưa Run All lại tại phiên này.
 - Handoff cũ đã được thay bằng [BT3 ngày08/12](docs/handoff/bt3/HANDOFF_BT3_20261208.md) và [BT4 ngày08/12](docs/handoff/bt4/HANDOFF_BT4_20261208.md); Word đã cập nhật từng yêu cầu, giữ nguyên văn đề.
