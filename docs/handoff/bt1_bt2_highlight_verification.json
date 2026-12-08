@@ -1,0 +1,84 @@
+{
+  "checked_date": "2026-12-06",
+  "scope": "Saved official metrics and Matplotlib rectangle positions; baseline PNGs inspected and embedded byte-identically in Word",
+  "results": {
+    "bt1/baseline_best_confusion": {
+      "method": "baseline_fft_512",
+      "correct": [
+        [
+          "i",
+          13
+        ]
+      ],
+      "confused": [
+        [
+          "u",
+          "i",
+          5
+        ]
+      ]
+    },
+    "bt1/improved_confusion": {
+      "method": "fft_utterance_l2",
+      "correct": [
+        [
+          "a",
+          13
+        ],
+        [
+          "e",
+          13
+        ],
+        [
+          "o",
+          13
+        ]
+      ],
+      "confused": [
+        [
+          "i",
+          "u",
+          3
+        ],
+        [
+          "u",
+          "i",
+          3
+        ]
+      ]
+    },
+    "bt2/baseline_best_confusion": {
+      "method": "baseline_mfcc_4",
+      "correct": [
+        [
+          "i",
+          14
+        ]
+      ],
+      "confused": [
+        [
+          "e",
+          "a",
+          2
+        ]
+      ]
+    },
+    "bt2/improved_confusion": {
+      "method": "mfcc_suppress_c0",
+      "correct": [
+        [
+          "u",
+          14
+        ]
+      ],
+      "confused": [
+        [
+          "e",
+          "a",
+          3
+        ]
+      ]
+    }
+  },
+  "histogram_note": "User confirmed manually annotated boundary labels used for finer calibration; not an unresolved implementation defect."
+}
