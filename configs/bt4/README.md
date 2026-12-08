@@ -1,53 +1,77 @@
-# BT4 – isolated-word recognition (39 MFCC + GMM-HMM, 52 words)
+# BT4 – Nhận dạng từ rời rạc (MFCC39 + GMM-HMM, 52 từ)
 
-> **Cập nhật 08/12/2026:** Xem hướng dẫn môi trường `.venv-bt4` (Python 3.11.9, `scikit-learn 1.9.1`), sửa lỗi plotter `plot_hmm_states.py --task bt4`, checklist chấm Test thi và diễn giải EM tại [`README_BT4_UPDATE.md`](README_BT4_UPDATE.md).
+## Môi trường
 
-Windows PowerShell, from the repo root (`.venv` with requirements installed):
+Sử dụng môi trường riêng `.venv-bt4` trên Windows với **Python 3.11.9** và các phiên bản thư viện khóa tại [`configs/bt4/requirements.txt`](requirements.txt) (danh sách `pip freeze` tại [`configs/bt4/environment-freeze.txt`](environment-freeze.txt)).
+
+```powershell
+py -3.11 -m venv .venv-bt4
+.\.venv-bt4\Scripts\python.exe -m pip install -r configs\bt4\requirements.txt
+```
+
+## Chấm tập kiểm thử
+
+Chạy từ thư mục gốc repository trên PowerShell (thay `$testDir` bằng thư mục Test):
 
 ```powershell
 $env:PYTHONPATH = 'src'
 $testDir = 'D:\DeThi\BT4_Test'
 $output = "outputs/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss_ffffff')"
-.\.venv\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root "$testDir" --output "$output"
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root "$testDir" --output "$output"
 ```
 
-Set `$testDir` to the folder supplied for the exam. The repository includes the trained model.
+Thêm `--loose-speaker` nếu thư mục Test là thư mục phẳng hoặc tên thư mục con không khớp tiền tố tên file WAV.
+
+Các file đầu ra trong `$output`: `predictions.csv`, `predictions_named.csv`, `metrics.json`, `confusion_counts.csv`, `confusion.png`, `viterbi_paths.png` (tối đa 5 mẫu `PASS`, `seed=0`) và `unrecognized_filenames.csv` (nếu có tên file không khớp `<speaker><##>.wav`). Có thể chạy demo qua [`run_bt4.py`](../../run_bt4.py) hoặc notebook [`04_BT4_Isolated_Word_Recognition.ipynb`](../../notebooks/04_BT4_Isolated_Word_Recognition.ipynb).
+
+### Vẽ chuỗi trạng thái Viterbi bằng script dùng chung
+
+```powershell
+$env:PYTHONPATH = 'src'
+$manifest = "$output/manifest.csv"
+.\.venv-bt4\Scripts\python.exe -c "import csv, sys; from xltn.bt4 import data; labels = data.load_labels(); rows, _ = data.build_predict_rows(sys.argv[1], labels, strict_speaker=True); f = open(sys.argv[2], 'w', encoding='utf-8', newline=''); w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows); f.close()" "$testDir" "$manifest"
+.\.venv-bt4\Scripts\python.exe scripts\plot_hmm_states.py --task bt4 --seed 42 --model models/bt4/model.pkl --manifest "$manifest" --predictions "$output/predictions_named.csv" --wav-root "$testDir" --output "$output/viterbi_wav5"
+```
 
 ## Kết quả đã lưu
 
-| Thư mục | Nội dung |
+- **Mô hình:** [`models/bt4/model.pkl`](../../models/bt4/model.pkl) — `S8_M3` (`8` trạng thái, `3` Gaussian/trạng thái, `39` chiều MFCC, phân đoạn khoảng lặng `D1/words`, `98.540` tham số).
+- **5-fold CV tách người nói (`nStates 3..8 × nMixes 1..3`, 18 cấu hình):** `S8_M3` đạt **807/1.040 (77,60%)**, macro-F1 **77,93%**, độ lệch chuẩn mẫu giữa 5 fold **4,43 điểm %**, `0` lỗi kỹ thuật.
+- **Refit toàn bộ Train (20 người nói, 1.040 WAV):** `18/52` lớp dừng theo `map_parameter_stable`, `34/52` lớp dừng tại giới hạn `max_iter = 50` (`iteration_cap`), `5/52` lớp (`VC009`, `VC011`, `VC039`, `VC050`, `VC051`) retry 1 lần và giữ kèm `occupancy_warning`.
+- **Chấm lại tập Train (demo, không thay thế Test):** **1.038/1.040 (99,81%)**, macro-F1 **99,81%**, `0` lỗi kỹ thuật.
+
+| Đường dẫn | Nội dung |
 |---|---|
-| `experiments/bt4/cv_verified/` | Bảng accuracy của 18 cấu hình, heatmap, thông tin đầu vào và dự đoán từng WAV của cấu hình thắng S8_M3. Cấu hình này đạt 807/1.040 trên 5 fold tách theo người nói. |
-| `experiments/bt4/figures/` | Phân tích cắt khoảng lặng, kết quả từng fold và các cặp từ nhầm nhiều nhất. |
-| `experiments/bt4/fit_verified/` | Lịch sử EM dạng CSV và đồ thị hội tụ khi huấn luyện lại trên toàn bộ tập Train. Bản JSON chi tiết được giữ cục bộ. |
-| `experiments/bt4/train_demo/` | Ví dụ dự đoán, ma trận nhầm lẫn và Viterbi khi chấm lại tập Train. Accuracy trên tập này là 1.038/1.040. |
+| `models/bt4/model.pkl` | Mô hình `S8_M3` huấn luyện trên toàn bộ 20 người nói |
+| `experiments/bt4/cv_verified/` | Bảng `summary.csv` 18 cấu hình, `accuracy_grid.png`, `selection.json`, `provenance.json` và dự đoán/metrics của `S8_M3` |
+| `experiments/bt4/figures/` | Thống kê và hình minh họa cắt khoảng lặng D1, kết quả từng fold và các cặp từ nhầm nhiều nhất |
+| `experiments/bt4/fit_verified/` | Lịch sử EM (`em_history.csv`), `fit_summary.json`, `provenance.json`, `em_selected.png` và `em_convergence.png` |
+| `experiments/bt4/train_demo/` | Kết quả chấm lại tập Train: `predictions_named.csv`, `metrics.json`, `confusion_counts.csv`, `confusion.png`, `viterbi_paths.png` |
 
-Git lưu bộ kết quả trong bảng cùng mô hình dùng để demo. Khi chấm WAV bằng `run_bt4.py` hoặc notebook, mỗi lần chạy có một thư mục riêng trong `outputs/bt4/`, với tiền tố `train_` hoặc `test_` và thời điểm chạy.
-
-## Huấn luyện lại
-
-Chọn thư mục mới cho mỗi lần chạy CV. Phần kiểm tra nguồn gốc của CV đối chiếu cả phiên bản môi trường.
+## Huấn luyện lại từ đầu
 
 ```powershell
 $env:PYTHONPATH = 'src'
 $env:OMP_NUM_THREADS = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
-$runId = Get-Date -Format 'yyyyMMdd_HHmmss'
-$cvDir = "experiments/bt4/cv_retrain_$runId"
-$fitDir = "experiments/bt4/fit_retrain_$runId"
-# 1) Model selection: nStates 3..8 x nMixes 1..3, N_MFCC=39, 5 speaker-held-out folds (4 speakers each)
-.\.venv\Scripts\python.exe -m xltn.bt4.cli cv --output "$cvDir"
+$env:MKL_NUM_THREADS = '1'
 
-# 2) Refit on all 20 speakers after CV succeeds
-if ($LASTEXITCODE -eq 0) {
-    .\.venv\Scripts\python.exe -m xltn.bt4.cli fit --selection "$cvDir/selection.json" --output "$fitDir"
-}
+# 1) 5-fold CV trên lưới configs/bt4/grid.json (states 3..8 x mixtures 1..3, N_MFCC=39)
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli cv --output experiments/bt4/cv_verified --config configs/bt4/grid.json
+
+# 2) Refit cấu hình thắng trên toàn bộ 20 người nói và xuất đồ thị EM
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli fit --selection experiments/bt4/cv_verified/selection.json --output experiments/bt4/fit_verified
+Move-Item -Force experiments\bt4\fit_verified\model.pkl models\bt4\model.pkl
+
+# 3) Xuất thống kê D1, phân tích CV và Train demo
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis crop --output experiments/bt4/figures
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis cv --cv-dir experiments/bt4/cv_verified --output experiments/bt4/figures
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root Data/Dataset_NhanDangTuRoiRac/train --output experiments/bt4/train_demo
 ```
 
-## Notes
-- **Silence trimming:** Detector D1 (`words`, 40 ms padding) trims leading/trailing silence into a single continuous speech span before 39-dim MFCC extraction. Run `python -m xltn.bt4.analysis crop --output experiments/bt4/figures` for waveform evidence and dataset-wide trimming statistics.
-- **Training validation & provenance:** `cv` validates the grid config (fixed `dimension=39`, distinct positive `states`/`mixtures`) and `cv`/`fit` fail fast if any of the 20 speakers × 52 words (1,040 files) are missing or duplicated. `cv` writes `provenance.json` and refuses to resume if inputs, config, or code changed. `fit` verifies `selection.json` (`valid_folds == 5` and matching DSP, data, code, and environment provenance) and embeds that provenance into `model.pkl` and `provenance.json`.
-- **Resilient `predict`:** Separates WAV content errors from filename-convention errors. Corrupt/empty/unreadable WAV files with valid names are recorded as `status=FAIL`, kept in the accuracy denominator, and shown in the `FAIL` column of `confusion.png`. WAV files whose names do not match `<speaker><##>.wav` are still recognized without assigning guessed ground truth (`true_label_id=""`, excluded from labeled accuracy/confusion) and logged separately in `unrecognized_filenames.csv`. `viterbi_paths.png` samples up to 5 valid (`PASS`) predictions (preferring labeled files). Add `--loose-speaker` if test folder names do not match filename prefixes.
-- **EM outputs (`fit`):** `model.pkl`, `fit_summary.json`, `em_history.csv`, `em_history.json` (all iterations & retries), `em_convergence.png` (all 52 words), `em_selected.png` (6 readable curves).
-- **Tests:** Run `pytest tests/bt4 -v` (with `PYTHONPATH=src`).
-- **CV analysis script:** `python -m xltn.bt4.analysis cv --cv-dir experiments/bt4/cv_verified --output experiments/bt4/figures`.
+## Kiểm thử
+
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv-bt4\Scripts\python.exe -m pytest tests/bt4 -v
+```
