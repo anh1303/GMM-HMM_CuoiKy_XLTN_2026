@@ -93,7 +93,7 @@ python -m unittest discover -s tests/bt3 -v
 python scripts/verify_bt3_delivery.py
 ```
 
-Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 66/70, bốn lỗi test_0016, test_0052, test_0053 và test_0056, cùng năm ID ở viterbi_test5/selection.json. Đến 08/12/2026 đã kiểm tra trên macOS; cần chạy các bước này trên Windows thật trước khi xác nhận môi trường thi.
+Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại khoá sau khi tiến trình nhả khoá. Tiếp tục chạy predict, evaluate, Viterbi và Run All trong notebook. Đối chiếu 66/70, bốn lỗi test_0016, test_0052, test_0053 và test_0056, cùng năm ID ở viterbi_test5/selection.json. Ngày 08/12/2026, [lượt diễn tập trên Windows Server 2022, Python 3.11](https://github.com/anh1303/GMM-HMM_CuoiKy_XLTN_2026/actions/runs/48095646951) đã thành công tại commit `01beb76`. Môi trường được kiểm tra là máy ảo GitHub-hosted.
 
 ## Lịch sử thử nghiệm · 02–06/12/2026
 
