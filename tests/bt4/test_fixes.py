@@ -1,8 +1,11 @@
 """Regression and contract tests for BT4 validation, provenance, resilience, and reporting."""
 import csv
 import json
+import os
 import pickle
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -310,3 +313,111 @@ def test_predict_handles_unrecognized_filename_separately_from_wav_error(tmp_pat
     assert m_only["n_samples"] == 1 and m_only["n_labeled"] == 0 and m_only["n_unknown_truth"] == 1
     assert m_only["accuracy"] is None
     assert (out_only / "viterbi_paths.png").is_file()
+
+
+def test_plot_hmm_states_bt4_build_predict_rows_fail_and_duplicate_stems(tmp_path):
+    """Regression for BT4-01 & BT4-02: plotter resolves build_predict_rows manifests, skips FAIL, handles duplicate stems."""
+    model_path = _find_model()
+    word_names = data.load_labels()
+    wav_root = tmp_path / "mixed_sets"
+    _copy_sample_wavs(wav_root / "set-1", "A", (1, 2, 3, 4, 5))
+    (wav_root / "set-1" / "A" / "A06.wav").write_bytes(b"CORRUPT_WAV_BYTES")
+    _copy_sample_wavs(wav_root / "set-2", "A", (1,))  # Duplicate stem A01 across two folders
+
+    pred_dir = tmp_path / "predict_out"
+    cli.cmd_predict(str(model_path), str(wav_root), str(pred_dir), strict_speaker=True)
+
+    rows, unrecognized = data.build_predict_rows(wav_root, word_names, strict_speaker=True)
+    assert not unrecognized
+    manifest_fields = list(rows[0].keys())
+    manifest_path = tmp_path / "manifest_from_cli.csv"
+    with manifest_path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=manifest_fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(Path("src").resolve()), env.get("PYTHONPATH"))))
+    plotter = Path("scripts/plot_hmm_states.py").resolve()
+
+    plot_out = tmp_path / "viterbi_bt4"
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(plotter),
+            "--task", "bt4",
+            "--seed", "42",
+            "--model", str(model_path.resolve()),
+            "--manifest", str(manifest_path),
+            "--predictions", str(pred_dir / "predictions_named.csv"),
+            "--output", str(plot_out),
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert proc.returncode == 0, f"plot_hmm_states.py failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+
+    assert (plot_out / "five_paths.png").is_file()
+    assert (plot_out / "selection.json").is_file()
+    assert (plot_out / "states.csv").is_file()
+
+    selection = read_json(plot_out / "selection.json")
+    assert selection["final_state"] is False
+    assert len(selection["ids"]) == 5
+    assert "A06" not in selection["ids"]
+    assert any(fid.endswith("/A01") for fid in selection["ids"])
+    assert len(selection["images"]) == 5
+    for idx, entry in enumerate(selection["images"], 1):
+        assert entry["file_id"] == selection["ids"][idx - 1]
+        assert entry["image"] == f"sample_{idx:02d}.png"
+        assert (plot_out / entry["image"]).is_file()
+
+    with (plot_out / "states.csv").open(encoding="utf-8", newline="") as stream:
+        state_rows = list(csv.DictReader(stream))
+
+    a01_id = next(fid for fid in selection["ids"] if fid.endswith("/A01"))
+    a01_rows = [row for row in state_rows if row["file_id"] == a01_id]
+    assert len(a01_rows) == 45
+    assert {row["predicted"] for row in a01_rows} == {"VC001"}
+    states = [int(row["state"]) for row in a01_rows]
+    assert states[0] == 1 and min(states) >= 1 and max(states) <= 8
+    assert all(0 <= nxt - cur <= 1 for cur, nxt in zip(states, states[1:]))
+    centers = [float(row["center_s"]) for row in a01_rows]
+    assert centers[0] == pytest.approx(0.635, abs=1e-6)
+    assert centers[-1] == pytest.approx(1.075, abs=1e-6)
+    assert centers[0] >= 9920 / 16000.0 and centers[-1] <= 17440 / 16000.0
+
+    # Also verify relative_path-only manifest resolved with --wav-root
+    rel_manifest = tmp_path / "manifest_relative_only.csv"
+    rel_fields = ["file_id", "relative_path", "speaker_id", "label_id"]
+    with rel_manifest.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=rel_fields)
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({k: row[k] for k in rel_fields})
+
+    plot_rel_out = tmp_path / "viterbi_bt4_rel"
+    proc_rel = subprocess.run(
+        [
+            sys.executable,
+            str(plotter),
+            "--task", "bt4",
+            "--seed", "42",
+            "--model", str(model_path.resolve()),
+            "--manifest", str(rel_manifest),
+            "--predictions", str(pred_dir / "predictions_named.csv"),
+            "--wav-root", str(wav_root),
+            "--output", str(plot_rel_out),
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    assert proc_rel.returncode == 0, f"plot_hmm_states.py (--wav-root) failed:\n{proc_rel.stderr}"
+    assert (plot_rel_out / "five_paths.png").is_file()
+    assert (plot_rel_out / "sample_05.png").is_file()

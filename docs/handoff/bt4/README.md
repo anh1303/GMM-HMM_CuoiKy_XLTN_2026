@@ -1,5 +1,7 @@
 # Handoff review BT4
 
+> **Cập nhật rà soát 08/12/2026:** Các mục BT4-01, BT4-02, BT4-03, BT4-04 và BT4-06 đã được xử lý và kiểm chứng (còn BT4-05 chờ tập Test thi). Xem chi tiết tại [`configs/bt4/README_BT4_UPDATE.md`](../../../configs/bt4/README_BT4_UPDATE.md).
+
 **Xác nhận dữ liệu ngày 06/12/2026:** giảng viên đã xác nhận split nguyên âm hiện tại **140 Train / 70 Test là đúng**. Đây không phải sai lệch cần xử lý hay điều kiện chờ nghiệm thu. Đề gốc vẫn được giữ nguyên văn 105/105; số liệu kết quả báo cáo dùng split thực tế đã xác nhận.
 
 Ngày review: 06/12/2026. Phạm vi: source, model đã lưu, số liệu CV/Train và yêu cầu Bài 4 kế thừa Bài 3. **Không sửa lỗi trong lượt này** theo chỉ dẫn người dùng. Không refit, không chạy lại grid, không chấm lại toàn bộ Train/Test.

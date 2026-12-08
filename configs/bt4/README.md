@@ -1,5 +1,7 @@
 # BT4 – isolated-word recognition (39 MFCC + GMM-HMM, 52 words)
 
+> **Cập nhật 08/12/2026:** Xem hướng dẫn môi trường `.venv-bt4` (Python 3.11.9, `scikit-learn 1.9.1`), sửa lỗi plotter `plot_hmm_states.py --task bt4`, checklist chấm Test thi và diễn giải EM tại [`README_BT4_UPDATE.md`](README_BT4_UPDATE.md).
+
 Windows PowerShell, from the repo root (`.venv` with requirements installed):
 
 ```powershell

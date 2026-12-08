@@ -1,0 +1,17 @@
+# Dedicated BT4 Windows environment matching experiments/bt4/fit_verified/provenance.json
+# Verified Python: 3.11.9 (Windows AMD64)
+numpy==2.4.6
+scipy==1.17.1
+soundfile==0.14.0
+scikit-learn==1.9.1
+librosa==0.11.0
+hmmlearn==0.3.3
+matplotlib==3.11.2
+
+# Notebook, demo, and test dependencies
+PyYAML==6.0.3
+pandas==3.0.2
+ipykernel==7.2.0
+jupyter-client==8.8.0
+matplotlib-inline==0.2.1
+pytest==9.2.0
