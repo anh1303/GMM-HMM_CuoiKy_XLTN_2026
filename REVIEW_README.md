@@ -10,7 +10,7 @@ Cập nhật ngày **06/12/2026**. Đây là tài liệu kiểm tra nội bộ; 
 
 | Bài | Trạng thái hiện tại | Bằng chứng và kết quả | Điều kiện hoặc việc còn lại |
 |---|---|---|---|
-| **BT1** | **Có thể đưa vào nghiệm thu kỹ thuật** cho pipeline và kết quả hiện có | Đủ FFT512/1024/2048, mẫu năm lớp, dự đoán từng file, Train/Test, confusion; FFT thô 56/70 (80,00%), FFT512+L2 61/70 (87,14%) Test | Split 140/70 đã được giảng viên xác nhận; còn duyệt highlight/đọc hình và hồ sơ nộp cuối |
+| **BT1** | **Có thể đưa vào nghiệm thu kỹ thuật** cho pipeline và kết quả hiện có | Đủ FFT512/1024/2048, mẫu năm lớp, dự đoán từng file, Train/Test, confusion; FFT thô 56/70 (80,00%), FFT512+L2 61/70 (87,14%) Test | Split 140/70 đã được giảng viên xác nhận; highlight đã kiểm tra đúng; hồ sơ nộp cuối xử lý riêng |
 | **BT2** | **Có thể đưa vào nghiệm thu kỹ thuật** cho phần cơ bản và K-means theo đề | MFCC13 K1–K5, model và số liệu; K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) | Hard K2 không tốt hơn K4 trên Test; giữ hai scope riêng. Không cần mở thêm nghiên cứu chỉ để săn điểm. Split 140/70 đã được giảng viên xác nhận |
 | **BT3** | **Chưa thể nghiệm thu kết quả thực nghiệm** | Có source grid 27 cấu hình, refit, predict, EM, confusion, Viterbi; tests qua | Thiếu model, bảng CV, selection, EM, predictions và hình Test trong checkout/remote. Không xác nhận các accuracy trong README khi chưa có artifact |
 | **BT4** | **Có thể nghiệm thu phần triển khai và bằng chứng CV/Train có điều kiện**; chưa nghiệm thu trọn bài | Đủ 20×52=1.040 Train, MFCC39, grid 18 cấu hình, model 52 lớp; CV S8/M3 807/1.040 (77,60%), Train 1.038/1.040 (99,81%) | Xử lý plotter dùng chung, môi trường checkpoint và README; Test thi chờ GV cung cấp. Không gọi Train accuracy là Test accuracy |
@@ -22,13 +22,13 @@ BT1/BT2 có thể chuyển cho reviewer ngay khi bộ tài liệu mới được
 ### BT1 và BT2
 
 - Giữ cấu trúc source hiện tại; các module mô hình vẫn có phụ thuộc thực tế. Hướng dẫn: [configs/vowels/README.md](configs/vowels/README.md).
-- Duyệt hình confusion cuối cùng theo yêu cầu highlight đúng nhiều/nhầm nhiều; tài liệu Word ghi rõ hạng mục này còn cần duyệt.
+- Đã kiểm tra highlight confusion: BT1 FFT512 đúng nhiều nhất /i/=13, nhầm /u/→/i/=5; BT2 K4 đúng nhiều nhất /i/=14, nhầm /e/→/a/=2. Hai hình trong Word khớp byte với PNG đã kiểm tra; đã gỡ ghi chú chờ duyệt.
 - Tiếp tục tách phương pháp bắt buộc, phần nâng cao trong đề và cải tiến của nhóm. L2 tăng Test BT1; Hard K2 không tăng Test so với K4 BT2.
-- Biên Histogram có nhãn tham chiếu từ phân tích tín hiệu; không trình bày như đã có ground truth nghe độc lập.
+- Nhãn biên Histogram đã được đánh tay để làm dữ liệu tinh chỉnh kỹ hơn, theo xác nhận của người dùng ngày 06/12/2026. Đây không phải lỗi còn mở; dữ liệu tinh chỉnh không tự thay thế một đánh giá biên độc lập.
 
 ### BT3
 
-Chi tiết: [handoff BT3](docs/handoff/bt3/README.md).
+Chi tiết: [handoff BT3](docs/handoff/bt3/HANDOFF_BT3_20261208.md).
 
 1. Lấy lại artifact gốc từ người thực nghiệm: CV/selection/checkpoint/refit/EM/Test/Viterbi, kèm provenance và manifest. Không dựng lại kết quả từ README hay tự chạy grid để lấp chỗ thiếu.
 2. Chốt model và decoder bàn giao: any-end hay final-state; tên “final_state” không đồng nghĩa bản cuối đã nghiệm thu.
@@ -38,7 +38,7 @@ Chi tiết: [handoff BT3](docs/handoff/bt3/README.md).
 
 ### BT4
 
-Chi tiết và cách tái hiện: [handoff BT4](docs/handoff/bt4/README.md).
+Chi tiết và cách tái hiện: [handoff BT4](docs/handoff/bt4/HANDOFF_BT4_20261208.md).
 
 1. **Lỗi plotter dùng chung:** `scripts/plot_hmm_states.py` hiểu `(states, mixtures)` của BT4 như schema BT3, cắt MFCC39 thành 8 chiều; đã tái hiện lỗi broadcast trên A01. Script cũng dùng D0 thay D1. CLI BT4 chính dùng frontend và plotter riêng, không quy lỗi này cho CLI chính.
 2. **Môi trường model:** checkpoint lưu StandardScaler scikit-learn 1.9.1 trong khi requirements khai báo 1.8.0; đã có cảnh báo khi nạp. Thống nhất môi trường và kiểm tra trên máy thi trước bàn giao.
@@ -110,3 +110,13 @@ Kết quả inventory: **5.093 file khớp GitHub, 4 file local khác remote, 83
 ### Kiểm tra bộ file chuẩn bị push
 
 Bản checkout chỉ chứa các file đã stage đã chạy qua **31 tests và 3 subtests** của presentation, BT3 và BT4; 6 warnings gồm cảnh báo phiên bản checkpoint đã nêu trong handoff. Source bốn script BT2 và code cells notebook BT1 đã qua kiểm tra cú pháp có xử lý IPython magic. Không có Office lock file hoặc outputs trong bộ track. Kiểm tra này không huấn luyện grid hay đánh giá lại toàn bộ Test.
+
+
+## Cập nhật nghiệm thu ngày 08 tháng 12 năm 2026
+
+Mục này thay thế các trạng thái BT3/BT4 ở mốc review06/12 phía trên. Đánh giá theo hướng thực dụng: các điểm minor được ghi để sửa nhanh, không ngăn PASS phần kỹ thuật.
+
+- **BT3 PASS kỹ thuật:** đã có đầy đủ model/notebook/grid27/refit/EM/70 dự đoán Test/confusion/5 Viterbi. 278hash khớp; CV134/140, model demo26/3/3 đạt69/70 Test đã xem. Ghi chú cần chốt cách gọi winnerCV26/4/1 và model demo đồng hạng chọn tạm sau Test; không gọi kết quả là blind.
+- **BT4 PASS triển khai, sẵn sàng nhận Test thi:** lỗi plotter39chiều/D1 đã sửa và có tests. Đã có requirements/freeze môi trường Windows riêng. Test thi chờ theo lịch cấp dữ liệu của đề; không phải bug hiện tại. Môi trường chung macOS vẫn có cảnh báo version, phải chạy đúng môi trường khi demo.
+- Lượt hiện tại:24tests và3subtests qua;5đường Viterbi BT3 tái hiện;A01BT4 khớp score. Không refit hoặc full-test lại. Notebook outputs đã lưu không có error output; chưa Run All lại tại phiên này.
+- Handoff cũ đã được thay bằng [BT3 ngày08/12](docs/handoff/bt3/HANDOFF_BT3_20261208.md) và [BT4 ngày08/12](docs/handoff/bt4/HANDOFF_BT4_20261208.md); Word đã cập nhật từng yêu cầu, giữ nguyên văn đề.

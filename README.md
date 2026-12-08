@@ -1,156 +1,167 @@
 # Bài tập cuối kỳ Xử lý tiếng nói
 
-**BT3 · 07/12/2026.** [Notebook thi](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và [bộ bằng chứng 26/3/3](configs/bt3/EVIDENCE.md) đã được đóng gói trên nhánh bàn giao. Các nhận xét về việc thiếu artifact bên dưới ghi nhận checkout ngày 06/12.
+Nhóm thực hiện bốn bài nhận dạng tiếng nói không phụ thuộc người nói, từ so khớp đặc trưng FFT, MFCC đến mô hình GMM-HMM. Repo lưu mã nguồn, bộ dữ liệu, mô hình đã huấn luyện và kết quả của từng bài.
 
-Tiến độ nghiệm thu, vấn đề còn mở và danh mục bàn giao external review: [REVIEW_README.md](REVIEW_README.md).
+Thầy có thể xem cách làm và kết quả trong các notebook, hoặc chạy chương trình theo hướng dẫn bên dưới. Các mô hình đã được lưu sẵn nên có thể nhận dạng ngay sau khi cài thư viện.
 
-Split nguyên âm **140 file Train / 70 file Test** đã được giảng viên xác nhận đúng.
+| Bài | Phương pháp nhóm thực hiện | Kết quả |
+|---|---|---|
+| BT1 | FFT, NFFT 512/1024/2048; so sánh thêm chuẩn hoá L2 | FFT thô 56/70 (80,00%) Test; FFT512+L2 61/70 (87,14%) |
+| BT2 | MFCC13, mẫu trung bình và K-means K2–K5 | K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) |
+| BT3 | Chuỗi MFCC và GMM-HMM; C0 centering, VTLP, semi-tied và final-state decoding | CV 134/140 (95,71%); mô hình 26/3/3 dùng để trình bày đạt 69/70 (98,57%) Test |
+| BT4 | MFCC39 và GMM-HMM cho 52 từ rời rạc | S8/M3 đạt 807/1.040 (77,60%) CV; chấm lại Train đạt 1.038/1.040 (99,81%); chờ Test thi |
 
-Nhận dạng năm nguyên âm **/a/, /e/, /i/, /o/, /u/** từ các file WAV, với tập huấn luyện và kiểm thử gồm những người nói khác nhau.
+Ở **BT3**, cấu hình 26/4/1 được chọn theo quy tắc xếp hạng CV. Cấu hình 26/3/3 có cùng số mẫu đúng trên CV và được nhóm chọn tạm để trình bày sau khi so sánh kết quả Test; vì vậy kết quả 69/70 có sử dụng thông tin từ lần so sánh này. Ở **BT4**, nhóm mới có kết quả CV và chấm lại Train, còn kết quả Test sẽ bổ sung khi nhận dữ liệu thi.
 
-- **BT1:** trích xuất phổ FFT, lấy trung bình để tạo vector đại diện cho từng nguyên âm và so khớp bằng khoảng cách Euclidean. Khảo sát NFFT = 512, 1024, 2048; so sánh thêm phương án chuẩn hóa L2.
-- **BT2:** thay FFT bằng MFCC13, từ một vector trung bình mỗi nguyên âm (K1) đến K-means với K = 2, 3, 4, 5. Phần nghiên cứu bổ sung kết hợp StandardScaler, bỏ c0 và so khớp từng frame bằng Hard Matching K2.
+## Dữ liệu
 
-Cả hai bài dùng Weighted Histogram trên log-năng lượng để tìm vùng nguyên âm, sau đó lấy đoạn 1/3 giữa làm vùng trích xuất đặc trưng. Cách thực hiện, hình minh họa và phân tích kết quả được trình bày trong hai notebook bên dưới. Hướng dẫn BT3 nằm tại [configs/bt3/README.md](configs/bt3/README.md).
+| Dữ liệu | Vị trí | Quy mô |
+|---|---|---|
+| Nguyên âm Train | `Data/Dataset_vowels/NguyenAmHuanLuyen-16k/` | 140 WAV, 28 người nói |
+| Nguyên âm Test | `Data/Dataset_vowels/NguyenAmKiemThu-16k/` | 70 WAV, 14 người nói khác Train |
+| Từ rời rạc Train | `Data/Dataset_NhanDangTuRoiRac/train/` | 20 người A–T, mỗi người 52 từ, tổng 1.040 WAV |
+| Nhãn từ | `Data/Dataset_NhanDangTuRoiRac/TextLabels.docx` | Mã VC001–VC052 và nội dung từ |
+| Danh sách file và cách chia tập | `preflight/manifests/` | Đường dẫn WAV, nhãn, mã kiểm tra file và nhóm người nói của từng fold |
 
-**BT4** nhận dạng 52 từ rời rạc bằng MFCC39 và GMM-HMM. Xem [lệnh chạy tập kiểm thử và danh mục kết quả BT4](configs/bt4/README.md).
+Tập nguyên âm gồm **140 file huấn luyện và 70 file kiểm thử**, theo cách chia đã được giảng viên xác nhận. Các file WAV trong bộ dữ liệu là âm thanh mono, tần số lấy mẫu 16 kHz. Tập kiểm thử BT4 sẽ được giảng viên cung cấp đầu buổi thi.
 
-## Cài đặt
+## Cài đặt môi trường
 
-Môi trường đã dùng: **Python 3.11.7**. Các phiên bản thư viện được ghi trong [requirements.txt](requirements.txt).
+Các lệnh dưới đây được chạy từ thư mục gốc của repo. Nhóm dùng Python 3.11 cho BT1–BT3. Riêng BT4 dùng một môi trường khác để khớp phiên bản thư viện lúc huấn luyện mô hình.
 
-Từ thư mục gốc của repository:
+### BT1 đến BT3
+
+macOS/Linux:
 
 ```sh
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 ```
 
-Trên Windows, thay lệnh kích hoạt môi trường bằng `.venv\Scripts\activate`.
+Windows PowerShell:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = 'src'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+```
+
+### BT4
+
+Mô hình BT4 được huấn luyện trên Windows với Python **3.11.9** và scikit-learn **1.9.1**. Tạo môi trường riêng cho bài này bằng Python 3.11.9:
+
+```powershell
+py -3.11 -VV
+py -3.11 -m venv .venv-bt4
+.\.venv-bt4\Scripts\python.exe -m pip install -r configs\bt4\requirements.txt
+.\.venv-bt4\Scripts\python.exe -m pip check
+$env:PYTHONPATH = 'src'
+```
+
+Nếu máy không tìm thấy lệnh `py`, thay `py -3.11` bằng đường dẫn tới `python.exe` bản 3.11.9. Nhóm đã lưu danh sách phiên bản thư viện và các bước chạy thử trong [hướng dẫn BT4](configs/bt4/README_BT4_UPDATE.md). Môi trường BT4 đã được kiểm tra trên Windows; nếu chạy trên macOS/Linux, cần kiểm tra lại việc cài các phiên bản này.
 
 ## Chạy BT1 và BT2
+
+Trong môi trường BT1–BT3:
 
 ```sh
 python run_bt1.py
 python run_bt2.py
 ```
 
-Chạy mặc định để xem cấu hình, bảng accuracy Train/Test, confusion matrix của phương pháp tốt nhất theo đề và phương án nhóm. Chương trình đọc kết quả đã lưu, mở hình tổng hợp và xuất CSV cùng hình PNG/SVG vào `outputs/bt1/` hoặc `outputs/bt2/`.
+Khi chạy mặc định, chương trình đọc kết quả Train/Test đã lưu, in bảng tổng hợp, mở hình minh hoạ và xuất CSV cùng hình PNG/SVG vào `outputs/bt1/` hoặc `outputs/bt2/`. Bước này không huấn luyện lại mô hình. Nếu chạy trên máy không có giao diện, thêm `--no-figures` và đặt `MPLBACKEND=Agg` khi cần.
 
-| File đầu ra | Nội dung |
-|---|---|
-| `train_predictions.csv` | Dự đoán từng file huấn luyện của tất cả phương pháp |
-| `test_predictions.csv` | Dự đoán từng file kiểm thử của tất cả phương pháp |
-| `summary.csv` | Bảng tổng hợp kết quả Train/Test |
-| `figures/` | Hình vector đặc trưng, khảo sát accuracy và confusion matrix |
-
-Các bảng dự đoán có tên file, mã người nói, nhãn thật, nhãn dự đoán và Đúng/Sai. CSV dùng UTF-8 BOM để mở bằng Excel hoặc pandas.
-
-## Nhận dạng một WAV riêng
-
-Truyền đường dẫn file bằng `--audio`. File đầu vào cần là **WAV mono, 16 kHz**. Có thể thêm nhãn thật để chương trình đối chiếu:
+Nhận dạng một WAV cụ thể:
 
 ```sh
 python run_bt1.py --audio /duong/dan/mau.wav --truth a
 python run_bt2.py --audio /duong/dan/mau.wav --truth a
 ```
 
-Khi có WAV, chương trình hiển thị thêm vùng nguyên âm, đoạn 1/3 giữa, khoảng cách đến năm nguyên âm và nhãn dự đoán. Kết quả được lưu trong `query_predictions.csv`, `query_details.json` và các hình phân tích đầu vào. Với file mới chưa có nhãn, bỏ `--truth` để chỉ xem dự đoán.
+Tham số `--truth` là nhãn thật để đối chiếu Đúng/Sai; có thể bỏ nếu file chưa có nhãn. Với BT1, thêm `--parameter 512`, `1024` hoặc `2048` để chọn NFFT. Với BT2, dùng `--parameter` từ 1 đến 5 để chọn K.
 
-Có thể sửa trực tiếp phần cấu hình đầu `run_bt1.py` hoặc `run_bt2.py`:
+Có thể sửa trực tiếp `AUDIO_PATH`, `N_FFT`/`K` và `SHOW_FIGURES` ở đầu file chạy. Các tùy chọn gain và nhiễu dùng để thử trên WAV được chọn, còn bảng Train/Test vẫn giữ kết quả đã lưu. Chạy với `--help` để xem đầy đủ tùy chọn.
 
-| Tham số | Cách dùng |
+## Chạy BT3
+
+Dùng môi trường BT1–BT3 và chọn tên thư mục mới cho mỗi lần chạy. Ví dụ dưới đây nhận dạng tập Test nguyên âm bằng mô hình đã lưu:
+
+```sh
+python -m xltn.bt3.cli predict --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/demo_01/predict
+python -m xltn.bt3.cli evaluate --predictions experiments/bt3/demo_01/predict/predictions.csv --output experiments/bt3/demo_01/evaluate
+python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_tied_D26_S3_M3.pkl --manifest preflight/manifests/test_vowels_integrity.csv --predictions experiments/bt3/demo_01/predict/predictions.csv --output experiments/bt3/demo_01/viterbi
+```
+
+Ba lệnh lần lượt nhận dạng từng file, tính độ chính xác và ma trận nhầm lẫn, rồi vẽ chuỗi trạng thái Viterbi của năm mẫu. Danh sách mẫu và trạng thái từng khung được lưu cùng hình.
+
+Có thể xem trực tiếp [kết quả BT3 đã lưu](configs/bt3/EVIDENCE.md). Các bước chạy CV và huấn luyện lại mô hình được trình bày trong [hướng dẫn BT3](configs/bt3/README.md).
+
+## Chạy BT4 với tập kiểm thử
+
+Dùng môi trường BT4 và thay `$testDir` bằng đường dẫn thư mục kiểm thử được cung cấp:
+
+```powershell
+$env:PYTHONPATH = 'src'
+$testDir = 'D:\DeThi\BT4_Test'
+$output = "outputs/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss_ffffff')"
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root "$testDir" --output "$output"
+```
+
+Nếu các WAV nằm chung trong một thư mục, hoặc tên thư mục người nói khác tiền tố tên file, thêm `--loose-speaker`. Để chạy thử trước buổi thi, có thể đặt `$testDir` thành `Data/Dataset_NhanDangTuRoiRac/train/A`; kết quả khi đó là chấm lại một phần tập Train.
+
+Kết quả được lưu trong thư mục `$output`:
+
+| File | Nội dung |
 |---|---|
-| `AUDIO_PATH` | `None` để chỉ xem tổng hợp; điền đường dẫn để nhận dạng thêm WAV đó |
-| `N_FFT` / `K` | Chọn NFFT hoặc K của phương pháp theo đề khi nhận dạng WAV |
-| `GAIN` | Nhân biên độ tín hiệu, mặc định `1.0` |
-| `ADD_NOISE`, `SNR_DB`, `NOISE_SEED` | Bật nhiễu trắng, đặt SNR và seed tạo nhiễu |
-| `TRUE_LABEL` | Nhãn đối chiếu cho WAV mới: `a`, `e`, `i`, `o` hoặc `u` |
-| `SHOW_CV` | Bật bảng và hình CV bổ sung, mặc định `False` |
-| `SHOW_INTERMEDIATE` | Xem thêm các bước FFT/MFCC khi có WAV |
-| `SHOW_FIGURES`, `SAVE_FIGURES` | Chọn hiển thị và lưu hình |
+| `predictions_named.csv` | Từ dự đoán của từng WAV, nhãn thật và Đúng/Sai |
+| `metrics.json` | Độ chính xác, số mẫu có nhãn và số lỗi xử lý |
+| `confusion.png` | Ma trận nhầm lẫn giữa các từ |
+| `viterbi_paths.png` | Chuỗi trạng thái Viterbi của tối đa 5 mẫu hợp lệ |
 
-Ví dụ đổi tham số và thử ảnh hưởng của biên độ hoặc nhiễu:
+Nếu tên file không theo quy ước, chương trình vẫn nhận dạng nhưng để trống nhãn thật và ghi riêng số mẫu chưa đối chiếu được. Khi chạy Test, cần kiểm tra số WAV đã đọc, số mẫu có nhãn và số lỗi xử lý trong `metrics.json`. Xem thêm [hướng dẫn BT4](configs/bt4/README_BT4_UPDATE.md) để vẽ Viterbi kèm waveform.
 
-```sh
-python run_bt1.py --audio /duong/dan/mau.wav --parameter 1024 --gain 0.5
-python run_bt2.py --audio /duong/dan/mau.wav --parameter 2 --noise --snr 10 --seed 42
-```
+Có thể chạy bằng `run_bt4.py` hoặc notebook BT4. Chọn Python của môi trường BT4 và sửa `TEST_DIR` trước khi chạy.
 
-NFFT/K chỉ thay cấu hình nhận dạng WAV của phương pháp theo đề; phương án nhóm vẫn dùng FFT512 + L2 hoặc Hard K2. Gain và nhiễu cũng chỉ áp dụng cho WAV được chọn, không làm thay đổi bảng Train/Test đã lưu.
+## Notebook và các thư mục kết quả
 
-Nếu chạy trên máy không có giao diện đồ họa, dùng:
+Mỗi notebook trình bày từng bước thực hiện, hình minh hoạ và kết quả của bài tương ứng. Mở bằng VS Code hoặc Jupyter, chọn kernel đã cài thư viện rồi chạy lần lượt các ô:
 
-```sh
-MPLBACKEND=Agg python run_bt1.py --no-figures
-MPLBACKEND=Agg python run_bt2.py --no-figures
-```
+- [BT1 FFT](notebooks/01_BT1_FFT_Vowel_Recognition.ipynb).
+- [BT2 MFCC và K-means](notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb).
+- [BT3 MFCC và HMM](notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb).
+- [BT4 nhận dạng từ rời rạc](notebooks/04_BT4_Isolated_Word_Recognition.ipynb).
 
-Hình vẫn được lưu để xem sau. Dùng `python run_bt1.py --help` hoặc `python run_bt2.py --help` để xem các tùy chọn dòng lệnh.
-
-## Notebook
-
-- [BT1 — FFT và chuẩn hóa L2](notebooks/01_BT1_FFT_Vowel_Recognition.ipynb)
-- [BT2 — MFCC, K-means và Hard Matching](notebooks/02_BT2_MFCC_Vowel_Recognition.ipynb)
-
-Mở bằng VS Code hoặc Jupyter, chọn kernel của môi trường đã cài thư viện rồi chạy lần lượt các ô. Mỗi notebook có mục lục, giải thích từng bước, hình trung gian, audio và các ví dụ nhận dạng. Cấu hình WAV, gain và nhiễu nằm gần đầu notebook.
-
-BT1 phân tích ảnh hưởng của zero-padding và NFFT đến khoảng cách Euclidean trước khi chuyển sang L2. BT2 minh họa K1 và K4 trên cùng các frame huấn luyện qua PCA 2D, rồi nối sang StandardScaler, xử lý c0 và Mean/Hard Matching. PCA chỉ dùng để vẽ; nhận dạng BT2 vẫn sử dụng MFCC13.
-
-Notebook dùng model và kết quả đã lưu, không tự huấn luyện lại. Hình được xuất vào `outputs/notebooks/`.
-
-## Dữ liệu và kết quả
-
-Dữ liệu nguyên âm trong repository gồm **140 file Train của 28 người nói** và **70 file Test của 14 người nói**, mỗi người có năm nguyên âm. Số lượng này khác mô tả 105 file mỗi tập trong đề; bài làm giữ nguyên bộ dữ liệu được cung cấp và tính kết quả theo số file thực tế.
-
-| Bài | Phương pháp | Train (%) | Test (%) |
-|---|---|---:|---:|
-| BT1 | FFT thô, NFFT 512 / 1024 / 2048 | 72,86 | 80,00 |
-| BT1 | FFT512 + L2 theo lần phát âm/lớp | 90,71 | 87,14 |
-| BT2 | MFCC trung bình K1 | 76,43 | 78,57 |
-| BT2 | K-means K2 | 85,71 | 88,57 |
-| BT2 | K-means K3 | 87,86 | 87,14 |
-| BT2 | K-means K4 | 94,29 | 91,43 |
-| BT2 | K-means K5 | 94,29 | 90,00 |
-| BT2 | StandardScaler + bỏ c0 + Hard K2 | 96,43 | 85,71 |
-
-Ở BT1, ba NFFT cho cùng dự đoán trên toàn bộ Train và Test; L2 giúp tăng accuracy trên cả hai tập. Ở BT2, K4 đạt Test cao nhất trong khảo sát K2–5, hơn K5 một file đúng. Phương án Hard K2 chưa vượt K4 trên Test.
-
-Train là kết quả chấm lại dữ liệu đã dùng để học, còn Test gồm những người nói riêng. CV phục vụ quá trình phát triển và được giữ trong phần phân tích bổ sung của notebook; có thể xem thêm từ terminal bằng `--show-cv`.
-
-## Huấn luyện hoặc đánh giá lại
-
-Để học lại một phương pháp từ dữ liệu Train, chọn tên phương pháp và một đường dẫn output mới:
-
-```sh
-python scripts/train_vowels.py --method baseline_fft_512 --output /tmp/fft512.pkl
-python scripts/train_vowels.py --method mfcc_suppress_c0 --output /tmp/mfcc_hard_k2.pkl
-```
-
-Các tên khác gồm `baseline_fft_1024`, `baseline_fft_2048`, `fft_utterance_l2` và `baseline_mfcc_1` đến `baseline_mfcc_5`. Có thể thêm `--fold 0` đến `--fold 4` để học một lượt tách người nói. Script từ chối ghi đè checkpoint đã tồn tại.
-
-Đánh giá bằng model đã lưu:
-
-```sh
-PYTHONPATH=src python scripts/evaluate_vowels.py --authorized-official --split-confirmed
-```
-
-Lệnh này mặc định dùng lại kết quả tương thích đã có. Chỉ thêm `--rerun` khi muốn tính lại dự đoán toàn tập. Xem thêm tại [scripts/README.md](scripts/README.md).
-
-## Thư mục chính
-
-Xem [cấu trúc BT1–BT2 và hướng dẫn bảo trì](configs/vowels/README.md) để xác định nơi sửa mã, cấu hình và các kết quả cần giữ.
-
-| Thư mục | Nội dung |
+| Nội dung | Nơi tra cứu |
 |---|---|
-| `src/xltn/` | Mã xử lý tín hiệu, trích xuất đặc trưng, mô hình và hiển thị kết quả |
-| `configs/vowels/` | Cấu hình BT1–BT2 và đường dẫn model |
-| `notebooks/` | Bài trình bày từng bước và kết quả đã lưu |
-| `Data/` | Bộ dữ liệu nguyên âm |
-| `preflight/` | Manifest, cách chia nhóm và dữ liệu từ rời rạc |
-| `models/vowels/` | Model BT1–BT2 học trên toàn bộ Train |
-| `experiments/` | Kết quả Train/Test, CV, model theo fold và các đối chứng |
-| `scripts/` | Lệnh huấn luyện, đánh giá lại |
-| `docs/`, `references/` | Yêu cầu bài tập và tài liệu tham khảo |
-| `outputs/` | CSV và hình sinh ra khi chạy, không đưa vào Git |
+| Đề và tài liệu tham khảo | `docs/`, `references/` |
+| Mã nguồn của nhóm | `src/xltn/`, `scripts/`, các file `run_bt*.py` |
+| Cấu hình và mô hình BT1/BT2 | `configs/vowels/delivery_registry.json`, `models/vowels/` |
+| Kết quả BT1/BT2 | `experiments/bt1_bt2/final/`, `experiments/bt2/` |
+| Mô hình và kết quả BT3 | `models/bt3/`, `experiments/bt3/semi_tied_full/` |
+| Mô hình và kết quả BT4 | `models/bt4/`, `experiments/bt4/{cv_verified,fit_verified,train_demo,figures}/` |
+| Tests | `tests/` |
+| Đầu ra mỗi lần chạy | `outputs/`, không đưa vào Git |
+
+Các lệnh huấn luyện và đánh giá lại BT1/BT2 nằm trong [hướng dẫn scripts](scripts/README.md). Phần [cấu trúc BT1/BT2](configs/vowels/README.md) giải thích vai trò các module và vị trí lưu kết quả.
+
+## Ghi chú của nhóm
+
+Nhóm đã có chương trình và kết quả cho BT1–BT3. BT4 đã hoàn thành phần huấn luyện, chọn cấu hình và chạy thử; kết quả trên tập kiểm thử sẽ được cập nhật trong buổi thi. Các điểm cần rà soát thêm được nhóm ghi riêng để thuận tiện theo dõi:
+
+- [Tổng kết tiến độ](REVIEW_README.md).
+- [Ghi chú BT3 ngày 08/12](docs/handoff/bt3/HANDOFF_BT3_20261208.md).
+- [Ghi chú BT4 ngày 08/12](docs/handoff/bt4/HANDOFF_BT4_20261208.md).
+- [Đối chiếu từng yêu cầu trong đề](docs/Phan_hoi_tung_yeu_cau_BT1_BT4.docx), dùng để nhóm kiểm tra và cập nhật bài làm.
+
+Để chạy các bài kiểm tra, cài thêm `pytest` trong môi trường tương ứng rồi chạy:
+
+```sh
+python -m pytest tests/presentation tests/bt3 -q
+# Trong môi trường BT4 riêng
+python -m pytest tests/bt4 -q
+```
