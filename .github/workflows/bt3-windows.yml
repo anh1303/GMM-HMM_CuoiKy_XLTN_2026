@@ -1,0 +1,32 @@
+name: BT3 Windows exam rehearsal
+on:
+  workflow_dispatch:
+  push:
+    branches: [minh_bt3_exam_2641]
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+      PYTHONUTF8: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt nbclient==0.11.0 nbformat==5.11.1
+      - run: python -m unittest discover -s tests/bt3 -v
+      - run: python scripts/verify_bt3_delivery.py
+      - name: Run notebook
+        run: python -c "import nbformat; from nbclient import NotebookClient; n=nbformat.read('notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb',4); NotebookClient(n,timeout=180).execute()"
+      - run: python -m xltn.bt3.cli predict --model models/bt3/semi_tied_full.pkl --manifest preflight/manifests/test_vowels_integrity.csv --allow-official-test --output experiments/bt3/rehearsal_01/D26_S4_M1/predict
+      - run: python -m xltn.bt3.cli evaluate --predictions experiments/bt3/rehearsal_01/D26_S4_M1/predict/predictions.csv --output experiments/bt3/rehearsal_01/D26_S4_M1/evaluate
+      - name: Verify exam result
+        run: |
+          $metrics = Get-Content experiments/bt3/rehearsal_01/D26_S4_M1/evaluate/metrics.json -Raw | ConvertFrom-Json
+          if ($metrics.n_samples -ne 70 -or $metrics.failure_count -ne 0 -or [math]::Abs($metrics.accuracy - 66/70) -gt 1e-9) { throw 'Unexpected Test result' }
