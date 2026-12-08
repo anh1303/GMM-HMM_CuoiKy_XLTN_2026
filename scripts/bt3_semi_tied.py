@@ -149,7 +149,7 @@ def main():
         diagnostics = args.fit_selection.parent.parent / "fit"
         diagnostics.mkdir(exist_ok=False)
         bundle, histories = train(rows, features, setting, dsp)
-        training_curves(diagnostics, histories)
+        training_curves(diagnostics, histories, setting="/".join(map(str, setting)))
         write_json(diagnostics / "diagonal_history.json", histories)
         a, history, mass = adapt(bundle, rows, features)
         np.savez(diagnostics / "semi_tied.npz", transform=a, objective=history, component_mass=mass)

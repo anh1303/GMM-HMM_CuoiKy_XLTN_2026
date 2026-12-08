@@ -1,0 +1,5282 @@
+{
+  "a": [
+    {
+      "status": "PASS",
+      "error": "",
+      "states": 4,
+      "mixtures": 1,
+      "dimension": 26,
+      "utterances": 84,
+      "frames": 8871,
+      "lengths": [
+        75,
+        75,
+        75,
+        54,
+        54,
+        54,
+        124,
+        124,
+        124,
+        42,
+        42,
+        42,
+        117,
+        117,
+        117,
+        223,
+        223,
+        223,
+        40,
+        40,
+        40,
+        118,
+        118,
+        118,
+        56,
+        56,
+        56,
+        138,
+        138,
+        138,
+        118,
+        118,
+        118,
+        170,
+        170,
+        170,
+        126,
+        126,
+        126,
+        104,
+        104,
+        104,
+        105,
+        105,
+        105,
+        46,
+        46,
+        46,
+        72,
+        72,
+        72,
+        129,
+        129,
+        129,
+        132,
+        132,
+        132,
+        91,
+        91,
+        91,
+        32,
+        32,
+        32,
+        116,
+        116,
+        116,
+        104,
+        104,
+        104,
+        93,
+        93,
+        93,
+        266,
+        266,
+        266,
+        95,
+        95,
+        95,
+        74,
+        74,
+        74,
+        97,
+        97,
+        97
+      ],
+      "init_seconds": 0.07949866697890684,
+      "fit_seconds": 0.8692932080011815,
+      "em_updates": 20,
+      "stopping_reason": "map_parameter_stable",
+      "history": [
+        {
+          "em_updates": 0,
+          "total_log_likelihood": -289882.9441525598,
+          "log_likelihood_per_frame": -32.677594876852645,
+          "delta_ll_per_frame": null,
+          "max_parameter_change": null,
+          "min_covariance": 0.2059546627671262,
+          "mean_covariance": 0.9387123964621144,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3039.552708162511,
+            663.6369246585011,
+            2666.7982380461453,
+            2501.012129132851
+          ],
+          "mixture_effective_frames": [
+            [
+              3039.552708162511
+            ],
+            [
+              663.6369246585011
+            ],
+            [
+              2666.7982380461453
+            ],
+            [
+              2501.012129132851
+            ]
+          ],
+          "min_mixture_effective_frames": 663.6369246585011
+        },
+        {
+          "em_updates": 1,
+          "total_log_likelihood": -266727.055280418,
+          "log_likelihood_per_frame": -30.06730416868651,
+          "delta_ll_per_frame": 2.610290708166134,
+          "max_parameter_change": 5.811911047474892,
+          "min_covariance": 0.10101062843671252,
+          "mean_covariance": 1.2195986732394815,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3030.2849107071484,
+            620.7656095317415,
+            2859.6049060720657,
+            2360.344573689051
+          ],
+          "mixture_effective_frames": [
+            [
+              3030.2849107071484
+            ],
+            [
+              620.7656095317415
+            ],
+            [
+              2859.6049060720657
+            ],
+            [
+              2360.344573689051
+            ]
+          ],
+          "min_mixture_effective_frames": 620.7656095317415
+        },
+        {
+          "em_updates": 2,
+          "total_log_likelihood": -265487.2862813254,
+          "log_likelihood_per_frame": -29.927548898807956,
+          "delta_ll_per_frame": 0.13975526987855147,
+          "max_parameter_change": 5.370556614889514,
+          "min_covariance": 0.09508135275207011,
+          "mean_covariance": 1.0594515245151532,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.916265680795,
+            621.9067047306031,
+            2977.1459295788904,
+            2244.0311000097186
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.916265680795
+            ],
+            [
+              621.9067047306031
+            ],
+            [
+              2977.1459295788904
+            ],
+            [
+              2244.0311000097186
+            ]
+          ],
+          "min_mixture_effective_frames": 621.9067047306031
+        },
+        {
+          "em_updates": 3,
+          "total_log_likelihood": -265071.20495101437,
+          "log_likelihood_per_frame": -29.880645355767598,
+          "delta_ll_per_frame": 0.046903543040358354,
+          "max_parameter_change": 0.1363473651600512,
+          "min_covariance": 0.09509001665312593,
+          "mean_covariance": 1.0456644980800123,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7775159014946,
+            624.3831812131689,
+            3076.1255085411217,
+            2142.7137943442167
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7775159014946
+            ],
+            [
+              624.3831812131689
+            ],
+            [
+              3076.1255085411217
+            ],
+            [
+              2142.7137943442167
+            ]
+          ],
+          "min_mixture_effective_frames": 624.3831812131689
+        },
+        {
+          "em_updates": 4,
+          "total_log_likelihood": -264749.9575044531,
+          "log_likelihood_per_frame": -29.844432138930568,
+          "delta_ll_per_frame": 0.036213216837029695,
+          "max_parameter_change": 0.11224693143469591,
+          "min_covariance": 0.08778107980908548,
+          "mean_covariance": 1.037288249268629,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.768487803345,
+            627.5657024218094,
+            3146.5090565701676,
+            2069.1567532046734
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.768487803345
+            ],
+            [
+              627.5657024218094
+            ],
+            [
+              3146.5090565701676
+            ],
+            [
+              2069.1567532046734
+            ]
+          ],
+          "min_mixture_effective_frames": 627.5657024218094
+        },
+        {
+          "em_updates": 5,
+          "total_log_likelihood": -264608.5096744033,
+          "log_likelihood_per_frame": -29.828487168797576,
+          "delta_ll_per_frame": 0.015944970132993657,
+          "max_parameter_change": 0.049199502280215746,
+          "min_covariance": 0.0831643015370643,
+          "mean_covariance": 1.0314570077443599,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.758903116144,
+            630.2237275376156,
+            3181.1490620269205,
+            2031.8683073193204
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.758903116144
+            ],
+            [
+              630.2237275376156
+            ],
+            [
+              3181.1490620269205
+            ],
+            [
+              2031.8683073193204
+            ]
+          ],
+          "min_mixture_effective_frames": 630.2237275376156
+        },
+        {
+          "em_updates": 6,
+          "total_log_likelihood": -264574.10266551253,
+          "log_likelihood_per_frame": -29.824608574626595,
+          "delta_ll_per_frame": 0.003878594170979716,
+          "max_parameter_change": 0.02867938375313961,
+          "min_covariance": 0.08108567356637889,
+          "mean_covariance": 1.028610362841195,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7482914546936,
+            632.4945537735381,
+            3195.3502724030964,
+            2015.4068823686837
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7482914546936
+            ],
+            [
+              632.4945537735381
+            ],
+            [
+              3195.3502724030964
+            ],
+            [
+              2015.4068823686837
+            ]
+          ],
+          "min_mixture_effective_frames": 632.4945537735381
+        },
+        {
+          "em_updates": 7,
+          "total_log_likelihood": -264568.3790442065,
+          "log_likelihood_per_frame": -29.82396336875285,
+          "delta_ll_per_frame": 0.0006452058737469947,
+          "max_parameter_change": 0.01379644691024523,
+          "min_covariance": 0.08052905388030512,
+          "mean_covariance": 1.0272753684691254,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7334396790516,
+            634.0951664432173,
+            3199.805623205987,
+            2009.3657706717559
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7334396790516
+            ],
+            [
+              634.0951664432173
+            ],
+            [
+              3199.805623205987
+            ],
+            [
+              2009.3657706717559
+            ]
+          ],
+          "min_mixture_effective_frames": 634.0951664432173
+        },
+        {
+          "em_updates": 8,
+          "total_log_likelihood": -264567.6594707935,
+          "log_likelihood_per_frame": -29.823882253499438,
+          "delta_ll_per_frame": 8.111525341245209e-05,
+          "max_parameter_change": 0.007544066923938164,
+          "min_covariance": 0.08031788788350941,
+          "mean_covariance": 1.0268028219674088,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7196114368544,
+            635.1499097015154,
+            3201.076267991421,
+            2007.0542108702064
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7196114368544
+            ],
+            [
+              635.1499097015154
+            ],
+            [
+              3201.076267991421
+            ],
+            [
+              2007.0542108702064
+            ]
+          ],
+          "min_mixture_effective_frames": 635.1499097015154
+        },
+        {
+          "em_updates": 9,
+          "total_log_likelihood": -264567.55549075466,
+          "log_likelihood_per_frame": -29.823870532155862,
+          "delta_ll_per_frame": 1.1721343573320562e-05,
+          "max_parameter_change": 0.005900198969371662,
+          "min_covariance": 0.08023156163383885,
+          "mean_covariance": 1.026637655485815,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7085547636407,
+            635.8600632486817,
+            3201.384183782402,
+            2006.047198205258
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7085547636407
+            ],
+            [
+              635.8600632486817
+            ],
+            [
+              3201.384183782402
+            ],
+            [
+              2006.047198205258
+            ]
+          ],
+          "min_mixture_effective_frames": 635.8600632486817
+        },
+        {
+          "em_updates": 10,
+          "total_log_likelihood": -264567.5337226501,
+          "log_likelihood_per_frame": -29.823868078305726,
+          "delta_ll_per_frame": 2.4538501382076494e-06,
+          "max_parameter_change": 0.004529615542392396,
+          "min_covariance": 0.08019877772035512,
+          "mean_covariance": 1.0265772976263163,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.7000561781815,
+            636.3647293417007,
+            3201.3652536301256,
+            2005.5699608500056
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.7000561781815
+            ],
+            [
+              636.3647293417007
+            ],
+            [
+              3201.3652536301256
+            ],
+            [
+              2005.5699608500056
+            ]
+          ],
+          "min_mixture_effective_frames": 636.3647293417007
+        },
+        {
+          "em_updates": 11,
+          "total_log_likelihood": -264567.5262337056,
+          "log_likelihood_per_frame": -29.823867234100504,
+          "delta_ll_per_frame": 8.442052203282947e-07,
+          "max_parameter_change": 0.0035254083186071483,
+          "min_covariance": 0.08018484646408791,
+          "mean_covariance": 1.0265578808231526,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.693498121648,
+            636.7408253674726,
+            3201.236700412293,
+            2005.3289760985826
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.693498121648
+            ],
+            [
+              636.7408253674726
+            ],
+            [
+              3201.236700412293
+            ],
+            [
+              2005.3289760985826
+            ]
+          ],
+          "min_mixture_effective_frames": 636.7408253674726
+        },
+        {
+          "em_updates": 12,
+          "total_log_likelihood": -264567.52203712286,
+          "log_likelihood_per_frame": -29.8238667610329,
+          "delta_ll_per_frame": 4.7306760357363816e-07,
+          "max_parameter_change": 0.0027846287251946933,
+          "min_covariance": 0.08017830566170131,
+          "mean_covariance": 1.026555118126238,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.688370006069,
+            637.0311469829048,
+            3201.080350296889,
+            2005.200132714137
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.688370006069
+            ],
+            [
+              637.0311469829048
+            ],
+            [
+              3201.080350296889
+            ],
+            [
+              2005.200132714137
+            ]
+          ],
+          "min_mixture_effective_frames": 637.0311469829048
+        },
+        {
+          "em_updates": 13,
+          "total_log_likelihood": -264567.5190688393,
+          "log_likelihood_per_frame": -29.82386642642761,
+          "delta_ll_per_frame": 3.346052919355425e-07,
+          "max_parameter_change": 0.002228802037195443,
+          "min_covariance": 0.08017498127231779,
+          "mean_covariance": 1.026558999712191,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.684304590945,
+            637.260951012305,
+            3200.927714639229,
+            2005.1270297575345
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.684304590945
+            ],
+            [
+              637.260951012305
+            ],
+            [
+              3200.927714639229
+            ],
+            [
+              2005.1270297575345
+            ]
+          ],
+          "min_mixture_effective_frames": 637.260951012305
+        },
+        {
+          "em_updates": 14,
+          "total_log_likelihood": -264567.51683815353,
+          "log_likelihood_per_frame": -29.8238661749694,
+          "delta_ll_per_frame": 2.514582106125703e-07,
+          "max_parameter_change": 0.001804604533386378,
+          "min_covariance": 0.08017316867343412,
+          "mean_covariance": 1.0265652219954648,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.6810410451185,
+            637.446180987614,
+            3200.7899977844886,
+            2005.0827801827772
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.6810410451185
+            ],
+            [
+              637.446180987614
+            ],
+            [
+              3200.7899977844886
+            ],
+            [
+              2005.0827801827772
+            ]
+          ],
+          "min_mixture_effective_frames": 637.446180987614
+        },
+        {
+          "em_updates": 15,
+          "total_log_likelihood": -264567.515150246,
+          "log_likelihood_per_frame": -29.823865984696877,
+          "delta_ll_per_frame": 1.9027252345916088e-07,
+          "max_parameter_change": 0.0014757882488818375,
+          "min_covariance": 0.08017210917891215,
+          "mean_covariance": 1.0265719192534666,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.6783920757935,
+            637.5975152269947,
+            3200.6699776136115,
+            2005.0541150836243
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.6783920757935
+            ],
+            [
+              637.5975152269947
+            ],
+            [
+              3200.6699776136115
+            ],
+            [
+              2005.0541150836243
+            ]
+          ],
+          "min_mixture_effective_frames": 637.5975152269947
+        },
+        {
+          "em_updates": 16,
+          "total_log_likelihood": -264567.5138771671,
+          "log_likelihood_per_frame": -29.823865841186684,
+          "delta_ll_per_frame": 1.4351019075176262e-07,
+          "max_parameter_change": 0.0012173061274491914,
+          "min_covariance": 0.08017144436628719,
+          "mean_covariance": 1.0265783092671776,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.676221136886,
+            637.7224504757379,
+            3200.5670387410028,
+            2005.034289646389
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.676221136886
+            ],
+            [
+              637.7224504757379
+            ],
+            [
+              3200.5670387410028
+            ],
+            [
+              2005.034289646389
+            ]
+          ],
+          "min_mixture_effective_frames": 637.7224504757379
+        },
+        {
+          "em_updates": 17,
+          "total_log_likelihood": -264567.51291913254,
+          "log_likelihood_per_frame": -29.823865733190456,
+          "delta_ll_per_frame": 1.0799622769360342e-07,
+          "max_parameter_change": 0.0010115395091978563,
+          "min_covariance": 0.08017099735526378,
+          "mean_covariance": 1.0265840991941304,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.674427102469,
+            637.8264444701726,
+            3200.47935892461,
+            2005.0197695027484
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.674427102469
+            ],
+            [
+              637.8264444701726
+            ],
+            [
+              3200.47935892461
+            ],
+            [
+              2005.0197695027484
+            ]
+          ],
+          "min_mixture_effective_frames": 637.8264444701726
+        },
+        {
+          "em_updates": 18,
+          "total_log_likelihood": -264567.51219772117,
+          "log_likelihood_per_frame": -29.823865651868015,
+          "delta_ll_per_frame": 8.132244076984212e-08,
+          "max_parameter_change": 0.000845886320839373,
+          "min_covariance": 0.08017067755406736,
+          "mean_covariance": 1.0265892156534653,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.6729339152303,
+            637.9135840976627,
+            3200.404846106498,
+            2005.0086358806225
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.6729339152303
+            ],
+            [
+              637.9135840976627
+            ],
+            [
+              3200.404846106498
+            ],
+            [
+              2005.0086358806225
+            ]
+          ],
+          "min_mixture_effective_frames": 637.9135840976627
+        },
+        {
+          "em_updates": 19,
+          "total_log_likelihood": -264567.51165273355,
+          "log_likelihood_per_frame": -29.82386559043327,
+          "delta_ll_per_frame": 6.143474455227001e-08,
+          "max_parameter_change": 0.0007111912429360601,
+          "min_covariance": 0.08017043678877686,
+          "mean_covariance": 1.0265936799455417,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.671683519371,
+            637.986998954854,
+            3200.3415160346945,
+            2004.999801491081
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.671683519371
+            ],
+            [
+              637.986998954854
+            ],
+            [
+              3200.3415160346945
+            ],
+            [
+              2004.999801491081
+            ]
+          ],
+          "min_mixture_effective_frames": 637.986998954854
+        },
+        {
+          "em_updates": 20,
+          "total_log_likelihood": -264567.5112389009,
+          "log_likelihood_per_frame": -29.823865543783214,
+          "delta_ll_per_frame": 4.6650057734352345e-08,
+          "max_parameter_change": 0.0006007038395643427,
+          "min_covariance": 0.08017024833073762,
+          "mean_covariance": 1.0265975502381175,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3027.670630976707,
+            638.0491295787435,
+            3200.2876212679785,
+            2004.9926181765798
+          ],
+          "mixture_effective_frames": [
+            [
+              3027.670630976707
+            ],
+            [
+              638.0491295787435
+            ],
+            [
+              3200.2876212679785
+            ],
+            [
+              2004.9926181765798
+            ]
+          ],
+          "min_mixture_effective_frames": 638.0491295787435
+        }
+      ],
+      "min_effective_frames": 638.0491295787435,
+      "support_warning": false,
+      "final_total_log_likelihood": -264567.5112389009,
+      "save_load_abs_error": 0.0,
+      "regularization_factor": 1,
+      "parameter_count": 211,
+      "topology": "self/next, learned allowed transitions, fixed start0, final absorbing; forward sums over final states",
+      "objective_note": "data likelihood only; MAP penalty not computed; floored regularized M-step is not pure ML EM"
+    }
+  ],
+  "e": [
+    {
+      "status": "PASS",
+      "error": "",
+      "states": 4,
+      "mixtures": 1,
+      "dimension": 26,
+      "utterances": 84,
+      "frames": 9207,
+      "lengths": [
+        93,
+        93,
+        93,
+        78,
+        78,
+        78,
+        122,
+        122,
+        122,
+        45,
+        45,
+        45,
+        126,
+        126,
+        126,
+        191,
+        191,
+        191,
+        82,
+        82,
+        82,
+        139,
+        139,
+        139,
+        64,
+        64,
+        64,
+        143,
+        143,
+        143,
+        125,
+        125,
+        125,
+        124,
+        124,
+        124,
+        150,
+        150,
+        150,
+        95,
+        95,
+        95,
+        155,
+        155,
+        155,
+        54,
+        54,
+        54,
+        53,
+        53,
+        53,
+        153,
+        153,
+        153,
+        103,
+        103,
+        103,
+        81,
+        81,
+        81,
+        58,
+        58,
+        58,
+        136,
+        136,
+        136,
+        70,
+        70,
+        70,
+        117,
+        117,
+        117,
+        270,
+        270,
+        270,
+        49,
+        49,
+        49,
+        59,
+        59,
+        59,
+        134,
+        134,
+        134
+      ],
+      "init_seconds": 0.0901949999970384,
+      "fit_seconds": 0.4585947080049664,
+      "em_updates": 12,
+      "stopping_reason": "map_parameter_stable",
+      "history": [
+        {
+          "em_updates": 0,
+          "total_log_likelihood": -280972.63153105066,
+          "log_likelihood_per_frame": -30.517283754865936,
+          "delta_ll_per_frame": null,
+          "max_parameter_change": null,
+          "min_covariance": 0.17491530172106332,
+          "mean_covariance": 0.8447768385471027,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3096.5895886006374,
+            948.8979558354632,
+            2540.4871682079183,
+            2621.025287355984
+          ],
+          "mixture_effective_frames": [
+            [
+              3096.5895886006374
+            ],
+            [
+              948.8979558354632
+            ],
+            [
+              2540.4871682079183
+            ],
+            [
+              2621.025287355984
+            ]
+          ],
+          "min_mixture_effective_frames": 948.8979558354632
+        },
+        {
+          "em_updates": 1,
+          "total_log_likelihood": -259981.46050594794,
+          "log_likelihood_per_frame": -28.237369447805793,
+          "delta_ll_per_frame": 2.279914307060142,
+          "max_parameter_change": 3.3235108792623174,
+          "min_covariance": 0.08201290205661102,
+          "mean_covariance": 1.0187573188998478,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3072.2995839817463,
+            739.3209140259105,
+            2858.1961814346564,
+            2537.1833205576963
+          ],
+          "mixture_effective_frames": [
+            [
+              3072.2995839817463
+            ],
+            [
+              739.3209140259105
+            ],
+            [
+              2858.1961814346564
+            ],
+            [
+              2537.1833205576963
+            ]
+          ],
+          "min_mixture_effective_frames": 739.3209140259105
+        },
+        {
+          "em_updates": 2,
+          "total_log_likelihood": -258931.7554989754,
+          "log_likelihood_per_frame": -28.123357825456218,
+          "delta_ll_per_frame": 0.11401162234957504,
+          "max_parameter_change": 3.1278674512678113,
+          "min_covariance": 0.0771733746556119,
+          "mean_covariance": 0.9491314531478721,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3061.282023200025,
+            683.2881683342072,
+            2947.4312845615545,
+            2514.9985239042144
+          ],
+          "mixture_effective_frames": [
+            [
+              3061.282023200025
+            ],
+            [
+              683.2881683342072
+            ],
+            [
+              2947.4312845615545
+            ],
+            [
+              2514.9985239042144
+            ]
+          ],
+          "min_mixture_effective_frames": 683.2881683342072
+        },
+        {
+          "em_updates": 3,
+          "total_log_likelihood": -258823.6838848354,
+          "log_likelihood_per_frame": -28.11161984195019,
+          "delta_ll_per_frame": 0.011737983506028499,
+          "max_parameter_change": 0.7242732343932476,
+          "min_covariance": 0.0769486163987832,
+          "mean_covariance": 0.931394685000606,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3059.911429692288,
+            663.0857377910037,
+            2976.178735198976,
+            2507.824097317735
+          ],
+          "mixture_effective_frames": [
+            [
+              3059.911429692288
+            ],
+            [
+              663.0857377910037
+            ],
+            [
+              2976.178735198976
+            ],
+            [
+              2507.824097317735
+            ]
+          ],
+          "min_mixture_effective_frames": 663.0857377910037
+        },
+        {
+          "em_updates": 4,
+          "total_log_likelihood": -258811.9209394444,
+          "log_likelihood_per_frame": -28.110342233023175,
+          "delta_ll_per_frame": 0.0012776089270125888,
+          "max_parameter_change": 0.18398745939724348,
+          "min_covariance": 0.07696028376607242,
+          "mean_covariance": 0.9269519396347635,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.0254789647606,
+            655.3149504382233,
+            2986.410583858396,
+            2505.2489867386257
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.0254789647606
+            ],
+            [
+              655.3149504382233
+            ],
+            [
+              2986.410583858396
+            ],
+            [
+              2505.2489867386257
+            ]
+          ],
+          "min_mixture_effective_frames": 655.3149504382233
+        },
+        {
+          "em_updates": 5,
+          "total_log_likelihood": -258810.45645643456,
+          "log_likelihood_per_frame": -28.11018317111269,
+          "delta_ll_per_frame": 0.00015906191048397158,
+          "max_parameter_change": 0.057483808159756844,
+          "min_covariance": 0.07698897603326858,
+          "mean_covariance": 0.9258864113546031,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.192859265335,
+            652.0866125792339,
+            2990.403503657069,
+            2504.3170244983694
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.192859265335
+            ],
+            [
+              652.0866125792339
+            ],
+            [
+              2990.403503657069
+            ],
+            [
+              2504.3170244983694
+            ]
+          ],
+          "min_mixture_effective_frames": 652.0866125792339
+        },
+        {
+          "em_updates": 6,
+          "total_log_likelihood": -258810.22356866125,
+          "log_likelihood_per_frame": -28.110157876470215,
+          "delta_ll_per_frame": 2.529464247951591e-05,
+          "max_parameter_change": 0.021217442973908263,
+          "min_covariance": 0.07700340562877706,
+          "mean_covariance": 0.9255567217099416,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.2843115311293,
+            650.6732221161022,
+            2992.0507408891585,
+            2503.991725463613
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.2843115311293
+            ],
+            [
+              650.6732221161022
+            ],
+            [
+              2992.0507408891585
+            ],
+            [
+              2503.991725463613
+            ]
+          ],
+          "min_mixture_effective_frames": 650.6732221161022
+        },
+        {
+          "em_updates": 7,
+          "total_log_likelihood": -258810.18671882406,
+          "log_likelihood_per_frame": -28.11015387409841,
+          "delta_ll_per_frame": 4.002371803760582e-06,
+          "max_parameter_change": 0.008970948618997276,
+          "min_covariance": 0.07700970446869927,
+          "mean_covariance": 0.9254317915171187,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.3273854930985,
+            650.037475604355,
+            2992.7468097829524,
+            2503.8883291196016
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.3273854930985
+            ],
+            [
+              650.037475604355
+            ],
+            [
+              2992.7468097829524
+            ],
+            [
+              2503.8883291196016
+            ]
+          ],
+          "min_mixture_effective_frames": 650.037475604355
+        },
+        {
+          "em_updates": 8,
+          "total_log_likelihood": -258810.18257685503,
+          "log_likelihood_per_frame": -28.110153424226677,
+          "delta_ll_per_frame": 4.4987173066185706e-07,
+          "max_parameter_change": 0.003934527400276444,
+          "min_covariance": 0.07701244940502557,
+          "mean_covariance": 0.9253815960751439,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.346927813365,
+            649.7478176643799,
+            2993.042866643974,
+            2503.8623878782887
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.346927813365
+            ],
+            [
+              649.7478176643799
+            ],
+            [
+              2993.042866643974
+            ],
+            [
+              2503.8623878782887
+            ]
+          ],
+          "min_mixture_effective_frames": 649.7478176643799
+        },
+        {
+          "em_updates": 9,
+          "total_log_likelihood": -258810.18292878184,
+          "log_likelihood_per_frame": -28.11015346245051,
+          "delta_ll_per_frame": -3.8223830413344797e-08,
+          "max_parameter_change": 0.0017513824754722407,
+          "min_covariance": 0.07701366190182984,
+          "mean_covariance": 0.9253611674698707,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.3557343214106,
+            649.6149237334861,
+            2993.168589262814,
+            2503.8607526822866
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.3557343214106
+            ],
+            [
+              649.6149237334861
+            ],
+            [
+              2993.168589262814
+            ],
+            [
+              2503.8607526822866
+            ]
+          ],
+          "min_mixture_effective_frames": 649.6149237334861
+        },
+        {
+          "em_updates": 10,
+          "total_log_likelihood": -258810.18341411592,
+          "log_likelihood_per_frame": -28.110153515164107,
+          "delta_ll_per_frame": -5.271359614560979e-08,
+          "max_parameter_change": 0.0007884431373779144,
+          "min_covariance": 0.07701420379435736,
+          "mean_covariance": 0.9253528398876624,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.359714402665,
+            649.5536455491257,
+            2993.2216941781,
+            2503.864945870114
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.359714402665
+            ],
+            [
+              649.5536455491257
+            ],
+            [
+              2993.2216941781
+            ],
+            [
+              2503.864945870114
+            ]
+          ],
+          "min_mixture_effective_frames": 649.5536455491257
+        },
+        {
+          "em_updates": 11,
+          "total_log_likelihood": -258810.18364257208,
+          "log_likelihood_per_frame": -28.110153539977418,
+          "delta_ll_per_frame": -2.481331197059192e-08,
+          "max_parameter_change": 0.00035855599001788363,
+          "min_covariance": 0.07701444828952057,
+          "mean_covariance": 0.9253494551465565,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.3615236104306,
+            649.5252571224922,
+            2993.243957404871,
+            2503.8692618622204
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.3615236104306
+            ],
+            [
+              649.5252571224922
+            ],
+            [
+              2993.243957404871
+            ],
+            [
+              2503.8692618622204
+            ]
+          ],
+          "min_mixture_effective_frames": 649.5252571224922
+        },
+        {
+          "em_updates": 12,
+          "total_log_likelihood": -258810.1837202846,
+          "log_likelihood_per_frame": -28.11015354841801,
+          "delta_ll_per_frame": -8.44059131276443e-09,
+          "max_parameter_change": 0.00016454144836508533,
+          "min_covariance": 0.07701455949562268,
+          "mean_covariance": 0.9253480892710818,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3060.362351287949,
+            649.5120413817245,
+            2993.2532028604005,
+            2503.8724044699343
+          ],
+          "mixture_effective_frames": [
+            [
+              3060.362351287949
+            ],
+            [
+              649.5120413817245
+            ],
+            [
+              2993.2532028604005
+            ],
+            [
+              2503.8724044699343
+            ]
+          ],
+          "min_mixture_effective_frames": 649.5120413817245
+        }
+      ],
+      "min_effective_frames": 649.5120413817245,
+      "support_warning": false,
+      "final_total_log_likelihood": -258810.1837202846,
+      "save_load_abs_error": 0.0,
+      "regularization_factor": 1,
+      "parameter_count": 211,
+      "topology": "self/next, learned allowed transitions, fixed start0, final absorbing; forward sums over final states",
+      "objective_note": "data likelihood only; MAP penalty not computed; floored regularized M-step is not pure ML EM"
+    }
+  ],
+  "i": [
+    {
+      "status": "PASS",
+      "error": "",
+      "states": 4,
+      "mixtures": 1,
+      "dimension": 26,
+      "utterances": 84,
+      "frames": 10197,
+      "lengths": [
+        95,
+        95,
+        95,
+        67,
+        67,
+        67,
+        207,
+        207,
+        207,
+        36,
+        36,
+        36,
+        144,
+        144,
+        144,
+        199,
+        199,
+        199,
+        75,
+        75,
+        75,
+        128,
+        128,
+        128,
+        96,
+        96,
+        96,
+        127,
+        127,
+        127,
+        141,
+        141,
+        141,
+        161,
+        161,
+        161,
+        208,
+        208,
+        208,
+        61,
+        61,
+        61,
+        160,
+        160,
+        160,
+        90,
+        90,
+        90,
+        104,
+        104,
+        104,
+        139,
+        139,
+        139,
+        158,
+        158,
+        158,
+        111,
+        111,
+        111,
+        98,
+        98,
+        98,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        105,
+        230,
+        230,
+        230,
+        96,
+        96,
+        96,
+        56,
+        56,
+        56,
+        97,
+        97,
+        97
+      ],
+      "init_seconds": 0.06723891600267962,
+      "fit_seconds": 0.5792562090209685,
+      "em_updates": 18,
+      "stopping_reason": "map_parameter_stable",
+      "history": [
+        {
+          "em_updates": 0,
+          "total_log_likelihood": -302514.3054581423,
+          "log_likelihood_per_frame": -29.66699082653156,
+          "delta_ll_per_frame": null,
+          "max_parameter_change": null,
+          "min_covariance": 0.1423888160194006,
+          "mean_covariance": 0.8330120490610085,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3743.133519361662,
+            1378.0668002811947,
+            1844.6171177796764,
+            3231.1825625774754
+          ],
+          "mixture_effective_frames": [
+            [
+              3743.133519361662
+            ],
+            [
+              1378.0668002811947
+            ],
+            [
+              1844.6171177796764
+            ],
+            [
+              3231.1825625774754
+            ]
+          ],
+          "min_mixture_effective_frames": 1378.0668002811947
+        },
+        {
+          "em_updates": 1,
+          "total_log_likelihood": -273626.56407576025,
+          "log_likelihood_per_frame": -26.834026093533417,
+          "delta_ll_per_frame": 2.8329647329981418,
+          "max_parameter_change": 2.1889756392273956,
+          "min_covariance": 0.08482186028241256,
+          "mean_covariance": 1.078839913486005,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3734.624657054589,
+            1197.9267209191269,
+            2044.7104025750227,
+            3219.7382194512597
+          ],
+          "mixture_effective_frames": [
+            [
+              3734.624657054589
+            ],
+            [
+              1197.9267209191269
+            ],
+            [
+              2044.7104025750227
+            ],
+            [
+              3219.7382194512597
+            ]
+          ],
+          "min_mixture_effective_frames": 1197.9267209191269
+        },
+        {
+          "em_updates": 2,
+          "total_log_likelihood": -272472.83505319245,
+          "log_likelihood_per_frame": -26.720882127409283,
+          "delta_ll_per_frame": 0.11314396612413462,
+          "max_parameter_change": 0.8408382715252141,
+          "min_covariance": 0.0725628465522451,
+          "mean_covariance": 1.0169190268338018,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3733.68383515747,
+            1069.17792982128,
+            2181.8563530124857,
+            3212.28188200876
+          ],
+          "mixture_effective_frames": [
+            [
+              3733.68383515747
+            ],
+            [
+              1069.17792982128
+            ],
+            [
+              2181.8563530124857
+            ],
+            [
+              3212.28188200876
+            ]
+          ],
+          "min_mixture_effective_frames": 1069.17792982128
+        },
+        {
+          "em_updates": 3,
+          "total_log_likelihood": -272137.706751249,
+          "log_likelihood_per_frame": -26.688016745243598,
+          "delta_ll_per_frame": 0.0328653821656838,
+          "max_parameter_change": 0.4065624887711421,
+          "min_covariance": 0.07240096257556376,
+          "mean_covariance": 1.0293142883608406,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3733.3337429712587,
+            958.553502461661,
+            2292.6994484902184,
+            3212.41330607686
+          ],
+          "mixture_effective_frames": [
+            [
+              3733.3337429712587
+            ],
+            [
+              958.553502461661
+            ],
+            [
+              2292.6994484902184
+            ],
+            [
+              3212.41330607686
+            ]
+          ],
+          "min_mixture_effective_frames": 958.553502461661
+        },
+        {
+          "em_updates": 4,
+          "total_log_likelihood": -271909.62060516304,
+          "log_likelihood_per_frame": -26.665648779558992,
+          "delta_ll_per_frame": 0.02236796568460631,
+          "max_parameter_change": 0.276939590197145,
+          "min_covariance": 0.0723903388088239,
+          "mean_covariance": 1.0361398235883248,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.9543154296425,
+            906.1315507834939,
+            2344.0710900340646,
+            3213.8430437528095
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.9543154296425
+            ],
+            [
+              906.1315507834939
+            ],
+            [
+              2344.0710900340646
+            ],
+            [
+              3213.8430437528095
+            ]
+          ],
+          "min_mixture_effective_frames": 906.1315507834939
+        },
+        {
+          "em_updates": 5,
+          "total_log_likelihood": -271852.0322569433,
+          "log_likelihood_per_frame": -26.66000120201464,
+          "delta_ll_per_frame": 0.005647577544351598,
+          "max_parameter_change": 0.17785525837882288,
+          "min_covariance": 0.0724134992446328,
+          "mean_covariance": 1.0352172850080215,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.614216797746,
+            875.4046633505063,
+            2373.824103398086,
+            3215.157016453667
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.614216797746
+            ],
+            [
+              875.4046633505063
+            ],
+            [
+              2373.824103398086
+            ],
+            [
+              3215.157016453667
+            ]
+          ],
+          "min_mixture_effective_frames": 875.4046633505063
+        },
+        {
+          "em_updates": 6,
+          "total_log_likelihood": -271823.6470265376,
+          "log_likelihood_per_frame": -26.65721751755787,
+          "delta_ll_per_frame": 0.0027836844567680303,
+          "max_parameter_change": 0.13951356827333017,
+          "min_covariance": 0.07244020784619289,
+          "mean_covariance": 1.0339370620141208,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.4236709532634,
+            847.1432432694153,
+            2401.4048525681387,
+            3216.0282332091883
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.4236709532634
+            ],
+            [
+              847.1432432694153
+            ],
+            [
+              2401.4048525681387
+            ],
+            [
+              3216.0282332091883
+            ]
+          ],
+          "min_mixture_effective_frames": 847.1432432694153
+        },
+        {
+          "em_updates": 7,
+          "total_log_likelihood": -271799.22518382827,
+          "log_likelihood_per_frame": -26.65482251484047,
+          "delta_ll_per_frame": 0.0023950027174029927,
+          "max_parameter_change": 0.1778019981284511,
+          "min_covariance": 0.07246089161528743,
+          "mean_covariance": 1.0316616784229393,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.2501735952856,
+            825.4523800769267,
+            2422.6595348191067,
+            3216.6379115086816
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.2501735952856
+            ],
+            [
+              825.4523800769267
+            ],
+            [
+              2422.6595348191067
+            ],
+            [
+              3216.6379115086816
+            ]
+          ],
+          "min_mixture_effective_frames": 825.4523800769267
+        },
+        {
+          "em_updates": 8,
+          "total_log_likelihood": -271784.1797038352,
+          "log_likelihood_per_frame": -26.653347033817322,
+          "delta_ll_per_frame": 0.0014754810231484617,
+          "max_parameter_change": 0.1430733479267272,
+          "min_covariance": 0.07247568636572131,
+          "mean_covariance": 1.0285426116192944,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.1066691695964,
+            812.9895293110721,
+            2434.773723306283,
+            3217.130078213056
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.1066691695964
+            ],
+            [
+              812.9895293110721
+            ],
+            [
+              2434.773723306283
+            ],
+            [
+              3217.130078213056
+            ]
+          ],
+          "min_mixture_effective_frames": 812.9895293110721
+        },
+        {
+          "em_updates": 9,
+          "total_log_likelihood": -271780.7949867089,
+          "log_likelihood_per_frame": -26.65301510117769,
+          "delta_ll_per_frame": 0.0003319326396311385,
+          "max_parameter_change": 0.04906456330928055,
+          "min_covariance": 0.07248991242543262,
+          "mean_covariance": 1.028191811946308,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.0374224191505,
+            805.8049979033508,
+            2441.6809004504835,
+            3217.476679227017
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.0374224191505
+            ],
+            [
+              805.8049979033508
+            ],
+            [
+              2441.6809004504835
+            ],
+            [
+              3217.476679227017
+            ]
+          ],
+          "min_mixture_effective_frames": 805.8049979033508
+        },
+        {
+          "em_updates": 10,
+          "total_log_likelihood": -271779.716226553,
+          "log_likelihood_per_frame": -26.652909309262824,
+          "delta_ll_per_frame": 0.00010579191486555686,
+          "max_parameter_change": 0.02771374047879238,
+          "min_covariance": 0.07250146542062783,
+          "mean_covariance": 1.028285081243433,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3732.0053995213134,
+            801.7261285910288,
+            2445.574925925435,
+            3217.6935459622227
+          ],
+          "mixture_effective_frames": [
+            [
+              3732.0053995213134
+            ],
+            [
+              801.7261285910288
+            ],
+            [
+              2445.574925925435
+            ],
+            [
+              3217.6935459622227
+            ]
+          ],
+          "min_mixture_effective_frames": 801.7261285910288
+        },
+        {
+          "em_updates": 11,
+          "total_log_likelihood": -271779.3661696457,
+          "log_likelihood_per_frame": -26.652874979861302,
+          "delta_ll_per_frame": 3.432940152365335e-05,
+          "max_parameter_change": 0.015625552041459212,
+          "min_covariance": 0.07250899138204529,
+          "mean_covariance": 1.0283795121079706,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.98874697342,
+            799.4344924123652,
+            2447.754808177247,
+            3217.8219524369715
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.98874697342
+            ],
+            [
+              799.4344924123652
+            ],
+            [
+              2447.754808177247
+            ],
+            [
+              3217.8219524369715
+            ]
+          ],
+          "min_mixture_effective_frames": 799.4344924123652
+        },
+        {
+          "em_updates": 12,
+          "total_log_likelihood": -271779.2539072339,
+          "log_likelihood_per_frame": -26.652863970504452,
+          "delta_ll_per_frame": 1.1009356850029175e-05,
+          "max_parameter_change": 0.008658642836219421,
+          "min_covariance": 0.07251352896685657,
+          "mean_covariance": 1.0284385659545636,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.97944620445,
+            798.1537302649498,
+            2448.9708155841918,
+            3217.896007946412
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.97944620445
+            ],
+            [
+              798.1537302649498
+            ],
+            [
+              2448.9708155841918
+            ],
+            [
+              3217.896007946412
+            ]
+          ],
+          "min_mixture_effective_frames": 798.1537302649498
+        },
+        {
+          "em_updates": 13,
+          "total_log_likelihood": -271779.2180452436,
+          "log_likelihood_per_frame": -26.652860453588662,
+          "delta_ll_per_frame": 3.5169157887755733e-06,
+          "max_parameter_change": 0.004775857815755735,
+          "min_covariance": 0.07251617352434941,
+          "mean_covariance": 1.0284718025356017,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.9741498577882,
+            797.4398037225864,
+            2449.6479386118326,
+            3217.938107807799
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.9741498577882
+            ],
+            [
+              797.4398037225864
+            ],
+            [
+              2449.6479386118326
+            ],
+            [
+              3217.938107807799
+            ]
+          ],
+          "min_mixture_effective_frames": 797.4398037225864
+        },
+        {
+          "em_updates": 14,
+          "total_log_likelihood": -271779.2065140917,
+          "log_likelihood_per_frame": -26.652859322750974,
+          "delta_ll_per_frame": 1.1308376865114952e-06,
+          "max_parameter_change": 0.0026361060146862236,
+          "min_covariance": 0.07251768585243286,
+          "mean_covariance": 1.028489988049815,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.9711385094415,
+            797.0423716548659,
+            2450.0246529822753,
+            3217.9618368534216
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.9711385094415
+            ],
+            [
+              797.0423716548659
+            ],
+            [
+              2450.0246529822753
+            ],
+            [
+              3217.9618368534216
+            ]
+          ],
+          "min_mixture_effective_frames": 797.0423716548659
+        },
+        {
+          "em_updates": 15,
+          "total_log_likelihood": -271779.20273741474,
+          "log_likelihood_per_frame": -26.652858952379596,
+          "delta_ll_per_frame": 3.70371379115318e-07,
+          "max_parameter_change": 0.0014578315158106925,
+          "min_covariance": 0.0725185410279077,
+          "mean_covariance": 1.0284998994369685,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.9694369006547,
+            796.8212790770883,
+            2450.2341433926194,
+            3217.9751406296514
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.9694369006547
+            ],
+            [
+              796.8212790770883
+            ],
+            [
+              2450.2341433926194
+            ],
+            [
+              3217.9751406296514
+            ]
+          ],
+          "min_mixture_effective_frames": 796.8212790770883
+        },
+        {
+          "em_updates": 16,
+          "total_log_likelihood": -271779.2014583903,
+          "log_likelihood_per_frame": -26.65285882694815,
+          "delta_ll_per_frame": 1.25431447040819e-07,
+          "max_parameter_change": 0.0008076179456737442,
+          "min_covariance": 0.07251902133014873,
+          "mean_covariance": 1.0285053197709597,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.968480765234,
+            796.6983292792438,
+            2450.3506152048917,
+            3217.98257475063
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.968480765234
+            ],
+            [
+              796.6983292792438
+            ],
+            [
+              2450.3506152048917
+            ],
+            [
+              3217.98257475063
+            ]
+          ],
+          "min_mixture_effective_frames": 796.6983292792438
+        },
+        {
+          "em_updates": 17,
+          "total_log_likelihood": -271779.20100214926,
+          "log_likelihood_per_frame": -26.652858782205477,
+          "delta_ll_per_frame": 4.4742671145745277e-08,
+          "max_parameter_change": 0.00044797329089041327,
+          "min_covariance": 0.0725192899776841,
+          "mean_covariance": 1.0285082978496225,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.967945677787,
+            796.6299700881126,
+            2450.4153638755843,
+            3217.986720358521
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.967945677787
+            ],
+            [
+              796.6299700881126
+            ],
+            [
+              2450.4153638755843
+            ],
+            [
+              3217.986720358521
+            ]
+          ],
+          "min_mixture_effective_frames": 796.6299700881126
+        },
+        {
+          "em_updates": 18,
+          "total_log_likelihood": -271779.2008274929,
+          "log_likelihood_per_frame": -26.65285876507727,
+          "delta_ll_per_frame": 1.712820787781756e-08,
+          "max_parameter_change": 0.00024869084707423994,
+          "min_covariance": 0.07251943986507388,
+          "mean_covariance": 1.0285099405242744,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3731.9676470162594,
+            796.5919668848875,
+            2450.4513568986686,
+            3217.989029200182
+          ],
+          "mixture_effective_frames": [
+            [
+              3731.9676470162594
+            ],
+            [
+              796.5919668848875
+            ],
+            [
+              2450.4513568986686
+            ],
+            [
+              3217.989029200182
+            ]
+          ],
+          "min_mixture_effective_frames": 796.5919668848875
+        }
+      ],
+      "min_effective_frames": 796.5919668848875,
+      "support_warning": false,
+      "final_total_log_likelihood": -271779.2008274929,
+      "save_load_abs_error": 0.0,
+      "regularization_factor": 1,
+      "parameter_count": 211,
+      "topology": "self/next, learned allowed transitions, fixed start0, final absorbing; forward sums over final states",
+      "objective_note": "data likelihood only; MAP penalty not computed; floored regularized M-step is not pure ML EM"
+    }
+  ],
+  "o": [
+    {
+      "status": "PASS",
+      "error": "",
+      "states": 4,
+      "mixtures": 1,
+      "dimension": 26,
+      "utterances": 84,
+      "frames": 8622,
+      "lengths": [
+        56,
+        56,
+        56,
+        50,
+        50,
+        50,
+        210,
+        210,
+        210,
+        49,
+        49,
+        49,
+        63,
+        63,
+        63,
+        234,
+        234,
+        234,
+        33,
+        33,
+        33,
+        129,
+        129,
+        129,
+        58,
+        58,
+        58,
+        126,
+        126,
+        126,
+        141,
+        141,
+        141,
+        113,
+        113,
+        113,
+        148,
+        148,
+        148,
+        82,
+        82,
+        82,
+        115,
+        115,
+        115,
+        42,
+        42,
+        42,
+        60,
+        60,
+        60,
+        140,
+        140,
+        140,
+        128,
+        128,
+        128,
+        100,
+        100,
+        100,
+        38,
+        38,
+        38,
+        83,
+        83,
+        83,
+        90,
+        90,
+        90,
+        38,
+        38,
+        38,
+        241,
+        241,
+        241,
+        131,
+        131,
+        131,
+        85,
+        85,
+        85,
+        91,
+        91,
+        91
+      ],
+      "init_seconds": 0.05836191604612395,
+      "fit_seconds": 0.41784458397887647,
+      "em_updates": 13,
+      "stopping_reason": "map_parameter_stable",
+      "history": [
+        {
+          "em_updates": 0,
+          "total_log_likelihood": -290336.9896324549,
+          "log_likelihood_per_frame": -33.673972353567024,
+          "delta_ll_per_frame": null,
+          "max_parameter_change": null,
+          "min_covariance": 0.24695407622356555,
+          "mean_covariance": 1.0326946310978067,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3030.0305702606734,
+            831.9737169117358,
+            2357.327605358285,
+            2402.6681074693324
+          ],
+          "mixture_effective_frames": [
+            [
+              3030.0305702606734
+            ],
+            [
+              831.9737169117358
+            ],
+            [
+              2357.327605358285
+            ],
+            [
+              2402.6681074693324
+            ]
+          ],
+          "min_mixture_effective_frames": 831.9737169117358
+        },
+        {
+          "em_updates": 1,
+          "total_log_likelihood": -263722.6741863646,
+          "log_likelihood_per_frame": -30.587180954113265,
+          "delta_ll_per_frame": 3.086791399453758,
+          "max_parameter_change": 3.8711389971905352,
+          "min_covariance": 0.10238860612850458,
+          "mean_covariance": 1.2483530022178777,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2956.041461739749,
+            775.492379176768,
+            2616.7391507714146,
+            2273.7270083120743
+          ],
+          "mixture_effective_frames": [
+            [
+              2956.041461739749
+            ],
+            [
+              775.492379176768
+            ],
+            [
+              2616.7391507714146
+            ],
+            [
+              2273.7270083120743
+            ]
+          ],
+          "min_mixture_effective_frames": 775.492379176768
+        },
+        {
+          "em_updates": 2,
+          "total_log_likelihood": -261107.2919473193,
+          "log_likelihood_per_frame": -30.283842721795324,
+          "delta_ll_per_frame": 0.30333823231794066,
+          "max_parameter_change": 2.009660023021308,
+          "min_covariance": 0.08281038724629686,
+          "mean_covariance": 1.1351704887529304,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2939.8205251658433,
+            715.5850112244118,
+            2841.303837218947,
+            2125.2906263907944
+          ],
+          "mixture_effective_frames": [
+            [
+              2939.8205251658433
+            ],
+            [
+              715.5850112244118
+            ],
+            [
+              2841.303837218947
+            ],
+            [
+              2125.2906263907944
+            ]
+          ],
+          "min_mixture_effective_frames": 715.5850112244118
+        },
+        {
+          "em_updates": 3,
+          "total_log_likelihood": -260191.9066298067,
+          "log_likelihood_per_frame": -30.177674162584864,
+          "delta_ll_per_frame": 0.10616855921045977,
+          "max_parameter_change": 0.7909368463024185,
+          "min_covariance": 0.06991167256667058,
+          "mean_covariance": 1.1076171180956569,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.536511300803,
+            703.0024187007353,
+            2981.5201044929568,
+            1999.9409655055033
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.536511300803
+            ],
+            [
+              703.0024187007353
+            ],
+            [
+              2981.5201044929568
+            ],
+            [
+              1999.9409655055033
+            ]
+          ],
+          "min_mixture_effective_frames": 703.0024187007353
+        },
+        {
+          "em_updates": 4,
+          "total_log_likelihood": -259574.55037217904,
+          "log_likelihood_per_frame": -30.106071720271288,
+          "delta_ll_per_frame": 0.07160244231357689,
+          "max_parameter_change": 0.2501170366653771,
+          "min_covariance": 0.06022797019865738,
+          "mean_covariance": 1.0905869720040682,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.200048063074,
+            701.5551721530103,
+            3069.417978686608,
+            1913.8268010973097
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.200048063074
+            ],
+            [
+              701.5551721530103
+            ],
+            [
+              3069.417978686608
+            ],
+            [
+              1913.8268010973097
+            ]
+          ],
+          "min_mixture_effective_frames": 701.5551721530103
+        },
+        {
+          "em_updates": 5,
+          "total_log_likelihood": -259292.27551105618,
+          "log_likelihood_per_frame": -30.07333281269499,
+          "delta_ll_per_frame": 0.03273890757630015,
+          "max_parameter_change": 0.0677158279882506,
+          "min_covariance": 0.050238559123596746,
+          "mean_covariance": 1.082598482663939,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.17443567721,
+            702.9102899549808,
+            3120.13057769589,
+            1861.7846966719364
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.17443567721
+            ],
+            [
+              702.9102899549808
+            ],
+            [
+              3120.13057769589
+            ],
+            [
+              1861.7846966719364
+            ]
+          ],
+          "min_mixture_effective_frames": 702.9102899549808
+        },
+        {
+          "em_updates": 6,
+          "total_log_likelihood": -259207.7291364095,
+          "log_likelihood_per_frame": -30.063526923731096,
+          "delta_ll_per_frame": 0.009805888963892931,
+          "max_parameter_change": 0.036437970387495966,
+          "min_covariance": 0.0461727131192852,
+          "mean_covariance": 1.0780146490268858,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.1850332914028,
+            704.432005175419,
+            3139.513237665327,
+            1840.8697238678571
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.1850332914028
+            ],
+            [
+              704.432005175419
+            ],
+            [
+              3139.513237665327
+            ],
+            [
+              1840.8697238678571
+            ]
+          ],
+          "min_mixture_effective_frames": 704.432005175419
+        },
+        {
+          "em_updates": 7,
+          "total_log_likelihood": -259196.57560211633,
+          "log_likelihood_per_frame": -30.062233310382314,
+          "delta_ll_per_frame": 0.0012936133487792558,
+          "max_parameter_change": 0.014506855799635954,
+          "min_covariance": 0.044309594880148476,
+          "mean_covariance": 1.0762343861116022,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.1970616006083,
+            705.4055522511865,
+            3144.7187504301314,
+            1834.6786357180792
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.1970616006083
+            ],
+            [
+              705.4055522511865
+            ],
+            [
+              3144.7187504301314
+            ],
+            [
+              1834.6786357180792
+            ]
+          ],
+          "min_mixture_effective_frames": 705.4055522511865
+        },
+        {
+          "em_updates": 8,
+          "total_log_likelihood": -259195.7543770489,
+          "log_likelihood_per_frame": -30.062138062752133,
+          "delta_ll_per_frame": 9.524763018162664e-05,
+          "max_parameter_change": 0.005617278891408617,
+          "min_covariance": 0.0439969418709044,
+          "mean_covariance": 1.0757005398930675,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.204497006105,
+            705.8821859475083,
+            3146.0270327171593,
+            1832.886284329233
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.204497006105
+            ],
+            [
+              705.8821859475083
+            ],
+            [
+              3146.0270327171593
+            ],
+            [
+              1832.886284329233
+            ]
+          ],
+          "min_mixture_effective_frames": 705.8821859475083
+        },
+        {
+          "em_updates": 9,
+          "total_log_likelihood": -259195.71547190365,
+          "log_likelihood_per_frame": -30.062133550441157,
+          "delta_ll_per_frame": 4.512310977869653e-06,
+          "max_parameter_change": 0.002647093086162844,
+          "min_covariance": 0.04395515370392455,
+          "mean_covariance": 1.0755413661099138,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.2080975820213,
+            706.0869881041216,
+            3146.3546529045234,
+            1832.3502614093347
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.2080975820213
+            ],
+            [
+              706.0869881041216
+            ],
+            [
+              3146.3546529045234
+            ],
+            [
+              1832.3502614093347
+            ]
+          ],
+          "min_mixture_effective_frames": 706.0869881041216
+        },
+        {
+          "em_updates": 10,
+          "total_log_likelihood": -259195.72223820927,
+          "log_likelihood_per_frame": -30.062134335213322,
+          "delta_ll_per_frame": -7.847721671544723e-07,
+          "max_parameter_change": 0.0011268644719413246,
+          "min_covariance": 0.04394494730141543,
+          "mean_covariance": 1.075491833564006,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.2096504587184,
+            706.1692496612169,
+            3146.43304857106,
+            1832.1880513090107
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.2096504587184
+            ],
+            [
+              706.1692496612169
+            ],
+            [
+              3146.43304857106
+            ],
+            [
+              1832.1880513090107
+            ]
+          ],
+          "min_mixture_effective_frames": 706.1692496612169
+        },
+        {
+          "em_updates": 11,
+          "total_log_likelihood": -259195.72602444867,
+          "log_likelihood_per_frame": -30.062134774350344,
+          "delta_ll_per_frame": -4.3913702095630405e-07,
+          "max_parameter_change": 0.00045370719145676475,
+          "min_covariance": 0.043941996050681185,
+          "mean_covariance": 1.0754761926866048,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.2102793838962,
+            706.2010272348272,
+            3146.4501293590515,
+            1832.1385640222313
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.2102793838962
+            ],
+            [
+              706.2010272348272
+            ],
+            [
+              3146.4501293590515
+            ],
+            [
+              1832.1385640222313
+            ]
+          ],
+          "min_mixture_effective_frames": 706.2010272348272
+        },
+        {
+          "em_updates": 12,
+          "total_log_likelihood": -259195.72733895754,
+          "log_likelihood_per_frame": -30.0621349268102,
+          "delta_ll_per_frame": -1.5245985550941163e-07,
+          "max_parameter_change": 0.00017631624315961325,
+          "min_covariance": 0.04394110387502114,
+          "mean_covariance": 1.0754712133433662,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.2105242960624,
+            706.2129979031452,
+            3146.4531306075482,
+            1832.1233471932492
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.2105242960624
+            ],
+            [
+              706.2129979031452
+            ],
+            [
+              3146.4531306075482
+            ],
+            [
+              1832.1233471932492
+            ]
+          ],
+          "min_mixture_effective_frames": 706.2129979031452
+        },
+        {
+          "em_updates": 13,
+          "total_log_likelihood": -259195.72775491592,
+          "log_likelihood_per_frame": -30.06213497505404,
+          "delta_ll_per_frame": -4.8243838649288917e-08,
+          "max_parameter_change": 6.685796297389857e-05,
+          "min_covariance": 0.04394082940356008,
+          "mean_covariance": 1.0754696162965098,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            2937.2106171863347,
+            706.2174296742845,
+            3146.4533235727445,
+            1832.1186295666491
+          ],
+          "mixture_effective_frames": [
+            [
+              2937.2106171863347
+            ],
+            [
+              706.2174296742845
+            ],
+            [
+              3146.4533235727445
+            ],
+            [
+              1832.1186295666491
+            ]
+          ],
+          "min_mixture_effective_frames": 706.2174296742845
+        }
+      ],
+      "min_effective_frames": 706.2174296742845,
+      "support_warning": false,
+      "final_total_log_likelihood": -259195.72775491592,
+      "save_load_abs_error": 0.0,
+      "regularization_factor": 1,
+      "parameter_count": 211,
+      "topology": "self/next, learned allowed transitions, fixed start0, final absorbing; forward sums over final states",
+      "objective_note": "data likelihood only; MAP penalty not computed; floored regularized M-step is not pure ML EM"
+    }
+  ],
+  "u": [
+    {
+      "status": "PASS",
+      "error": "",
+      "states": 4,
+      "mixtures": 1,
+      "dimension": 26,
+      "utterances": 84,
+      "frames": 8757,
+      "lengths": [
+        59,
+        59,
+        59,
+        82,
+        82,
+        82,
+        130,
+        130,
+        130,
+        37,
+        37,
+        37,
+        123,
+        123,
+        123,
+        185,
+        185,
+        185,
+        63,
+        63,
+        63,
+        126,
+        126,
+        126,
+        84,
+        84,
+        84,
+        131,
+        131,
+        131,
+        126,
+        126,
+        126,
+        124,
+        124,
+        124,
+        122,
+        122,
+        122,
+        89,
+        89,
+        89,
+        34,
+        34,
+        34,
+        119,
+        119,
+        119,
+        102,
+        102,
+        102,
+        149,
+        149,
+        149,
+        81,
+        81,
+        81,
+        72,
+        72,
+        72,
+        100,
+        100,
+        100,
+        117,
+        117,
+        117,
+        63,
+        63,
+        63,
+        52,
+        52,
+        52,
+        302,
+        302,
+        302,
+        121,
+        121,
+        121,
+        41,
+        41,
+        41,
+        85,
+        85,
+        85
+      ],
+      "init_seconds": 0.06756795896217227,
+      "fit_seconds": 1.0959313330240548,
+      "em_updates": 37,
+      "stopping_reason": "map_parameter_stable",
+      "history": [
+        {
+          "em_updates": 0,
+          "total_log_likelihood": -266010.3407142455,
+          "log_likelihood_per_frame": -30.37688029168043,
+          "delta_ll_per_frame": null,
+          "max_parameter_change": null,
+          "min_covariance": 0.1280101881584611,
+          "mean_covariance": 0.9147824360915546,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3090.6340341756154,
+            764.4915345538095,
+            2123.9705565658587,
+            2777.90387470473
+          ],
+          "mixture_effective_frames": [
+            [
+              3090.6340341756154
+            ],
+            [
+              764.4915345538095
+            ],
+            [
+              2123.9705565658587
+            ],
+            [
+              2777.90387470473
+            ]
+          ],
+          "min_mixture_effective_frames": 764.4915345538095
+        },
+        {
+          "em_updates": 1,
+          "total_log_likelihood": -242234.6266201103,
+          "log_likelihood_per_frame": -27.661827865720028,
+          "delta_ll_per_frame": 2.7150524259603985,
+          "max_parameter_change": 4.416325177767236,
+          "min_covariance": 0.06116863601569308,
+          "mean_covariance": 1.2085349304056239,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3095.3231778194922,
+            748.0947117911462,
+            2202.081302954614,
+            2711.5008074347525
+          ],
+          "mixture_effective_frames": [
+            [
+              3095.3231778194922
+            ],
+            [
+              748.0947117911462
+            ],
+            [
+              2202.081302954614
+            ],
+            [
+              2711.5008074347525
+            ]
+          ],
+          "min_mixture_effective_frames": 748.0947117911462
+        },
+        {
+          "em_updates": 2,
+          "total_log_likelihood": -240307.92719025162,
+          "log_likelihood_per_frame": -27.441809659729543,
+          "delta_ll_per_frame": 0.2200182059904853,
+          "max_parameter_change": 3.4014233577274724,
+          "min_covariance": 0.05537848444988368,
+          "mean_covariance": 1.0465929496468958,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3094.153994765638,
+            771.1772421369226,
+            2212.227473098774,
+            2679.44128999867
+          ],
+          "mixture_effective_frames": [
+            [
+              3094.153994765638
+            ],
+            [
+              771.1772421369226
+            ],
+            [
+              2212.227473098774
+            ],
+            [
+              2679.44128999867
+            ]
+          ],
+          "min_mixture_effective_frames": 771.1772421369226
+        },
+        {
+          "em_updates": 3,
+          "total_log_likelihood": -240188.2928065945,
+          "log_likelihood_per_frame": -27.428148087997542,
+          "delta_ll_per_frame": 0.013661571732000945,
+          "max_parameter_change": 0.18007307376255643,
+          "min_covariance": 0.05537710183083473,
+          "mean_covariance": 1.0358873361226526,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3094.353346748346,
+            793.6752426520404,
+            2205.4879308483696,
+            2663.483479751247
+          ],
+          "mixture_effective_frames": [
+            [
+              3094.353346748346
+            ],
+            [
+              793.6752426520404
+            ],
+            [
+              2205.4879308483696
+            ],
+            [
+              2663.483479751247
+            ]
+          ],
+          "min_mixture_effective_frames": 793.6752426520404
+        },
+        {
+          "em_updates": 4,
+          "total_log_likelihood": -240142.60909897246,
+          "log_likelihood_per_frame": -27.4229312662981,
+          "delta_ll_per_frame": 0.005216821699443348,
+          "max_parameter_change": 0.11766950191510794,
+          "min_covariance": 0.05537780119409921,
+          "mean_covariance": 1.034848579746512,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3094.7113647039114,
+            821.4764977669284,
+            2185.4095864933092,
+            2655.4025510358656
+          ],
+          "mixture_effective_frames": [
+            [
+              3094.7113647039114
+            ],
+            [
+              821.4764977669284
+            ],
+            [
+              2185.4095864933092
+            ],
+            [
+              2655.4025510358656
+            ]
+          ],
+          "min_mixture_effective_frames": 821.4764977669284
+        },
+        {
+          "em_updates": 5,
+          "total_log_likelihood": -240109.34566752196,
+          "log_likelihood_per_frame": -27.419132770072167,
+          "delta_ll_per_frame": 0.003798496225933264,
+          "max_parameter_change": 0.11366878235679456,
+          "min_covariance": 0.05537811640852313,
+          "mean_covariance": 1.0347397844167483,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3095.0909460012385,
+            851.3343398235043,
+            2159.5720134260514,
+            2651.0027007492085
+          ],
+          "mixture_effective_frames": [
+            [
+              3095.0909460012385
+            ],
+            [
+              851.3343398235043
+            ],
+            [
+              2159.5720134260514
+            ],
+            [
+              2651.0027007492085
+            ]
+          ],
+          "min_mixture_effective_frames": 851.3343398235043
+        },
+        {
+          "em_updates": 6,
+          "total_log_likelihood": -240065.27394883372,
+          "log_likelihood_per_frame": -27.414100028415408,
+          "delta_ll_per_frame": 0.005032741656759089,
+          "max_parameter_change": 0.2658783671560476,
+          "min_covariance": 0.055378181837056346,
+          "mean_covariance": 1.0348769284499413,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3095.4465711545236,
+            889.0230642018238,
+            2124.8402508200006,
+            2647.690113823667
+          ],
+          "mixture_effective_frames": [
+            [
+              3095.4465711545236
+            ],
+            [
+              889.0230642018238
+            ],
+            [
+              2124.8402508200006
+            ],
+            [
+              2647.690113823667
+            ]
+          ],
+          "min_mixture_effective_frames": 889.0230642018238
+        },
+        {
+          "em_updates": 7,
+          "total_log_likelihood": -240014.7384418102,
+          "log_likelihood_per_frame": -27.408329158594288,
+          "delta_ll_per_frame": 0.0057708698211189026,
+          "max_parameter_change": 0.3263832771393833,
+          "min_covariance": 0.055377981894271046,
+          "mean_covariance": 1.0354648569904144,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3095.8916877191564,
+            923.1698204870868,
+            2093.8720070654595,
+            2644.0664847282997
+          ],
+          "mixture_effective_frames": [
+            [
+              3095.8916877191564
+            ],
+            [
+              923.1698204870868
+            ],
+            [
+              2093.8720070654595
+            ],
+            [
+              2644.0664847282997
+            ]
+          ],
+          "min_mixture_effective_frames": 923.1698204870868
+        },
+        {
+          "em_updates": 8,
+          "total_log_likelihood": -239977.95671655386,
+          "log_likelihood_per_frame": -27.404128893063135,
+          "delta_ll_per_frame": 0.004200265531155127,
+          "max_parameter_change": 0.14837307903718955,
+          "min_covariance": 0.055377188747540274,
+          "mean_covariance": 1.0346236698385758,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3096.2770064509446,
+            950.4469392418024,
+            2069.631257496745,
+            2640.6447968105163
+          ],
+          "mixture_effective_frames": [
+            [
+              3096.2770064509446
+            ],
+            [
+              950.4469392418024
+            ],
+            [
+              2069.631257496745
+            ],
+            [
+              2640.6447968105163
+            ]
+          ],
+          "min_mixture_effective_frames": 950.4469392418024
+        },
+        {
+          "em_updates": 9,
+          "total_log_likelihood": -239952.509694333,
+          "log_likelihood_per_frame": -27.40122298667729,
+          "delta_ll_per_frame": 0.0029059063858453155,
+          "max_parameter_change": 0.08592586542141256,
+          "min_covariance": 0.05537605850270767,
+          "mean_covariance": 1.0335258818063138,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3096.5805100018874,
+            974.8614212612862,
+            2047.246671356937,
+            2638.3113973798913
+          ],
+          "mixture_effective_frames": [
+            [
+              3096.5805100018874
+            ],
+            [
+              974.8614212612862
+            ],
+            [
+              2047.246671356937
+            ],
+            [
+              2638.3113973798913
+            ]
+          ],
+          "min_mixture_effective_frames": 974.8614212612862
+        },
+        {
+          "em_updates": 10,
+          "total_log_likelihood": -239921.51333559302,
+          "log_likelihood_per_frame": -27.39768337736588,
+          "delta_ll_per_frame": 0.0035396093114077832,
+          "max_parameter_change": 0.08559922420047394,
+          "min_covariance": 0.05537485758602904,
+          "mean_covariance": 1.0327918879093199,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3096.8484213608044,
+            1003.4413070591476,
+            2019.9632899433375,
+            2636.746981636713
+          ],
+          "mixture_effective_frames": [
+            [
+              3096.8484213608044
+            ],
+            [
+              1003.4413070591476
+            ],
+            [
+              2019.9632899433375
+            ],
+            [
+              2636.746981636713
+            ]
+          ],
+          "min_mixture_effective_frames": 1003.4413070591476
+        },
+        {
+          "em_updates": 11,
+          "total_log_likelihood": -239867.3194469595,
+          "log_likelihood_per_frame": -27.39149474100257,
+          "delta_ll_per_frame": 0.006188636363310718,
+          "max_parameter_change": 0.11862319574591051,
+          "min_covariance": 0.055373601539197174,
+          "mean_covariance": 1.0333245755685523,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3097.1901868375066,
+            1042.4956353569887,
+            1982.0136248084928,
+            2635.300552997016
+          ],
+          "mixture_effective_frames": [
+            [
+              3097.1901868375066
+            ],
+            [
+              1042.4956353569887
+            ],
+            [
+              1982.0136248084928
+            ],
+            [
+              2635.300552997016
+            ]
+          ],
+          "min_mixture_effective_frames": 1042.4956353569887
+        },
+        {
+          "em_updates": 12,
+          "total_log_likelihood": -239745.69957025017,
+          "log_likelihood_per_frame": -27.377606437164573,
+          "delta_ll_per_frame": 0.013888303837995903,
+          "max_parameter_change": 0.15105554399086296,
+          "min_covariance": 0.0553717659536718,
+          "mean_covariance": 1.0328447250775439,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3097.6309002732887,
+            1116.1291692537054,
+            1909.7191966588173,
+            2633.5207338141918
+          ],
+          "mixture_effective_frames": [
+            [
+              3097.6309002732887
+            ],
+            [
+              1116.1291692537054
+            ],
+            [
+              1909.7191966588173
+            ],
+            [
+              2633.5207338141918
+            ]
+          ],
+          "min_mixture_effective_frames": 1116.1291692537054
+        },
+        {
+          "em_updates": 13,
+          "total_log_likelihood": -239488.40851657523,
+          "log_likelihood_per_frame": -27.34822525026553,
+          "delta_ll_per_frame": 0.02938118689904539,
+          "max_parameter_change": 0.3970494869066319,
+          "min_covariance": 0.05536916860881805,
+          "mean_covariance": 1.0315502934794156,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3098.3328618050646,
+            1200.216235128011,
+            1827.8043117103168,
+            2630.646591356605
+          ],
+          "mixture_effective_frames": [
+            [
+              3098.3328618050646
+            ],
+            [
+              1200.216235128011
+            ],
+            [
+              1827.8043117103168
+            ],
+            [
+              2630.646591356605
+            ]
+          ],
+          "min_mixture_effective_frames": 1200.216235128011
+        },
+        {
+          "em_updates": 14,
+          "total_log_likelihood": -239300.05905635204,
+          "log_likelihood_per_frame": -27.326716804425264,
+          "delta_ll_per_frame": 0.02150844584026435,
+          "max_parameter_change": 0.20382617399137049,
+          "min_covariance": 0.055364401730145604,
+          "mean_covariance": 1.0220316985870297,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3098.857317634299,
+            1265.5912209824703,
+            1765.8167178595133,
+            2626.734743523721
+          ],
+          "mixture_effective_frames": [
+            [
+              3098.857317634299
+            ],
+            [
+              1265.5912209824703
+            ],
+            [
+              1765.8167178595133
+            ],
+            [
+              2626.734743523721
+            ]
+          ],
+          "min_mixture_effective_frames": 1265.5912209824703
+        },
+        {
+          "em_updates": 15,
+          "total_log_likelihood": -239206.5749829184,
+          "log_likelihood_per_frame": -27.31604145060162,
+          "delta_ll_per_frame": 0.010675353823643565,
+          "max_parameter_change": 0.16796867867095377,
+          "min_covariance": 0.055360444979087035,
+          "mean_covariance": 1.0134999362784913,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3099.2319865928184,
+            1310.3272829711086,
+            1725.061878125944,
+            2622.378852310137
+          ],
+          "mixture_effective_frames": [
+            [
+              3099.2319865928184
+            ],
+            [
+              1310.3272829711086
+            ],
+            [
+              1725.061878125944
+            ],
+            [
+              2622.378852310137
+            ]
+          ],
+          "min_mixture_effective_frames": 1310.3272829711086
+        },
+        {
+          "em_updates": 16,
+          "total_log_likelihood": -239143.7350702937,
+          "log_likelihood_per_frame": -27.30886548707248,
+          "delta_ll_per_frame": 0.007175963529140166,
+          "max_parameter_change": 0.12480014555192787,
+          "min_covariance": 0.05535758215022329,
+          "mean_covariance": 1.0063385405448302,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3099.4213425508915,
+            1355.6784983676682,
+            1683.8532540676733,
+            2618.0469050137713
+          ],
+          "mixture_effective_frames": [
+            [
+              3099.4213425508915
+            ],
+            [
+              1355.6784983676682
+            ],
+            [
+              1683.8532540676733
+            ],
+            [
+              2618.0469050137713
+            ]
+          ],
+          "min_mixture_effective_frames": 1355.6784983676682
+        },
+        {
+          "em_updates": 17,
+          "total_log_likelihood": -239030.02799102475,
+          "log_likelihood_per_frame": -27.29588078006449,
+          "delta_ll_per_frame": 0.012984707007989362,
+          "max_parameter_change": 0.131024873003033,
+          "min_covariance": 0.055356059961815696,
+          "mean_covariance": 0.9994325799865855,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3099.6301857003245,
+            1432.2669558578716,
+            1611.8857489001555,
+            2613.2171095416506
+          ],
+          "mixture_effective_frames": [
+            [
+              3099.6301857003245
+            ],
+            [
+              1432.2669558578716
+            ],
+            [
+              1611.8857489001555
+            ],
+            [
+              2613.2171095416506
+            ]
+          ],
+          "min_mixture_effective_frames": 1432.2669558578716
+        },
+        {
+          "em_updates": 18,
+          "total_log_likelihood": -238847.1356234309,
+          "log_likelihood_per_frame": -27.274995503417937,
+          "delta_ll_per_frame": 0.0208852766465521,
+          "max_parameter_change": 0.21703089463519187,
+          "min_covariance": 0.05535424410444737,
+          "mean_covariance": 0.987583390028566,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3099.9602975710063,
+            1485.4016472713124,
+            1566.784298239046,
+            2604.853756918633
+          ],
+          "mixture_effective_frames": [
+            [
+              3099.9602975710063
+            ],
+            [
+              1485.4016472713124
+            ],
+            [
+              1566.784298239046
+            ],
+            [
+              2604.853756918633
+            ]
+          ],
+          "min_mixture_effective_frames": 1485.4016472713124
+        },
+        {
+          "em_updates": 19,
+          "total_log_likelihood": -238733.48865755502,
+          "log_likelihood_per_frame": -27.26201766102033,
+          "delta_ll_per_frame": 0.012977842397610188,
+          "max_parameter_change": 0.12633883842621252,
+          "min_covariance": 0.05535150451128896,
+          "mean_covariance": 0.9777538608754957,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.1302168068178,
+            1570.2681268258932,
+            1490.7897570309424,
+            2595.8118993363582
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.1302168068178
+            ],
+            [
+              1570.2681268258932
+            ],
+            [
+              1490.7897570309424
+            ],
+            [
+              2595.8118993363582
+            ]
+          ],
+          "min_mixture_effective_frames": 1490.7897570309424
+        },
+        {
+          "em_updates": 20,
+          "total_log_likelihood": -238576.75898966542,
+          "log_likelihood_per_frame": -27.244120017090946,
+          "delta_ll_per_frame": 0.017897643929381587,
+          "max_parameter_change": 0.1326412214885636,
+          "min_covariance": 0.05535018966264584,
+          "mean_covariance": 0.9623044270503608,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.3069914367397,
+            1624.6533241499803,
+            1445.60268076303,
+            2586.437003650257
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.3069914367397
+            ],
+            [
+              1624.6533241499803
+            ],
+            [
+              1445.60268076303
+            ],
+            [
+              2586.437003650257
+            ]
+          ],
+          "min_mixture_effective_frames": 1445.60268076303
+        },
+        {
+          "em_updates": 21,
+          "total_log_likelihood": -238510.12881934308,
+          "log_likelihood_per_frame": -27.23651122751434,
+          "delta_ll_per_frame": 0.007608789576606541,
+          "max_parameter_change": 0.1528176640848733,
+          "min_covariance": 0.05534873306557576,
+          "mean_covariance": 0.9511443661400456,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.426009188178,
+            1654.3851440395,
+            1422.9682134329698,
+            2579.22063333936
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.426009188178
+            ],
+            [
+              1654.3851440395
+            ],
+            [
+              1422.9682134329698
+            ],
+            [
+              2579.22063333936
+            ]
+          ],
+          "min_mixture_effective_frames": 1422.9682134329698
+        },
+        {
+          "em_updates": 22,
+          "total_log_likelihood": -238486.61645943628,
+          "log_likelihood_per_frame": -27.23382624865094,
+          "delta_ll_per_frame": 0.0026849788634010375,
+          "max_parameter_change": 0.10119932552392985,
+          "min_covariance": 0.055347882128025765,
+          "mean_covariance": 0.9445716112327924,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.4840005007327,
+            1672.8302033080333,
+            1409.9437110646286,
+            2573.7420851265983
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.4840005007327
+            ],
+            [
+              1672.8302033080333
+            ],
+            [
+              1409.9437110646286
+            ],
+            [
+              2573.7420851265983
+            ]
+          ],
+          "min_mixture_effective_frames": 1409.9437110646286
+        },
+        {
+          "em_updates": 23,
+          "total_log_likelihood": -238477.36928150812,
+          "log_likelihood_per_frame": -27.232770273096737,
+          "delta_ll_per_frame": 0.0010559755542037539,
+          "max_parameter_change": 0.05388429777103343,
+          "min_covariance": 0.055347503277410684,
+          "mean_covariance": 0.9405445760475294,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5174386742824,
+            1683.3064532797894,
+            1403.4210627560856,
+            2569.7550452898467
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5174386742824
+            ],
+            [
+              1683.3064532797894
+            ],
+            [
+              1403.4210627560856
+            ],
+            [
+              2569.7550452898467
+            ]
+          ],
+          "min_mixture_effective_frames": 1403.4210627560856
+        },
+        {
+          "em_updates": 24,
+          "total_log_likelihood": -238474.1277416248,
+          "log_likelihood_per_frame": -27.232400107528242,
+          "delta_ll_per_frame": 0.0003701655684950219,
+          "max_parameter_change": 0.0320927224189973,
+          "min_covariance": 0.05534729250510681,
+          "mean_covariance": 0.9383418883680423,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.534947369911,
+            1689.63560090155,
+            1399.6785595215372,
+            2567.150892207001
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.534947369911
+            ],
+            [
+              1689.63560090155
+            ],
+            [
+              1399.6785595215372
+            ],
+            [
+              2567.150892207001
+            ]
+          ],
+          "min_mixture_effective_frames": 1399.6785595215372
+        },
+        {
+          "em_updates": 25,
+          "total_log_likelihood": -238472.81420579072,
+          "log_likelihood_per_frame": -27.23225010914591,
+          "delta_ll_per_frame": 0.00014999838233191044,
+          "max_parameter_change": 0.02371927356251513,
+          "min_covariance": 0.05534718322461108,
+          "mean_covariance": 0.9371230443110584,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.546478357763,
+            1693.9772883806336,
+            1396.9071246591195,
+            2565.5691086024895
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.546478357763
+            ],
+            [
+              1693.9772883806336
+            ],
+            [
+              1396.9071246591195
+            ],
+            [
+              2565.5691086024895
+            ]
+          ],
+          "min_mixture_effective_frames": 1396.9071246591195
+        },
+        {
+          "em_updates": 26,
+          "total_log_likelihood": -238472.17579357914,
+          "log_likelihood_per_frame": -27.23217720607276,
+          "delta_ll_per_frame": 7.290307315120377e-05,
+          "max_parameter_change": 0.019961174857725084,
+          "min_covariance": 0.055347109205606405,
+          "mean_covariance": 0.9363689959665039,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5560264792334,
+            1697.3210631320833,
+            1394.4941776715093,
+            2564.6287327171754
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5560264792334
+            ],
+            [
+              1697.3210631320833
+            ],
+            [
+              1394.4941776715093
+            ],
+            [
+              2564.6287327171754
+            ]
+          ],
+          "min_mixture_effective_frames": 1394.4941776715093
+        },
+        {
+          "em_updates": 27,
+          "total_log_likelihood": -238471.8474780353,
+          "log_likelihood_per_frame": -27.232139714289747,
+          "delta_ll_per_frame": 3.749178301081856e-05,
+          "max_parameter_change": 0.016272309851269373,
+          "min_covariance": 0.055347045232824174,
+          "mean_covariance": 0.9358270676438882,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5642306481323,
+            1700.138451163313,
+            1392.2456100820211,
+            2564.051708106533
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5642306481323
+            ],
+            [
+              1700.138451163313
+            ],
+            [
+              1392.2456100820211
+            ],
+            [
+              2564.051708106533
+            ]
+          ],
+          "min_mixture_effective_frames": 1392.2456100820211
+        },
+        {
+          "em_updates": 28,
+          "total_log_likelihood": -238471.67412619753,
+          "log_likelihood_per_frame": -27.232119918487783,
+          "delta_ll_per_frame": 1.9795801962747196e-05,
+          "max_parameter_change": 0.011129514675913388,
+          "min_covariance": 0.055346988125867545,
+          "mean_covariance": 0.9353752588411711,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.571137115045,
+            1702.7456499787834,
+            1390.0205572496654,
+            2563.662655656502
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.571137115045
+            ],
+            [
+              1702.7456499787834
+            ],
+            [
+              1390.0205572496654
+            ],
+            [
+              2563.662655656502
+            ]
+          ],
+          "min_mixture_effective_frames": 1390.0205572496654
+        },
+        {
+          "em_updates": 29,
+          "total_log_likelihood": -238471.54840050178,
+          "log_likelihood_per_frame": -27.232105561322573,
+          "delta_ll_per_frame": 1.4357165210340391e-05,
+          "max_parameter_change": 0.007464827592098544,
+          "min_covariance": 0.05534693785216477,
+          "mean_covariance": 0.9349491894302824,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5771952636132,
+            1705.2997027585914,
+            1387.7639342292207,
+            2563.359167748576
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5771952636132
+            ],
+            [
+              1705.2997027585914
+            ],
+            [
+              1387.7639342292207
+            ],
+            [
+              2563.359167748576
+            ]
+          ],
+          "min_mixture_effective_frames": 1387.7639342292207
+        },
+        {
+          "em_updates": 30,
+          "total_log_likelihood": -238471.43429198387,
+          "log_likelihood_per_frame": -27.23209253077354,
+          "delta_ll_per_frame": 1.3030549036372958e-05,
+          "max_parameter_change": 0.005798131691278741,
+          "min_covariance": 0.05534689140531164,
+          "mean_covariance": 0.934523086028108,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.582837560007,
+            1707.603869786745,
+            1385.7230359787754,
+            2563.0902566744826
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.582837560007
+            ],
+            [
+              1707.603869786745
+            ],
+            [
+              1385.7230359787754
+            ],
+            [
+              2563.0902566744826
+            ]
+          ],
+          "min_mixture_effective_frames": 1385.7230359787754
+        },
+        {
+          "em_updates": 31,
+          "total_log_likelihood": -238471.36610110165,
+          "log_likelihood_per_frame": -27.23208474375947,
+          "delta_ll_per_frame": 7.787014070489479e-06,
+          "max_parameter_change": 0.004583260738317163,
+          "min_covariance": 0.055346846518130544,
+          "mean_covariance": 0.9341280295723209,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5876602168973,
+            1709.2809907147846,
+            1384.2813054927178,
+            2562.8500435756055
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5876602168973
+            ],
+            [
+              1709.2809907147846
+            ],
+            [
+              1384.2813054927178
+            ],
+            [
+              2562.8500435756055
+            ]
+          ],
+          "min_mixture_effective_frames": 1384.2813054927178
+        },
+        {
+          "em_updates": 32,
+          "total_log_likelihood": -238471.35626073784,
+          "log_likelihood_per_frame": -27.23208362004543,
+          "delta_ll_per_frame": 1.12371403576977e-06,
+          "max_parameter_change": 0.003228448207967416,
+          "min_covariance": 0.05534680799579147,
+          "mean_covariance": 0.933827562222555,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.590845022967,
+            1710.2849431761656,
+            1383.4645638643028,
+            2562.6596479365653
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.590845022967
+            ],
+            [
+              1710.2849431761656
+            ],
+            [
+              1383.4645638643028
+            ],
+            [
+              2562.6596479365653
+            ]
+          ],
+          "min_mixture_effective_frames": 1383.4645638643028
+        },
+        {
+          "em_updates": 33,
+          "total_log_likelihood": -238471.36845282663,
+          "log_likelihood_per_frame": -27.232085012313192,
+          "delta_ll_per_frame": -1.3922677618443227e-06,
+          "max_parameter_change": 0.0018823077125660337,
+          "min_covariance": 0.055346783387045996,
+          "mean_covariance": 0.9336383685406952,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.592469339605,
+            1710.8334721783783,
+            1383.045223962944,
+            2562.5288345190856
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.592469339605
+            ],
+            [
+              1710.8334721783783
+            ],
+            [
+              1383.045223962944
+            ],
+            [
+              2562.5288345190856
+            ]
+          ],
+          "min_mixture_effective_frames": 1383.045223962944
+        },
+        {
+          "em_updates": 34,
+          "total_log_likelihood": -238471.38060528287,
+          "log_likelihood_per_frame": -27.23208640005514,
+          "delta_ll_per_frame": -1.387741948371891e-06,
+          "max_parameter_change": 0.0010333589425250977,
+          "min_covariance": 0.05534677165652861,
+          "mean_covariance": 0.9335308986334894,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5932004866886,
+            1711.1255738374282,
+            1382.8338125134476,
+            2562.447413162442
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5932004866886
+            ],
+            [
+              1711.1255738374282
+            ],
+            [
+              1382.8338125134476
+            ],
+            [
+              2562.447413162442
+            ]
+          ],
+          "min_mixture_effective_frames": 1382.8338125134476
+        },
+        {
+          "em_updates": 35,
+          "total_log_likelihood": -238471.3886640475,
+          "log_likelihood_per_frame": -27.2320873203206,
+          "delta_ll_per_frame": -9.20265458781173e-07,
+          "max_parameter_change": 0.0005469392653720817,
+          "min_covariance": 0.05534676681470486,
+          "mean_covariance": 0.9334722777428556,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5935265297267,
+            1711.2805401171188,
+            1382.7263755789122,
+            2562.3995577742435
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5935265297267
+            ],
+            [
+              1711.2805401171188
+            ],
+            [
+              1382.7263755789122
+            ],
+            [
+              2562.3995577742435
+            ]
+          ],
+          "min_mixture_effective_frames": 1382.7263755789122
+        },
+        {
+          "em_updates": 36,
+          "total_log_likelihood": -238471.39341114555,
+          "log_likelihood_per_frame": -27.232087862412417,
+          "delta_ll_per_frame": -5.42091817956767e-07,
+          "max_parameter_change": 0.0002870283793523498,
+          "min_covariance": 0.055346764832062946,
+          "mean_covariance": 0.9334407236581753,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.593677678151,
+            1711.3628832389954,
+            1382.6711000581015,
+            2562.372339024762
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.593677678151
+            ],
+            [
+              1711.3628832389954
+            ],
+            [
+              1382.6711000581015
+            ],
+            [
+              2562.372339024762
+            ]
+          ],
+          "min_mixture_effective_frames": 1382.6711000581015
+        },
+        {
+          "em_updates": 37,
+          "total_log_likelihood": -238471.39607565597,
+          "log_likelihood_per_frame": -27.232088166684477,
+          "delta_ll_per_frame": -3.0427205922337097e-07,
+          "max_parameter_change": 0.0001507816471530976,
+          "min_covariance": 0.05534676397480403,
+          "mean_covariance": 0.9334237986308439,
+          "min_weight": 1.0,
+          "weights": [
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ],
+            [
+              1.0
+            ]
+          ],
+          "state_effective_frames": [
+            3100.5937508231527,
+            1711.4067420971467,
+            1382.6423499555638,
+            2562.357157124138
+          ],
+          "mixture_effective_frames": [
+            [
+              3100.5937508231527
+            ],
+            [
+              1711.4067420971467
+            ],
+            [
+              1382.6423499555638
+            ],
+            [
+              2562.357157124138
+            ]
+          ],
+          "min_mixture_effective_frames": 1382.6423499555638
+        }
+      ],
+      "min_effective_frames": 1382.6423499555638,
+      "support_warning": false,
+      "final_total_log_likelihood": -238471.39607565597,
+      "save_load_abs_error": 0.0,
+      "regularization_factor": 1,
+      "parameter_count": 211,
+      "topology": "self/next, learned allowed transitions, fixed start0, final absorbing; forward sums over final states",
+      "objective_note": "data likelihood only; MAP penalty not computed; floored regularized M-step is not pure ML EM"
+    }
+  ]
+}

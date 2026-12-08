@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "model": "models/bt3/semi_tied_full.pkl",
+  "manifest": "preflight/manifests/test_vowels_integrity.csv",
+  "predictions": "experiments/bt3/semi_tied_full/test_predictions/predictions.csv",
+  "final_state": true,
+  "ids": [
+    "test_0015",
+    "test_0004",
+    "test_0036",
+    "test_0032",
+    "test_0029"
+  ]
+}

@@ -152,3 +152,12 @@ htmlcov/
 !/experiments/bt3/c0_vtlp/cv/
 /experiments/bt3/c0_vtlp/cv/*
 !/experiments/bt3/c0_vtlp/cv/provenance.json
+
+# Bàn giao ngày 08/12: winner CV và hai phương án thi thay thế
+!/models/bt3/semi_tied_full.pkl
+!/models/bt3/semi_tied_D39_S5_M3.pkl
+!/experiments/bt3/semi_tied_full/fit/
+!/experiments/bt3/semi_tied_full/test_predictions/
+!/experiments/bt3/semi_tied_full/test_evaluation/
+!/experiments/bt3/semi_tied_full/viterbi_test5/
+!/experiments/bt3/semi_tied_full/additional/D39_S5_M3/
