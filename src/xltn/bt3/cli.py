@@ -1,4 +1,4 @@
-"""Exam-day commands for the BT3 vowel recognizer."""
+"""Train, run, and evaluate the BT3 vowel recognizer."""
 import argparse
 from . import cv, inference, report, rescore
 

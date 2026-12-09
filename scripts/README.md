@@ -1,19 +1,24 @@
 # Huấn luyện và đánh giá
 
-Chạy từ thư mục gốc, sau khi cài `requirements.txt`:
+Chạy từ thư mục gốc với môi trường BT1–BT3 và biến `PYTHONPATH=src` đã đặt theo [README chính](../README.md#cài-đặt-môi-trường).
 
 ```sh
-python scripts/train_vowels.py --method baseline_fft_512 --output /tmp/fft512.pkl
-PYTHONPATH=src python scripts/evaluate_vowels.py --authorized-official --split-confirmed
+python scripts/train_vowels.py --method baseline_fft_512 --output outputs/bt1/fft512.pkl
 ```
 
 `train_vowels.py` học đúng cấu hình đã lưu từ dữ liệu train, yêu cầu output mới và không ghi đè checkpoint. Có thể dùng `--fold 0` đến `--fold 4` để học một lượt tách người nói.
 
-`evaluate_vowels.py` đánh giá bằng checkpoint đã có, mặc định tái sử dụng kết quả tương thích; chỉ thêm `--rerun` khi chủ động muốn đánh giá lại. Hai lệnh này không cần cho cách chạy mặc định `run_bt1.py`, `run_bt2.py` hoặc mở notebook với kết quả đã lưu.
+Để đánh giá lại tập Test bằng checkpoint trong registry, dùng bản sao của repo trên macOS/Linux. Script đối chiếu đường dẫn với manifest dùng dấu `/` và ghi kết quả cùng metadata vào `experiments/bt1_bt2/final/` và `configs/vowels/`.
+
+```sh
+python scripts/evaluate_vowels.py --authorized-official --split-confirmed
+```
+
+Chỉ chạy lệnh sau khi xác nhận cách chia tập và được phép chấm Test. Script tái sử dụng kết quả tương thích theo mặc định. Thêm `--rerun` nếu cần chạy lại suy luận. Để xem kết quả đã lưu, dùng `run_bt1.py`, `run_bt2.py` hoặc notebook.
 
 ## Công cụ kiểm tra và tái lập BT1–BT2
 
-Các script nghiên cứu và đánh giá Train bên dưới được bàn giao cùng source để reviewer kiểm tra các kết quả đã lưu; chúng không cần cho chương trình trình bày. `verify_final_delivery.py` là công cụ local tùy chọn, không nằm trong bộ source công khai.
+Các script dưới đây dùng để kiểm tra và tái lập kết quả nghiên cứu đã lưu.
 
 | Script | Mục đích |
 |---|---|
@@ -21,8 +26,5 @@ Các script nghiên cứu và đánh giá Train bên dưới được bàn giao 
 | `bt2_targeted_refinement.py` | Tái lập đợt nghiên cứu BT2 có giới hạn |
 | `bt2_compare_k.py` | So sánh Hard/K-means K2–5 trên các fold Train |
 | `bt2_compare_k_test.py` | So sánh K2–5 trên Test khi chủ động yêu cầu đánh giá |
-| `verify_final_delivery.py` | Chạy notebook trong kernel mới và ghi lại outputs |
 
-Không chạy lại các script nghiên cứu chỉ để đổi lời giải thích hoặc hình thức trình bày. Sửa notebook hiện tại trực tiếp; các bộ sinh notebook/report và script cleanup của đợt bàn giao cũ đã được dọn.
-
-Xem [cấu trúc BT1–BT2](../configs/vowels/README.md) để tra luồng xử lý và vị trí bằng chứng. Các script `phase01_*`, `run_phase01.py`, `build_phase01_report.py`, `verify_phase01.py` thuộc phần DSP/HMM dùng chung nên giữ riêng với phạm vi BT1–BT2.
+Xem [cấu trúc BT1–BT2](../configs/vowels/README.md) để tra luồng xử lý và vị trí kết quả.

@@ -1,2 +1,2 @@
-"""Compatibility export for historical preparation pilot; not a completed BT4."""
+"""Compatibility exports for BT4 pilot checkpoints."""
 from xltn.acoustic import FlooredGMMHMM

@@ -1,4 +1,4 @@
-"""Explicitly requested test-set comparison; models fit on train only.
+"""Compare models on the test set after fitting on training data only.
 
 PYTHONPATH=src preflight/.venv/bin/python scripts/bt2_compare_k_test.py
 """
@@ -39,8 +39,7 @@ def main():
     train_arrays = None
     summary, events = [], []
     checked = 0
-    # Fix the complete K2–5 grid and existing feature/scoring definitions before
-    # examining any new test predictions. No selection changes the delivery.
+    # Fix K, feature extraction, and scoring before evaluating the test set.
     with threadpool_limits(limits=1):
         for k in (2, 3, 4, 5):
             for name in ('kmeans', 'hard'):

@@ -1,4 +1,4 @@
-"""BT3 exam figures. Numerical CSV/JSON files are kept alongside each figure."""
+"""BT3 evaluation figures with accompanying CSV and JSON results."""
 from pathlib import Path
 
 import matplotlib

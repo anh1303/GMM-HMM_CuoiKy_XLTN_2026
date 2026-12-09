@@ -1,31 +1,12 @@
-# BT3 · Hướng dẫn thi ngày 08/12/2026
+# BT3 · Hướng dẫn chạy và tái lập kết quả
 
 Mở [notebook tiếng Việt](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) và chọn **Run All**. [Danh mục bằng chứng](EVIDENCE.md) dẫn tới mô hình chính **semi-tied 26/4/1**, bộ giải mã final-state, đúng 134/140 trên CV và 66/70 trên Test đã xem. Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi.
 
-### Chuẩn bị từ thư mục gốc repository
+## Chuẩn bị môi trường
 
-macOS/Linux, dùng Python 3.11:
-
-```sh
-python3.11 -m venv preflight/.venv
-. preflight/.venv/bin/activate
-export PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-```
-
-Windows PowerShell, dùng Python 3.11:
-
-```powershell
-py -3.11 -m venv preflight/.venv
-$env:PATH = "$PWD\preflight\.venv\Scripts;$env:PATH"
-$env:PYTHONPATH = "src"
-$env:OPENBLAS_NUM_THREADS = "1"
-$env:OMP_NUM_THREADS = "1"
-```
-
-Các lệnh sau dùng chung cho hai nền tảng. Trong VS Code/Jupyter chọn interpreter của preflight/.venv làm kernel. Thư viện số dùng đúng phiên bản đã ghi khi huấn luyện.
+Dùng môi trường Python 3.11 cho BT1–BT3 theo [README chính](../../README.md#bt1-đến-bt3). Chạy lệnh từ thư mục gốc dự án và chọn kernel của môi trường đó khi mở notebook.
 
 ```sh
-python -m pip install -r requirements.txt
 python scripts/verify_bt3_delivery.py
 ```
 
@@ -40,8 +21,6 @@ python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_t
 ```
 
 ### Hai phương án thi thay thế
-
-Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi.
 
 **26/3/3**
 
@@ -97,9 +76,9 @@ Bộ test kiểm tra hai tiến trình tranh khoá và khả năng lấy lại k
 
 ## Lịch sử thử nghiệm · 02–06/12/2026
 
-Các biến run/model bên dưới áp dụng riêng cho từng lần chạy. Bộ lệnh thi hiện hành nằm ở đầu trang.
+Các ví dụ bên dưới ghi lại quá trình phát triển trên macOS/Linux. Một số lệnh cần tạo các checkpoint và kết quả trung gian trước. Để chạy trực tiếp với checkpoint có sẵn trong repo, dùng phần hướng dẫn phía trên.
 
-Run from the repository root on macOS or Linux using Python 3.11. CV uses a POSIX file lock to prevent two processes from writing to the same run. On a fresh clone:
+Run from the repository root on macOS or Linux using Python 3.11. CV locks the run directory to prevent two processes from writing to the same run. On a fresh clone:
 
 ```sh
 python3.11 -m venv preflight/.venv

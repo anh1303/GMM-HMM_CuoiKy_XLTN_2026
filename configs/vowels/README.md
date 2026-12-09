@@ -36,12 +36,11 @@ Khi dọn thư mục, giữ checkpoint, dự đoán, manifest, calibration và p
 
 Sửa nội dung trình bày trực tiếp trong notebook và các module `presentation/`. Các script tạo notebook/report của đợt bàn giao cũ đã được bỏ vì nội dung mẫu không còn đồng bộ với notebook hiện tại.
 
-Từ gốc repository, dùng môi trường đã cài `requirements.txt`:
+Từ thư mục gốc, dùng môi trường BT1–BT3 đã thiết lập theo [README chính](../../README.md#bt1-đến-bt3).
 
 ```sh
-PYTHONPATH=src python -m unittest discover -s tests/presentation -v
-MPLBACKEND=Agg python run_bt1.py --no-figures
-MPLBACKEND=Agg python run_bt2.py --no-figures
+python run_bt1.py --no-figures
+python run_bt2.py --no-figures
 ```
 
-Các lệnh trên dùng checkpoint và kết quả đã lưu. Hướng dẫn học/đánh giá riêng nằm ở [scripts/README.md](../../scripts/README.md).
+Các lệnh trên đọc kết quả đã lưu. Bộ kiểm thử trình bày chạy bằng `python -m unittest discover -s tests/presentation -v`. Hai test trong `test_delivery.py` dùng đường dẫn tạm `/private/tmp` hiện có trên macOS. Hướng dẫn huấn luyện và đánh giá nằm trong [README của scripts](../../scripts/README.md).

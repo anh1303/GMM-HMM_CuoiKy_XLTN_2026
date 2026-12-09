@@ -1,4 +1,4 @@
-"""Focused coverage of promotion changes and new segmentation/evaluation contracts."""
+"""Tests for DSP parity, segmentation, and evaluation."""
 import unittest,tempfile,copy,ast,csv
 from pathlib import Path
 import numpy as np

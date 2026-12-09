@@ -22,9 +22,11 @@ $output = "outputs/bt4/test_$(Get-Date -Format 'yyyyMMdd_HHmmss_ffffff')"
 
 Thêm `--loose-speaker` nếu thư mục Test là thư mục phẳng hoặc tên thư mục con không khớp tiền tố tên file WAV.
 
-Các file đầu ra trong `$output`: `predictions.csv`, `predictions_named.csv`, `metrics.json`, `confusion_counts.csv`, `confusion.png`, `viterbi_paths.png` (tối đa 5 mẫu `PASS`, `seed=0`) và `unrecognized_filenames.csv` (nếu có tên file không khớp `<speaker><##>.wav`). Có thể chạy demo qua [`run_bt4.py`](../../run_bt4.py) hoặc notebook [`04_BT4_Isolated_Word_Recognition.ipynb`](../../notebooks/04_BT4_Isolated_Word_Recognition.ipynb).
+Thư mục `$output` chứa `predictions.csv`, `predictions_named.csv`, `metrics.json`, `confusion_counts.csv` và `confusion.png`. Nếu có mẫu nhận dạng thành công, chương trình lưu thêm `viterbi_paths.png` cho tối đa 5 mẫu (`seed=0`). Các WAV không suy ra được nhãn thật từ tên file được ghi riêng trong `unrecognized_filenames.csv`. Nếu toàn bộ WAV đều thiếu nhãn thật, độ chính xác hiển thị `N/A`. Có thể chạy demo qua [`run_bt4.py`](../../run_bt4.py) hoặc [notebook BT4](../../notebooks/04_BT4_Isolated_Word_Recognition.ipynb).
 
-### Vẽ chuỗi trạng thái Viterbi bằng script dùng chung
+### Vẽ chuỗi trạng thái Viterbi kèm waveform
+
+Chạy sau bước dự đoán. Nếu bước đó dùng `--loose-speaker`, đổi `strict_speaker=True` thành `strict_speaker=False` khi tạo manifest dưới đây.
 
 ```powershell
 $env:PYTHONPATH = 'src'
@@ -50,23 +52,25 @@ $manifest = "$output/manifest.csv"
 
 ## Huấn luyện lại từ đầu
 
+Dùng thư mục mới trong `outputs/bt4/` để giữ nguyên mô hình và kết quả đã nộp. Chọn giá trị khác cho `$run` khi muốn chạy một lượt độc lập.
+
 ```powershell
 $env:PYTHONPATH = 'src'
 $env:OMP_NUM_THREADS = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
+$run = 'outputs/bt4/refit_01'
 
 # 1) 5-fold CV trên lưới configs/bt4/grid.json (states 3..8 x mixtures 1..3, N_MFCC=39)
-.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli cv --output experiments/bt4/cv_verified --config configs/bt4/grid.json
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli cv --output "$run/cv" --config configs/bt4/grid.json
 
 # 2) Refit cấu hình thắng trên toàn bộ 20 người nói và xuất đồ thị EM
-.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli fit --selection experiments/bt4/cv_verified/selection.json --output experiments/bt4/fit_verified
-Move-Item -Force experiments\bt4\fit_verified\model.pkl models\bt4\model.pkl
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli fit --selection "$run/cv/selection.json" --output "$run/fit"
 
 # 3) Xuất thống kê D1, phân tích CV và Train demo
-.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis crop --output experiments/bt4/figures
-.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis cv --cv-dir experiments/bt4/cv_verified --output experiments/bt4/figures
-.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli predict --model models/bt4/model.pkl --wav-root Data/Dataset_NhanDangTuRoiRac/train --output experiments/bt4/train_demo
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis crop --output "$run/figures"
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.analysis cv --cv-dir "$run/cv" --output "$run/figures"
+.\.venv-bt4\Scripts\python.exe -m xltn.bt4.cli predict --model "$run/fit/model.pkl" --wav-root Data/Dataset_NhanDangTuRoiRac/train --output "$run/train_demo"
 ```
 
 ## Kiểm thử
