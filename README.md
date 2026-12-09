@@ -148,20 +148,3 @@ Mỗi notebook trình bày từng bước thực hiện, hình minh hoạ và k�
 | Đầu ra mỗi lần chạy | `outputs/`, không đưa vào Git |
 
 Các lệnh huấn luyện và đánh giá lại BT1/BT2 nằm trong [hướng dẫn scripts](scripts/README.md). Phần [cấu trúc BT1/BT2](configs/vowels/README.md) giải thích vai trò các module và vị trí lưu kết quả.
-
-## Ghi chú của nhóm
-
-Nhóm đã có chương trình và kết quả cho BT1–BT3. BT4 đã hoàn thành phần huấn luyện, chọn cấu hình và chạy thử; kết quả trên tập kiểm thử sẽ được cập nhật trong buổi thi. Các điểm cần rà soát thêm được nhóm ghi riêng để thuận tiện theo dõi:
-
-- [Tổng kết tiến độ](REVIEW_README.md).
-- [Ghi chú BT3 ngày 08/12](docs/handoff/bt3/HANDOFF_BT3_20261208.md).
-- [Ghi chú BT4 ngày 08/12](docs/handoff/bt4/HANDOFF_BT4_20261208.md).
-- [Đối chiếu từng yêu cầu trong đề](docs/Phan_hoi_tung_yeu_cau_BT1_BT4.docx), dùng để nhóm kiểm tra và cập nhật bài làm.
-
-Để chạy các bài kiểm tra, cài thêm `pytest` trong môi trường tương ứng rồi chạy:
-
-```sh
-python -m pytest tests/presentation tests/bt3 -q
-# Trong môi trường BT4 riêng
-python -m pytest tests/bt4 -q
-```
