@@ -33,7 +33,6 @@ def print_confusion(method, c):
     off = counts[:, :5].copy()
     np.fill_diagonal(off, 0)
     print('\nMA TRẬN NHẦM LẪN ·', method_label(method), '· hàng=thật, cột=dự đoán')
-    # Show the error column only when at least one saved prediction failed.
     n_columns = 6 if counts[:, 5].any() else 5
     rows = []
     for i, label in enumerate(LABELS):

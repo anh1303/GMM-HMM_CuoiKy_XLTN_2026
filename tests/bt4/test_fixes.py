@@ -316,7 +316,7 @@ def test_predict_handles_unrecognized_filename_separately_from_wav_error(tmp_pat
 
 
 def test_plot_hmm_states_bt4_build_predict_rows_fail_and_duplicate_stems(tmp_path):
-    """Regression for BT4-01 & BT4-02: plotter resolves build_predict_rows manifests, skips FAIL, handles duplicate stems."""
+    """Resolve WAV paths, skip failed predictions, and distinguish duplicate stems."""
     model_path = _find_model()
     word_names = data.load_labels()
     wav_root = tmp_path / "mixed_sets"

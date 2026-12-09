@@ -71,7 +71,7 @@ def main():
     else:
         if "dsp" in bundle:
             dsp, labels, dim = bundle["dsp"], bundle["labels"], bundle["settings"][0]
-        else:  # A's Phase 01 pilot bundle
+        else:  # Legacy checkpoint schema.
             dsp, labels, dim = bundle["config"], bundle["label_order"], bundle["dimension"]
         if set(labels) != set(bundle["models"]) or len(labels) != 5:
             raise ValueError("Expected one trained model per class")

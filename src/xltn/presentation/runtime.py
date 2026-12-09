@@ -1,4 +1,4 @@
-"""One approved inference engine for run scripts, notebooks and explicit evaluation."""
+"""Inference helpers for run scripts and notebooks."""
 from pathlib import Path
 import pickle,time
 import numpy as np

@@ -47,6 +47,7 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 $env:PYTHONPATH = 'src'
+$env:PYTHONUTF8 = '1'
 $env:OPENBLAS_NUM_THREADS = '1'
 $env:OMP_NUM_THREADS = '1'
 ```
@@ -63,7 +64,7 @@ py -3.11 -m venv .venv-bt4
 $env:PYTHONPATH = 'src'
 ```
 
-Nếu máy không tìm thấy lệnh `py`, thay `py -3.11` bằng đường dẫn tới `python.exe` bản 3.11.9. Nhóm đã lưu danh sách phiên bản thư viện và các bước chạy thử trong [hướng dẫn BT4](configs/bt4/README_BT4_UPDATE.md). Môi trường BT4 đã được kiểm tra trên Windows; nếu chạy trên macOS/Linux, cần kiểm tra lại việc cài các phiên bản này.
+Nếu `py -3.11 -VV` báo phiên bản khác 3.11.9 hoặc máy không có lệnh `py`, dùng đường dẫn tới `python.exe` bản 3.11.9 để tạo môi trường. Danh sách phiên bản thư viện và các bước chạy thử trên Windows có trong [hướng dẫn BT4](configs/bt4/README.md).
 
 ## Chạy BT1 và BT2
 
@@ -74,7 +75,7 @@ python run_bt1.py
 python run_bt2.py
 ```
 
-Khi chạy mặc định, chương trình đọc kết quả Train/Test đã lưu, in bảng tổng hợp, mở hình minh hoạ và xuất CSV cùng hình PNG/SVG vào `outputs/bt1/` hoặc `outputs/bt2/`. Bước này không huấn luyện lại mô hình. Nếu chạy trên máy không có giao diện, thêm `--no-figures` và đặt `MPLBACKEND=Agg` khi cần.
+Khi chạy mặc định, chương trình đọc kết quả Train/Test đã lưu, in bảng tổng hợp, mở hình minh hoạ và xuất CSV cùng hình PNG/SVG vào `outputs/bt1/` hoặc `outputs/bt2/`. Bước này không huấn luyện lại mô hình. Thêm `--no-figures` để tắt cửa sổ hình. Chương trình vẫn lưu PNG/SVG trừ khi thêm `--no-save`. Có thể đặt `MPLBACKEND=Agg` trên máy không có giao diện.
 
 Nhận dạng một WAV cụ thể:
 
@@ -121,11 +122,11 @@ Kết quả được lưu trong thư mục `$output`:
 | `predictions_named.csv` | Từ dự đoán của từng WAV, nhãn thật và Đúng/Sai |
 | `metrics.json` | Độ chính xác, số mẫu có nhãn và số lỗi xử lý |
 | `confusion.png` | Ma trận nhầm lẫn giữa các từ |
-| `viterbi_paths.png` | Chuỗi trạng thái Viterbi của tối đa 5 mẫu hợp lệ |
+| `viterbi_paths.png` | Chuỗi trạng thái Viterbi của tối đa 5 mẫu. File được tạo khi có ít nhất một mẫu nhận dạng thành công |
 
-Nếu tên file không theo quy ước, chương trình vẫn nhận dạng nhưng để trống nhãn thật và ghi riêng số mẫu chưa đối chiếu được. Khi chạy Test, cần kiểm tra số WAV đã đọc, số mẫu có nhãn và số lỗi xử lý trong `metrics.json`. Xem thêm [hướng dẫn BT4](configs/bt4/README_BT4_UPDATE.md) để vẽ Viterbi kèm waveform.
+Nếu tên file không theo quy ước, chương trình vẫn nhận dạng và để trống nhãn thật. Khi chạy Test, kiểm tra số mẫu có nhãn và số lỗi xử lý trong `metrics.json`. Hướng dẫn vẽ Viterbi kèm waveform nằm trong [README của BT4](configs/bt4/README.md).
 
-Có thể chạy bằng `run_bt4.py` hoặc notebook BT4. Chọn Python của môi trường BT4 và sửa `TEST_DIR` trước khi chạy.
+Có thể chạy bằng `run_bt4.py` hoặc notebook BT4. Chọn Python của môi trường BT4 và đặt đường dẫn tập kiểm thử trong chương trình hoặc trong ô cấu hình của notebook.
 
 ## Notebook và các thư mục kết quả
 
@@ -145,6 +146,6 @@ Mỗi notebook trình bày từng bước thực hiện, hình minh hoạ và k�
 | Mô hình và kết quả BT3 | `models/bt3/`, `experiments/bt3/semi_tied_full/` |
 | Mô hình và kết quả BT4 | `models/bt4/`, `experiments/bt4/{cv_verified,fit_verified,train_demo,figures}/` |
 | Tests | `tests/` |
-| Đầu ra mỗi lần chạy | `outputs/`, không đưa vào Git |
+| Đầu ra khi chạy thử | `outputs/` cho BT1, BT2 và BT4; `experiments/bt3/demo_*/` nếu đặt tên theo ví dụ BT3 |
 
 Các lệnh huấn luyện và đánh giá lại BT1/BT2 nằm trong [hướng dẫn scripts](scripts/README.md). Phần [cấu trúc BT1/BT2](configs/vowels/README.md) giải thích vai trò các module và vị trí lưu kết quả.

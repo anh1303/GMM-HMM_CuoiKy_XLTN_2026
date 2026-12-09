@@ -1,6 +1,6 @@
 # Bằng chứng BT3 · 08/12/2026
 
-[Notebook thi](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) · [Lệnh chạy](README.md) · [Phản hồi từng yêu cầu](../../docs/Phan_hoi_tung_yeu_cau_BT1_BT4.docx)
+[Notebook BT3](../../notebooks/03_BT3_MFCC_HMM_Vowel_Recognition.ipynb) · [Lệnh chạy](README.md)
 
 | Nội dung | Bằng chứng gốc |
 |---|---|
