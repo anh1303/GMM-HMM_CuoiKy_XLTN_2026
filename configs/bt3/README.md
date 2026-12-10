@@ -269,7 +269,7 @@ All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 1
 
 ## Minh họa các trạng thái của /a/ qua các vòng EM
 
-Mục 6 có hai thanh trượt 26/4/1 và 26/3/3. Notebook đọc các mốc EM đã lưu trong `configs/bt3/a_gaussian_replays.json`. Mỗi trạng thái có một ô, và ba thành phần của một trạng thái 26/3/3 được vẽ chung. Cả hai hình dùng chung thang C1–C2 và mẫu khung Train. Dấu cộng biểu diễn tâm Gaussian tại mỗi vòng EM.
+Mục 6 có hai thanh trượt 26/4/1 và 26/3/3. Notebook đọc các mốc EM đã lưu trong `configs/bt3/a_gaussian_replays.json`. Mỗi trạng thái có một ô, và ba thành phần của một trạng thái 26/3/3 được vẽ chung. Cả hai hình dùng chung thang C1–C2 và mẫu khung Train. Dấu cộng biểu diễn tâm Gaussian tại mỗi vòng EM. Các vùng 50%, 80% và 95% dùng sắc độ đậm dần về tâm.
 
 Khi cần tái tạo dữ liệu minh họa, lệnh sau huấn luyện lại riêng /a/ từ 28 WAV Train và hai bản VTLP của mỗi WAV, rồi đối chiếu các đường log-likelihood với lần huấn luyện gốc.
 
