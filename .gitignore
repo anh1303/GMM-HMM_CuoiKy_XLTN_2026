@@ -131,6 +131,7 @@ htmlcov/
 
 # BT3 review package, chosen 7 December 2026
 !/scripts/bt3_semi_tied.py
+!/scripts/bt3_cache_a_replays.py
 !/scripts/verify_bt3_delivery.py
 !/models/bt3/
 /models/bt3/*

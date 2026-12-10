@@ -269,4 +269,10 @@ All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 1
 
 ## Minh họa các trạng thái của /a/ qua các vòng EM
 
-Mục 6 của notebook BT3 huấn luyện lại riêng HMM đường chéo của /a/ từ 28 WAV Train và hai phiên bản VTLP của mỗi WAV. Chọn **Run All** để tái tạo thanh trượt từ khởi tạo đến vòng EM cuối. Mặc định 26/3/3 có ba hàng trạng thái, mỗi hàng ba ô Gaussian. Đổi `replay_setting` thành `26/4/1` để xem bốn trạng thái, mỗi trạng thái một Gaussian. Mọi ô dùng chung giới hạn trục C1–C2 và vẽ ba elip lồng nhau ở mức 50%, 80% và 95%. Lần huấn luyện này dùng scaler đã lưu và giữ mô hình minh họa trong bộ nhớ. Các mục 1–5 tiếp tục dùng kết quả và checkpoint semi-tied 26/4/1 gốc.
+Mục 6 có hai thanh trượt 26/4/1 và 26/3/3. Notebook đọc các mốc EM đã lưu trong `configs/bt3/a_gaussian_replays.json`. Mỗi trạng thái có một ô, và ba thành phần của một trạng thái 26/3/3 được vẽ chung. Cả hai hình dùng chung thang C1–C2, mẫu khung Train và các đường bao 50%, 80%, 95%.
+
+Khi cần tái tạo dữ liệu minh họa, lệnh sau huấn luyện lại riêng /a/ từ 28 WAV Train và hai bản VTLP của mỗi WAV, rồi đối chiếu các đường log-likelihood với lần huấn luyện gốc.
+
+```sh
+python scripts/bt3_cache_a_replays.py --output configs/bt3/a_gaussian_replays.json
+```
