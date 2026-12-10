@@ -266,3 +266,7 @@ manifest=preflight/manifests/test_vowels_integrity.csv
 ```
 
 All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 134/140 on CV and 66/70 on the official set, with zero technical failures. Compared with the selected diagonal model, it corrected three test recordings and lost two.
+
+## Minh họa các trạng thái của /a/ qua các vòng EM
+
+Mục 6 của notebook BT3 huấn luyện lại riêng HMM đường chéo của /a/ từ 28 WAV Train và hai phiên bản VTLP của mỗi WAV. Chọn **Run All** để tái tạo thanh trượt từ khởi tạo đến vòng EM cuối. Bốn ô S1–S4 dùng cùng giới hạn trục C1–C2, mỗi ô có một elip Gaussian. Lần huấn luyện này dùng scaler đã lưu và giữ mô hình minh họa trong bộ nhớ. Các mục 1–5 tiếp tục dùng kết quả và checkpoint semi-tied 26/4/1 gốc.

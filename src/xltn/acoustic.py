@@ -29,6 +29,9 @@ def fit_gmmhmm(sequences,states,mixtures,config,regularization_factor=1):
   stats,ll=h._do_estep(X,lengths);mass=stats['post_mix_sum'];pars=np.r_[h.means_.ravel(),h.covars_.ravel(),h.weights_.ravel(),h.transmat_.ravel()];change=float(np.max(abs(pars-previous_parameters))) if previous_parameters is not None else None;delta=(float(ll)-history[-1]['total_log_likelihood'])/len(X) if history else None
   if not np.isfinite(ll) or not np.isfinite(pars).all() or h.covars_.min()<=0:raise ValueError('Nonfinite/invalid model')
   history.append(dict(em_updates=iteration,total_log_likelihood=float(ll),log_likelihood_per_frame=float(ll/len(X)),delta_ll_per_frame=delta,max_parameter_change=change,min_covariance=float(h.covars_.min()),mean_covariance=float(h.covars_.mean()),min_weight=float(h.weights_.min()),weights=h.weights_.tolist(),state_effective_frames=stats['post_sum'].tolist(),mixture_effective_frames=mass.tolist(),min_mixture_effective_frames=float(mass.min())))
+  if p.get('capture_gaussian_parameters', False):
+   history[-1]['gaussian_means'] = h.means_.tolist()
+   history[-1]['gaussian_variances'] = h.covars_.tolist()
   # MAP + flooring: call this stable, never ML-converged. Track true data LL only.
   if delta is not None and abs(delta)<=p['delta_ll_per_frame'] and change<=p['parameter_tolerance']:stable_count+=1
   else:stable_count=0
