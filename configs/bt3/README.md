@@ -269,4 +269,4 @@ All 27 settings completed five valid folds. The semi-tied 26/4/1 winner scored 1
 
 ## Minh họa các trạng thái của /a/ qua các vòng EM
 
-Mục 6 của notebook BT3 huấn luyện lại riêng HMM đường chéo của /a/ từ 28 WAV Train và hai phiên bản VTLP của mỗi WAV. Chọn **Run All** để tái tạo thanh trượt từ khởi tạo đến vòng EM cuối. Bốn ô S1–S4 dùng cùng giới hạn trục C1–C2, mỗi ô có một elip Gaussian. Lần huấn luyện này dùng scaler đã lưu và giữ mô hình minh họa trong bộ nhớ. Các mục 1–5 tiếp tục dùng kết quả và checkpoint semi-tied 26/4/1 gốc.
+Mục 6 của notebook BT3 huấn luyện lại riêng HMM đường chéo của /a/ từ 28 WAV Train và hai phiên bản VTLP của mỗi WAV. Chọn **Run All** để tái tạo thanh trượt từ khởi tạo đến vòng EM cuối. Bốn ô S1–S4 dùng cùng giới hạn trục C1–C2, mỗi ô có ba elip Gaussian lồng nhau ở mức 50%, 80% và 95%. Lần huấn luyện này dùng scaler đã lưu và giữ mô hình minh họa trong bộ nhớ. Các mục 1–5 tiếp tục dùng kết quả và checkpoint semi-tied 26/4/1 gốc.
