@@ -1,8 +1,20 @@
-# Bài tập cuối kỳ Xử lý tiếng nói
+# Nhận dạng nguyên âm và từ rời rạc
+
+- **Học phần** — Xử lý tiếng nói
+- **Lớp học phần** — 23.14
+- **Đề tài** — Nhận dạng nguyên âm và từ rời rạc
+
+### Thành viên nhóm 2
+
+| Họ và tên | GitHub ID |
+|---|---|
+| Nguyễn Quang Anh (nhóm trưởng) | [anh1303](https://github.com/anh1303) |
+| Võ Hoàng Minh | [hiMinhLaMinh](https://github.com/hiMinhLaMinh) |
+| Nguyễn Văn Giáp | [giapnv2005](https://github.com/giapnv2005) |
+
+## Giới thiệu
 
 Nhóm thực hiện bốn bài nhận dạng tiếng nói không phụ thuộc người nói. BT1–BT3 nhận dạng năm nguyên âm /a/, /e/, /i/, /o/, /u/. BT4 nhận dạng 52 từ rời rạc. Kho này chứa mã nguồn, dữ liệu, mô hình đã huấn luyện và notebook để xem hoặc chạy lại từng bài.
-
-[Đề bài cuối kỳ](docs/K23KTMT_Y%C3%AAu%20c%E1%BA%A7u%20b%C3%A0i%20thi%20CK_Ph%C3%A2n%20t%C3%ADch%20ph%E1%BB%95%20v%C3%A0%20nh%E1%BA%ADn%20d%E1%BA%A1ng%20ti%E1%BA%BFng%20n%C3%B3i%20%281%29.docx) yêu cầu nộp mã nguồn trên GitHub, báo cáo PDF tối đa 20 trang và slide PDF. Báo cáo và slide được chuẩn bị riêng.
 
 ## Nội dung và kết quả
 
