@@ -39,7 +39,13 @@ ENV/
 # Logs
 *.log
 
-# Local planning, reports and development tools
+# Local reports and presentation materials
+/report/
+/reports/
+/slides/
+/VISUAL_UPDATE_SUMMARY.md
+
+# Local planning and development tools
 /plan/
 /DEMO_QUICK_START.md
 /scripts/*
@@ -56,7 +62,6 @@ ENV/
 !/scripts/evaluate_training_vowels.py
 /src/xltn/cli.py
 /experiments/bt1_bt2/final/boundary/policy_pilot/calibration_source.py
-/reports/
 
 # Generated experiment/model artifacts (source datasets are versioned)
 /experiments/*
@@ -163,5 +168,3 @@ htmlcov/
 !/experiments/bt3/semi_tied_full/additional/D39_S5_M3/
 
 /notes
-
-/report

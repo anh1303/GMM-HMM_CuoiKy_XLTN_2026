@@ -1,17 +1,17 @@
 # Bài tập cuối kỳ Xử lý tiếng nói
 
-Nhóm thực hiện bốn bài nhận dạng tiếng nói không phụ thuộc người nói, từ so khớp đặc trưng FFT, MFCC đến mô hình GMM-HMM. Repo lưu mã nguồn, bộ dữ liệu, mô hình đã huấn luyện và kết quả của từng bài.
+Nhóm thực hiện bốn bài nhận dạng tiếng nói không phụ thuộc người nói. BT1–BT3 nhận dạng năm nguyên âm /a/, /e/, /i/, /o/, /u/. BT4 nhận dạng 52 từ rời rạc. Kho này chứa mã nguồn, dữ liệu, mô hình đã huấn luyện và notebook để xem hoặc chạy lại từng bài.
 
-Thầy có thể xem cách làm và kết quả trong các notebook, hoặc chạy chương trình theo hướng dẫn bên dưới. Các mô hình đã được lưu sẵn nên có thể nhận dạng ngay sau khi cài thư viện.
+[Đề bài cuối kỳ](docs/K23KTMT_Y%C3%AAu%20c%E1%BA%A7u%20b%C3%A0i%20thi%20CK_Ph%C3%A2n%20t%C3%ADch%20ph%E1%BB%95%20v%C3%A0%20nh%E1%BA%ADn%20d%E1%BA%A1ng%20ti%E1%BA%BFng%20n%C3%B3i%20%281%29.docx) yêu cầu nộp mã nguồn trên GitHub, báo cáo PDF tối đa 20 trang và slide PDF. Báo cáo và slide được chuẩn bị riêng.
 
-| Bài | Phương pháp nhóm thực hiện | Kết quả |
+## Nội dung và kết quả
+
+| Bài | Các bước thực hiện | Kết quả chính |
 |---|---|---|
-| BT1 | FFT, NFFT 512/1024/2048; so sánh thêm chuẩn hoá L2 | FFT thô 56/70 (80,00%) Test; FFT512+L2 61/70 (87,14%) |
-| BT2 | MFCC13, mẫu trung bình và K-means K2–K5 | K4 theo đề 64/70 (91,43%) Test; Hard K2 bổ sung 60/70 (85,71%) |
-| BT3 | Chuỗi MFCC và GMM-HMM; C0 centering, VTLP, semi-tied và final-state decoding | CV 134/140 (95,71%); mô hình chính 26/4/1 đạt 66/70 (94,29%) Test |
-| BT4 | MFCC39 và GMM-HMM cho 52 từ rời rạc | S8/M3 đạt 807/1.040 (77,60%) CV; chấm lại Train đạt 1.038/1.040 (99,81%); chờ Test thi |
-
-Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai phương án thi thay thế 26/3/3 và 39/5/3 cùng đạt 134/140 trên CV. Trên Test đã xem, ba cấu hình lần lượt đúng 66/70, 69/70 và 68/70. Ghi lại tên checkpoint trước khi xem nhãn thi. Ở **BT4**, nhóm mới có kết quả CV và chấm lại Train, còn kết quả Test sẽ bổ sung khi nhận dữ liệu thi.
+| BT1 | Tách khoảng lặng, lấy một phần ba giữa vùng phát âm, tính vector FFT trung bình và so khớp Euclidean. Thử NFFT 512, 1024, 2048. | Trên Test, FFT512 đạt 56/70 (80,00%). FFT512 có chuẩn hóa L2 đạt 61/70 (87,14%). |
+| BT2 | Trích MFCC13 trên vùng ổn định, so khớp với mẫu trung bình hoặc các tâm K-means theo từng nguyên âm. Thử K từ 2 đến 5 và khảo sát thêm Hard Matching ở mức khung. | K-means K4 dẫn đầu dải K trên Test với 64/70 (91,43%). Hard K2 đạt 60/70 (85,71%) trên Test. |
+| BT3 | Dùng chuỗi MFCC của vùng phát âm để huấn luyện GMM-HMM theo nguyên âm. So sánh 27 cấu hình (13/26/39 chiều, 3–5 trạng thái, 1–3 thành phần Gauss), chọn bằng cross-validation theo người nói rồi huấn luyện lại trên toàn bộ Train. | MFCC26, 4 trạng thái, 1 thành phần Gauss đạt 134/140 (95,71%) qua cross-validation và 66/70 (94,29%) trên Test. |
+| BT4 | Dùng MFCC39, huấn luyện một GMM-HMM cho mỗi từ. So sánh số trạng thái và 1–3 thành phần Gauss bằng cross-validation theo người nói rồi huấn luyện lại trên toàn bộ Train. | Mô hình 8 trạng thái, 3 thành phần Gauss đạt 807/1.040 (77,60%) qua cross-validation và 1.038/1.040 (99,81%) khi chấm lại Train. Tập Test được cung cấp đầu buổi thi. |
 
 ## Dữ liệu
 
@@ -23,7 +23,7 @@ Nhóm dùng 26/4/1 làm mô hình chính theo quy tắc phá hòa trên CV. Hai 
 | Nhãn từ | `Data/Dataset_NhanDangTuRoiRac/TextLabels.docx` | Mã VC001–VC052 và nội dung từ |
 | Danh sách file và cách chia tập | `preflight/manifests/` | Đường dẫn WAV, nhãn, mã kiểm tra file và nhóm người nói của từng fold |
 
-Tập nguyên âm gồm **140 file huấn luyện và 70 file kiểm thử**, theo cách chia đã được giảng viên xác nhận. Các file WAV trong bộ dữ liệu là âm thanh mono, tần số lấy mẫu 16 kHz. Tập kiểm thử BT4 sẽ được giảng viên cung cấp đầu buổi thi.
+Đề mô tả 105 file nguyên âm cho mỗi tập. Các lệnh và kết quả trong repo dùng bộ dữ liệu được giảng viên xác nhận với **140 file huấn luyện và 70 file kiểm thử**. Các file WAV trong bộ dữ liệu là âm thanh mono, tần số lấy mẫu 16 kHz. Tập kiểm thử BT4 sẽ được giảng viên cung cấp đầu buổi thi.
 
 ## Cài đặt môi trường
 
@@ -76,6 +76,7 @@ python run_bt2.py
 ```
 
 Khi chạy mặc định, chương trình đọc kết quả Train/Test đã lưu, in bảng tổng hợp, mở hình minh hoạ và xuất CSV cùng hình PNG/SVG vào `outputs/bt1/` hoặc `outputs/bt2/`. Bước này không huấn luyện lại mô hình. Thêm `--no-figures` để tắt cửa sổ hình. Chương trình vẫn lưu PNG/SVG trừ khi thêm `--no-save`. Có thể đặt `MPLBACKEND=Agg` trên máy không có giao diện.
+Các hình gồm đồ thị đặc trưng của năm nguyên âm và ma trận nhầm lẫn. Bảng độ chính xác so sánh các mức NFFT ở BT1 hoặc các giá trị K ở BT2. CSV dự đoán ghi nhãn thật, nhãn dự đoán và kết quả Đúng/Sai của từng file.
 
 Nhận dạng một WAV cụ thể:
 
@@ -100,7 +101,7 @@ python scripts/plot_hmm_states.py --task bt3 --seed 42 --model models/bt3/semi_t
 
 Ba lệnh lần lượt nhận dạng từng file, tính độ chính xác và ma trận nhầm lẫn, rồi vẽ chuỗi trạng thái Viterbi của năm mẫu. Danh sách mẫu và trạng thái từng khung được lưu cùng hình.
 
-Có thể xem trực tiếp [kết quả BT3 đã lưu](configs/bt3/EVIDENCE.md). Các bước chạy CV và huấn luyện lại mô hình được trình bày trong [hướng dẫn BT3](configs/bt3/README.md).
+Xem [bảng cross-validation](experiments/bt3/semi_tied_full/cv/summary.csv), [đồ thị huấn luyện từng nguyên âm](experiments/bt3/semi_tied_full/fit/) và [ma trận nhầm lẫn trên Test](experiments/bt3/semi_tied_full/test_evaluation/confusion.png) của mô hình đã lưu. Các bước chạy CV và huấn luyện lại mô hình được trình bày trong [hướng dẫn BT3](configs/bt3/README.md).
 
 ## Chạy BT4 với tập kiểm thử
 
@@ -125,6 +126,8 @@ Kết quả được lưu trong thư mục `$output`:
 | `viterbi_paths.png` | Chuỗi trạng thái Viterbi của tối đa 5 mẫu. File được tạo khi có ít nhất một mẫu nhận dạng thành công |
 
 Nếu tên file không theo quy ước, chương trình vẫn nhận dạng và để trống nhãn thật. Khi chạy Test, kiểm tra số mẫu có nhãn và số lỗi xử lý trong `metrics.json`. Hướng dẫn vẽ Viterbi kèm waveform nằm trong [README của BT4](configs/bt4/README.md).
+
+Xem [bảng cross-validation](experiments/bt4/cv_verified/summary.csv) và [đồ thị log-likelihood qua các vòng EM](experiments/bt4/fit_verified/em_convergence.png) của mô hình BT4.
 
 Có thể chạy bằng `run_bt4.py` hoặc notebook BT4. Chọn Python của môi trường BT4 và đặt đường dẫn tập kiểm thử trong chương trình hoặc trong ô cấu hình của notebook.
 
